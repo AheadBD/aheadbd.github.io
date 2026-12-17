@@ -86,6 +86,8 @@ section{padding:52px 0}
 .sources{display:flex;flex-wrap:wrap;gap:4px 14px}
 .source-link{font-family:var(--bangla);font-weight:700;font-size:.98rem;text-align:center;justify-content:center;white-space:normal;color:var(--cream);background:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;position:relative;z-index:2}
 .source-link:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+button.source-link{font-family:var(--sans);font-size:.95rem}
+button.source-link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 a[href^="http"]{cursor:pointer;position:relative;z-index:2}
 .btn,.reminder .r-links a{cursor:pointer}
 .reminder .r-links a{min-height:48px}
@@ -300,7 +302,7 @@ footer .bn{color:#aebdd8}
         <div class="story-foot">
           <span class="read-time">1 min read · <span class="bn">১ মিনিটের খবর</span></span>
           <span class="sources">
-            <a class="source-link" href="https://ai.info/daily/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+            <button type="button" class="source-link read-more">Read more</button>
           </span>
         </div>
       </div>
@@ -333,7 +335,7 @@ footer .bn{color:#aebdd8}
         <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI কত দ্রুত এগোবে, এখন কোর্টও সেটা ঠিক করে দিতে পারে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <span class="sources">
-            <a class="source-link" href="https://mpklu.github.io/newsdigests/2026-12-16-daily-digest/" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+            <button type="button" class="source-link read-more">Read more</button>
           </span>
         </div>
       </article>
@@ -344,7 +346,7 @@ footer .bn{color:#aebdd8}
         <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> একটা কোম্পানিতে মানুষ ৫,৩০০ জন, কিন্তু AI helper চলছে প্রায় ৪৩,০০০টা। মানে একজন মানুষের পেছনে প্রায় ৮টা AI কাজ করছে। এটা Anthropic কোম্পানির নিজের হিসাব। অফিসে এখন মানুষ একা কাজ করে না, AI-কে দিয়ে কাজ করায়।</p>
         <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">অফিসের কাজ বদলে যাচ্ছে। সামনে মানুষ নিজে সব করবে না, AI-কে দিয়ে কাজ করাবে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
-          <a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+          <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
@@ -354,7 +356,7 @@ footer .bn{color:#aebdd8}
         <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Perplexity নতুন AI ছেড়েছে, নাম Hydra 1 Flash। অনেকগুলো AI মিলে ইন্টারনেটে খুঁজে রিসার্চ করতে পারে। একজন AI খোঁজে, আরেকজন মিলিয়ে দেখে — এভাবে টিমের মতো কাজ করে। ভালো খবর হলো, এটা open। অন্যরাও এটা নিয়ে নিজের AI develop করতে পারবে।</p>
         <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">শক্তিশালী AI এখন আর শুধু বড় কোম্পানির হাতে থাকছে না।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
-          <a class="source-link" href="https://ai.info/daily/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+          <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
@@ -365,7 +367,7 @@ footer .bn{color:#aebdd8}
         <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI আর শুধু চ্যাটে নেই। রোজকার জীবনে ঢুকে যাচ্ছে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <span class="sources">
-            <a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+            <button type="button" class="source-link read-more">Read more</button>
           </span>
         </div>
       </article>
@@ -376,7 +378,7 @@ footer .bn{color:#aebdd8}
         <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Google-এর নতুন AI দিয়ে গান বানানো যাবে, নাম Lyria 4। এক লাইন লিখলেই ৪৫ সেকেন্ড থেকে ৫ মিনিটের গান তৈরি। গানের আলাদা আলাদা অংশ পরে বদলানোও যাবে। মানে গান বানাতে এখন আর স্টুডিও লাগবে না, ফোনেই হবে।</p>
         <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">গান বানানো এখন সবার জন্য সহজ হয়ে যাচ্ছে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
-          <a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+          <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
@@ -386,7 +388,7 @@ footer .bn{color:#aebdd8}
         <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> বাংলাদেশে কাজের বয়সী মানুষের মধ্যে মাত্র ৭.৮% AI ব্যবহার করেছে। ভারতে এই সংখ্যা ১৭.৬%, আর নেদারল্যান্ডসে ৪২.১%। ঢাকায় একটা অনুষ্ঠানে এই হিসাব দেওয়া হয়েছে। বাংলাদেশের AI বাজার সামনে অনেক বড় হবে বলেও সেখানে বলা হয়েছে।</p>
         <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">আমরা পিছিয়ে আছি, কিন্তু এটাই সুযোগ। এখন শিখলে এগিয়ে থাকা যাবে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
-          <a class="source-link" href="https://www.thedailystar.net/news/news/only-78-bangladeshs-working-age-people-use-generative-ai-4361476" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+          <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
@@ -397,7 +399,7 @@ footer .bn{color:#aebdd8}
         <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI যদি ভালো বাংলা বোঝে, পড়াশোনা, চাষ, চিকিৎসা — সব জায়গায় কাজে লাগবে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <span class="sources">
-            <a class="source-link" href="https://www.tbsnews.net/bangladesh/bangladesh-seeks-equitable-access-inclusive-global-ai-governance-1634816" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+            <button type="button" class="source-link read-more">Read more</button>
           </span>
         </div>
       </article>
@@ -408,7 +410,7 @@ footer .bn{color:#aebdd8}
         <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> প্রাইমারি স্কুলে AI আসছে। কোন বাচ্চা কোথায় পিছিয়ে আছে, AI সেটা খুঁজে বের করতে সাহায্য করবে। সারা দেশের ৫১৩টা উপজেলায় এই কাজ হবে। তবে বাচ্চাদের তথ্য নিরাপদ থাকবে কিনা, সেই প্রশ্নও আছে।</p>
         <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI এখন আমাদের বাচ্চাদের ক্লাসরুমেও ঢুকছে। বাবা-মায়ের এটা জানা দরকার।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
-          <a class="source-link" href="https://bdnews24.com/education/2stf7ifjlu" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+          <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
@@ -418,7 +420,7 @@ footer .bn{color:#aebdd8}
         <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> এখন কথা বলেই কম্পিউটার চালানো যাচ্ছে। OpenAI-এর Skydive দিয়ে মুখে বললেই কাজ হবে। Claude Code-এও কথা বলে নির্দেশ দেওয়া যাচ্ছে, উত্তরও শোনা যাচ্ছে। টাইপ করার দিন আস্তে আস্তে কমে আসছে।</p>
         <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">টাইপ করার দিন কমে আসছে। সামনে কম্পিউটারের সাথে কথা বলেই কাজ হবে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
-          <a class="source-link" href="https://turbo.gadgets360.com/en/ai/meta-ai-talent-exit-superintelligence-labs-openai-anthropic-google-news-9173229" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+          <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
@@ -438,27 +440,27 @@ footer .bn{color:#aebdd8}
         <h3>17 December 2026</h3>
         <p class="day-bn">বৃহস্পতিবার · আজ</p>
         <ul>
-          <li><div class="arch-item" data-open-story="1" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Google's AI found 100+ hidden security holes in 48 hours</span><span class="arch-bn">Gemini Titanium-এর চমক</span><a class="source-link" href="https://ai.info/daily/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
-          <li><div class="arch-item" data-open-story="4" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Perplexity released a powerful AI anyone can build on</span><span class="arch-bn">Hydra 1 Flash, সবার জন্য open</span><a class="source-link" href="https://ai.info/daily/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+          <li><div class="arch-item" data-open-story="1" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Google's AI found 100+ hidden security holes in 48 hours</span><span class="arch-bn">Gemini Titanium-এর চমক</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="4" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Perplexity released a powerful AI anyone can build on</span><span class="arch-bn">Hydra 1 Flash, সবার জন্য open</span><button type="button" class="source-link read-more">Read more</button></div></li>
         </ul>
       </div>
       <div class="archive-day">
         <h3>16 December 2026</h3>
         <p class="day-bn">বুধবার</p>
         <ul>
-          <li><div class="arch-item" data-open-story="2" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Four US states sued to pause the most powerful AI</span><span class="arch-bn">AI থামাতে কোর্টে চার স্টেট</span><a class="source-link" href="https://mpklu.github.io/newsdigests/2026-12-16-daily-digest/" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
-          <li><div class="arch-item" data-open-story="3" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">One company, 5,300 people — and 43,000 AI helpers</span><span class="arch-bn">একজনের পেছনে ৮টা AI helper</span><a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
-          <li><div class="arch-item" data-open-story="5" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Meta's AI makes images and video, talks through glasses</span><span class="arch-bn">চশমায় কথা বলা AI</span><a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
-          <li><div class="arch-item" data-open-story="6" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Google's Lyria 4 can make a full 5-minute song</span><span class="arch-bn">এক লাইন লিখলেই পুরো গান</span><a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
-          <li><div class="arch-item" data-open-story="8" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Bangladesh asked the UN for fair access to AI</span><span class="arch-bn">জাতিসংঘে বাংলাদেশের দাবি</span><a class="source-link" href="https://www.tbsnews.net/bangladesh/bangladesh-seeks-equitable-access-inclusive-global-ai-governance-1634816" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+          <li><div class="arch-item" data-open-story="2" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Four US states sued to pause the most powerful AI</span><span class="arch-bn">AI থামাতে কোর্টে চার স্টেট</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="3" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">One company, 5,300 people — and 43,000 AI helpers</span><span class="arch-bn">একজনের পেছনে ৮টা AI helper</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="5" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Meta's AI makes images and video, talks through glasses</span><span class="arch-bn">চশমায় কথা বলা AI</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="6" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Google's Lyria 4 can make a full 5-minute song</span><span class="arch-bn">এক লাইন লিখলেই পুরো গান</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="8" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Bangladesh asked the UN for fair access to AI</span><span class="arch-bn">জাতিসংঘে বাংলাদেশের দাবি</span><button type="button" class="source-link read-more">Read more</button></div></li>
         </ul>
       </div>
       <div class="archive-day">
         <h3>15 December 2026</h3>
         <p class="day-bn">মঙ্গলবার</p>
         <ul>
-          <li><div class="arch-item" data-open-story="7" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Only 7.8% of working-age Bangladeshis use generative AI</span><span class="arch-bn">বাংলাদেশ এখনো পিছিয়ে — সুযোগও বড়</span><a class="source-link" href="https://www.thedailystar.net/news/news/only-78-bangladeshs-working-age-people-use-generative-ai-4361476" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
-          <li><div class="arch-item" data-open-story="9" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">AI is coming to Bangladesh's primary schools</span><span class="arch-bn">বাচ্চাদের ক্লাসরুমে AI</span><a class="source-link" href="https://bdnews24.com/education/2stf7ifjlu" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+          <li><div class="arch-item" data-open-story="7" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Only 7.8% of working-age Bangladeshis use generative AI</span><span class="arch-bn">বাংলাদেশ এখনো পিছিয়ে — সুযোগও বড়</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="9" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">AI is coming to Bangladesh's primary schools</span><span class="arch-bn">বাচ্চাদের ক্লাসরুমে AI</span><button type="button" class="source-link read-more">Read more</button></div></li>
         </ul>
       </div>
     </div>
@@ -913,8 +915,9 @@ footer .bn{color:#aebdd8}
     var target = document.getElementById(id);
     if (target) target.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'start'});
   }
-  // Clicking a card/headline/summary (home or archive) opens the story's
-  // own page inside this site. Only the "আসল খবরটা পড়ুন" button leaves.
+  // Clicking a card/headline/summary or its "Read more" button (home or
+  // archive) opens the story's own page inside this site. The external
+  // "আসল খবরটা পড়ুন" source link lives only at the bottom of that page.
   function openStory(id, pushHash){
     var s = STORIES[id];
     if (!s) return false;
@@ -946,11 +949,11 @@ footer .bn{color:#aebdd8}
   }
   document.querySelectorAll('[data-open-story]').forEach(function(el){
     el.addEventListener('click', function(e){
-      if (e.target.closest('a')) return; // the source button goes outside
+      if (e.target.closest('a')) return; // no external links on cards; safety net only
       openStory(el.getAttribute('data-open-story'));
     });
     el.addEventListener('keydown', function(e){
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a,button')) return; // Read more button activates natively
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openStory(el.getAttribute('data-open-story'));
