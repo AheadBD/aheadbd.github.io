@@ -31,13 +31,11 @@ a{color:inherit}
 .topbar{background:var(--navy);color:#d7deee;font-size:.84rem}
 .topbar-in{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:9px 0}
 .topbar .free{color:var(--gold2);font-weight:700}
-.masthead{text-align:center;padding:44px 0 6px}
+.masthead{text-align:center;padding:44px 0 28px}
 .masthead .kicker{font-family:var(--bangla);font-size:1rem;font-weight:600;color:var(--gold);margin:0}
 .masthead h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.9rem,9vw,5.6rem);line-height:1;color:var(--navy);margin:8px 0 10px}
-.masthead h1 em{font-style:italic;font-weight:800;color:var(--gold)}
 .masthead .tag{font-family:var(--bangla-serif);font-size:clamp(1.02rem,2.6vw,1.3rem);color:var(--brown);margin:0}
 .masthead .tag b{color:var(--navy)}
-.masthead .tag::after{content:"";display:block;width:7px;height:7px;margin:20px auto 0;background:var(--gold2);transform:rotate(45deg)}
 /* main destination tabs */
 nav{position:sticky;top:0;z-index:60;background:rgba(251,246,234,.92);backdrop-filter:blur(12px);box-shadow:0 14px 28px -24px rgba(16,35,63,.45)}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0}
@@ -51,7 +49,6 @@ nav{position:sticky;top:0;z-index:60;background:rgba(251,246,234,.92);backdrop-f
 .tab[aria-selected="true"] .bn{color:var(--gold2)}
 .tabs .spacer{flex:1}
 .tabs .mini{font-family:var(--serif);font-weight:900;color:var(--navy);white-space:nowrap;font-size:1.05rem}
-.tabs .mini span{color:var(--gold)}
 @media(max-width:760px){.tabs .mini{display:none}}
 /* sections */
 section{padding:52px 0}
@@ -215,7 +212,6 @@ section[id],article[id]{scroll-margin-top:92px}
 footer{background:var(--navy);color:#c6d0e4;padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .foot-in{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between}
 .foot-brand{font-family:var(--serif);font-weight:900;font-size:1.55rem;color:var(--cream)}
-.foot-brand span{color:var(--gold2)}
 footer p{margin:0;font-size:.9rem}
 footer .bn{color:#aebdd8}
 .foot-credit a{color:var(--cream);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold2);text-underline-offset:3px;cursor:pointer}
@@ -237,7 +233,7 @@ footer .bn{color:#aebdd8}
   .top-art{padding:16px 18px 12px}
   .top-art svg{width:min(128px,38vw)}
   .top-body{padding:24px 22px 26px}
-  .masthead{padding:32px 0 2px}
+  .masthead{padding:32px 0 22px}
   .topbar-in{justify-content:center;text-align:center}
   .salman-hero{padding:40px 24px}
   .land-hero{padding:42px 0 34px}
@@ -257,7 +253,7 @@ footer .bn{color:#aebdd8}
 <header class="masthead">
   <div class="wrap">
     <p class="kicker">দুনিয়া বদলে যাচ্ছে। প্রতিদিনের AI খবর, মাত্র ১ মিনিটে।</p>
-    <h1>A<em>head</em></h1>
+    <h1>Ahead</h1>
     <p class="tag">The world is changing fast. <b>Today's AI news, in just 1 minute.</b></p>
   </div>
 </header>
@@ -267,7 +263,7 @@ footer .bn{color:#aebdd8}
     <button type="button" class="tab bn-tab" role="tab" data-nav="today" aria-selected="true">আজকের খবর</button>
     <button type="button" class="tab bn-tab" role="tab" data-nav="old" aria-selected="false">পুরনো খবর</button>
     <span class="spacer"></span>
-    <span class="mini">A<span>head</span></span>
+    <span class="mini">Ahead</span>
   </div>
 </nav>
 
@@ -708,7 +704,7 @@ footer .bn{color:#aebdd8}
 
 <footer>
   <div class="wrap foot-in">
-    <p class="foot-brand">A<span>head</span></p>
+    <p class="foot-brand">Ahead</p>
     <p class="foot-credit">— <a href="https://www.linkedin.com/in/salmaniqbalbappy/" target="_blank" rel="noopener noreferrer">Salman Iqbal</a></p>
   </div>
 </footer>
