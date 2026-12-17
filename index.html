@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Ahead — দুনিয়া বদলে যাচ্ছে। প্রতিদিনের AI খবর, মাত্র ১ মিনিটে। Plus Qawlan Sadida daily reminders and Salman Iqbal on LinkedIn.">
+<link rel="icon" href="data:,">
+<title>Ahead — দুনিয়া বদলে যাচ্ছে। প্রতিদিনের AI খবর, মাত্র ১ মিনিটে।</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf6ea; --cream2:#f4ead3; --paper:#fffdf7;
+  --navy:#10233f; --navy2:#1a365e; --ink:#22304a; --muted:#5c6780;
+  --gold:#a87f33; --gold2:#c9a45c; --brown:#5c4033; --line:#e0d0ab;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,sans-serif;
+  --bangla:"Hind Siliguri","Noto Serif Bengali",sans-serif;
+  --bangla-serif:"Noto Serif Bengali",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.bn{font-family:var(--bangla)}
+.view[hidden]{display:none}
+/* top bar + masthead */
+.topbar{background:var(--navy);color:#d7deee;font-size:.84rem}
+.topbar-in{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:space-between;padding:9px 0}
+.topbar .free{color:var(--gold2);font-weight:700}
+.masthead{text-align:center;padding:44px 0 6px}
+.masthead .kicker{font-family:var(--bangla);font-size:1rem;font-weight:600;color:var(--gold);margin:0}
+.masthead h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.9rem,9vw,5.6rem);line-height:1;color:var(--navy);margin:8px 0 10px}
+.masthead h1 em{font-style:italic;font-weight:800;color:var(--gold)}
+.masthead .tag{font-family:var(--bangla-serif);font-size:clamp(1.02rem,2.6vw,1.3rem);color:var(--brown);margin:0}
+.masthead .tag b{color:var(--navy)}
+.masthead .tag::after{content:"";display:block;width:7px;height:7px;margin:20px auto 0;background:var(--gold2);transform:rotate(45deg)}
+/* main destination tabs */
+nav{position:sticky;top:0;z-index:60;background:rgba(251,246,234,.92);backdrop-filter:blur(12px);box-shadow:0 14px 28px -24px rgba(16,35,63,.45)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:46px;padding:11px 24px;border-radius:999px;border:0;background:var(--cream2);font-family:var(--sans);font-weight:800;font-size:.95rem;color:var(--navy);cursor:pointer;white-space:nowrap;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.tab .bn{font-weight:600;color:var(--muted);font-size:.88em}
+.tab.bn-tab{font-family:var(--bangla);font-size:1.02rem}
+.tab:hover{background:#ecdcb8}
+.tab:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--cream);box-shadow:0 10px 20px -12px rgba(16,35,63,.65)}
+.tab[aria-selected="true"] .bn{color:var(--gold2)}
+.tabs .spacer{flex:1}
+.tabs .mini{font-family:var(--serif);font-weight:900;color:var(--navy);white-space:nowrap;font-size:1.05rem}
+.tabs .mini span{color:var(--gold)}
+@media(max-width:760px){.tabs .mini{display:none}}
+/* sections */
+section{padding:52px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:28px}
+.sec-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.8rem,4.5vw,2.6rem);color:var(--navy);margin:0;line-height:1.1}
+.sec-head h2 .bn{font-family:var(--bangla-serif);font-weight:700;font-size:.7em;color:var(--gold)}
+.sec-head p{margin:0;color:var(--muted);font-size:.95rem}
+.sec-head h2.bn-head{font-family:var(--bangla-serif);font-weight:700}
+/* stories */
+.top-story{display:grid;grid-template-columns:1.5fr .5fr;background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -34px rgba(16,35,63,.5)}
+.top-art{background:linear-gradient(165deg,var(--navy2),var(--navy) 72%);display:flex;align-items:center;justify-content:center;padding:28px 24px;min-height:0;order:2}
+.top-art svg{width:min(205px,78%);height:auto}
+.top-body{padding:34px 38px;order:1}
+.cat-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.cat{font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);border:1.5px solid var(--gold2);border-radius:999px;padding:4px 11px}
+.cat.solid{background:var(--gold);border-color:var(--gold);color:#fff}
+.meta{font-size:.84rem;font-weight:600;color:var(--muted)}
+.top-body h2{font-family:var(--serif);font-weight:900;font-size:clamp(1.9rem,4.4vw,2.85rem);line-height:1.12;color:var(--navy);margin:0 0 16px}
+.bn-summary{font-family:var(--bangla);font-size:1.08rem;line-height:1.85;color:#33415e;margin:0 0 18px}
+.bn-summary .label{font-weight:700;color:var(--gold)}
+.why{background:var(--cream2);border-radius:14px;padding:16px 18px;margin:0 0 20px}
+.why p{margin:0;font-size:.96rem;color:var(--brown)}
+.why .why-label{font-family:var(--bangla);font-weight:700;color:var(--navy)}
+.story-foot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+.story-foot>.sources,.story-foot>.source-link{order:1}
+.story-foot>.read-time{order:2}
+.read-time{font-size:.85rem;font-weight:700;color:var(--muted)}
+.sources{display:flex;flex-wrap:wrap;gap:4px 14px}
+.source-link{font-family:var(--bangla);font-weight:700;font-size:.98rem;text-align:center;justify-content:center;white-space:normal;color:var(--cream);background:var(--navy);border:1.5px solid var(--navy);border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;position:relative;z-index:2}
+.source-link:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+a[href^="http"]{cursor:pointer;position:relative;z-index:2}
+.btn,.reminder .r-links a{cursor:pointer}
+.reminder .r-links a{min-height:48px}
+section[id],article[id]{scroll-margin-top:92px}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:28px}
+.filters button{min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-family:var(--sans);font-weight:700;font-size:.92rem;color:var(--ink);cursor:pointer}
+.filters button .bn{font-weight:600;color:var(--muted)}
+.filters button:hover{border-color:var(--gold)}
+.filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.filters button[aria-pressed="true"] .bn{color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.story{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+.story[hidden]{display:none}
+.story h3{font-family:var(--serif);font-weight:800;font-size:1.42rem;line-height:1.22;color:var(--navy);margin:0 0 12px}
+.story .bn-summary{font-size:1rem;margin-bottom:14px}
+.story .why{padding:13px 15px;margin-bottom:16px}
+.story .why p{font-size:.92rem}
+.story .story-foot{margin-top:auto}
+.no-results{display:none;text-align:center;color:var(--muted);font-family:var(--bangla);font-size:1.05rem;padding:34px 0}
+.no-results.show{display:block}
+/* clickable cards -> internal detail */
+[data-open-story]{cursor:pointer}
+[data-open-story]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.story[data-open-story]:hover,.top-story[data-open-story]:hover{border-color:var(--gold2)}
+.story[data-open-story]:hover h3,.top-story[data-open-story]:hover h2{text-decoration:underline;text-decoration-color:var(--gold2);text-underline-offset:5px}
+.arch-item[data-open-story]{border-radius:12px}
+.arch-item[data-open-story]:hover .arch-title{text-decoration:underline;text-decoration-color:var(--gold2);text-underline-offset:4px}
+/* internal story detail */
+.story-detail{max-width:760px;margin:0 auto}
+.story-detail .back-btn{font-family:var(--bangla);margin-bottom:30px}
+.detail-art{background:linear-gradient(165deg,var(--navy2),var(--navy) 72%);border-radius:22px;display:flex;align-items:center;justify-content:center;padding:30px 24px;margin:0 0 30px}
+.detail-art[hidden]{display:none}
+.detail-art svg{width:min(230px,70%);height:auto}
+.story-detail h2{font-family:var(--serif);font-weight:900;font-size:clamp(2rem,5.2vw,3.1rem);line-height:1.14;color:var(--navy);margin:0 0 22px}
+.detail-summary{background:var(--cream2);border:1px solid var(--line);border-radius:16px;padding:20px 24px 22px;margin:0 0 32px}
+.detail-summary h3{font-family:var(--bangla-serif);font-weight:700;font-size:1.22rem;color:var(--navy);margin:0 0 8px}
+.detail-summary p{font-family:var(--bangla);font-size:1.08rem;line-height:1.85;color:#33415e;margin:0}
+.detail-body{font-family:var(--bangla);font-size:1.13rem;line-height:1.9;color:#33415e}
+.detail-body p{margin:0 0 18px}
+.detail-body .label{font-weight:700;color:var(--gold)}
+.detail-body h3{font-family:var(--bangla);font-weight:700;font-size:1.18rem;color:var(--navy);margin:30px 0 8px}
+.detail-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:22px;text-align:left}
+/* archive */
+.band{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.archive-day h3{font-family:var(--serif);font-weight:900;font-size:1.5rem;color:var(--navy);margin:0}
+.archive-day .day-bn{font-family:var(--bangla);color:var(--gold);font-weight:700;font-size:.92rem;margin:0 0 14px}
+.archive-day ul{list-style:none;margin:0;padding:0}
+.archive-day li{border-top:1px solid var(--line)}
+.archive-day .arch-item{display:block;padding:13px 2px 16px;text-align:left}
+.archive-day .arch-item .source-link{margin-top:12px}
+.arch-title{font-weight:700;color:var(--navy);font-size:.98rem;line-height:1.4;display:block}
+.arch-bn{font-family:var(--bangla);color:var(--muted);font-size:.9rem;display:block;margin-top:2px}
+/* small quiet links at the very bottom */
+.bottom-links{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:center;border-top:1px solid var(--line);padding-top:26px}
+.bottom-links button{background:none;border:0;padding:10px 4px;min-height:44px;font-family:var(--sans);font-size:.92rem;font-weight:700;color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold2);text-underline-offset:4px}
+.bottom-links button:hover{color:var(--navy)}
+/* landing pages shared */
+.back-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;font-family:var(--sans);font-weight:800;font-size:.92rem;color:var(--brown);cursor:pointer}
+.back-btn:hover{background:var(--cream2)}
+.land-hero{text-align:center;padding:56px 0 44px}
+.land-hero svg.mark{width:min(240px,70%);height:auto;display:block;margin:0 auto 10px}
+.land-hero .l-kicker{font-family:var(--bangla);font-weight:700;color:var(--gold);margin:0;font-size:1.02rem}
+.land-hero h2{font-family:var(--serif);font-weight:900;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.05;color:var(--navy);margin:8px 0 12px}
+.land-hero h2 em{font-style:italic;color:var(--gold)}
+.land-hero .l-bio{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,3vw,1.5rem);color:var(--brown);max-width:44rem;margin:0 auto 14px;line-height:1.5}
+.land-hero .l-sub{font-family:var(--bangla);font-size:1.08rem;color:#44506a;max-width:42rem;margin:0 auto 26px;line-height:1.85}
+.btn-row{display:flex;flex-wrap:wrap;gap:11px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:800;font-size:.95rem;text-decoration:none;cursor:pointer;font-family:var(--sans)}
+.btn-navy{background:var(--navy);color:var(--cream);border:1.5px solid var(--navy)}
+.btn-navy:hover{background:var(--navy2)}
+.btn-brown{background:var(--brown);color:var(--cream);border:1.5px solid var(--brown)}
+.btn-ghost{border:1.5px solid var(--gold);color:var(--brown);background:transparent}
+.btn-ghost:hover{background:var(--cream2)}
+/* qawlan */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.principle{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px}
+.principle h3{font-family:var(--serif);font-size:1.35rem;font-weight:800;color:var(--brown);margin:0 0 6px}
+.principle p{margin:0;font-size:.95rem;color:var(--muted)}
+.principle p .bn{display:block;margin-top:5px;color:#44506a}
+.reminders{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.reminder{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.reminder .day{display:inline-flex;align-self:flex-start;background:var(--cream2);color:var(--brown);font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 13px;margin-bottom:14px}
+.reminder h3{font-family:var(--bangla-serif);font-weight:700;font-size:1.45rem;line-height:1.55;color:var(--navy);margin:0 0 8px}
+.reminder .ref{font-size:.9rem;font-weight:700;color:var(--gold);margin:0 0 20px}
+.reminder .r-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+.reminder .r-links a{flex:1 1 auto;justify-content:center;display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:999px;font-weight:800;font-size:.88rem;text-decoration:none;text-align:center}
+.r-fb{background:var(--navy);color:var(--cream)}
+.r-reel{border:1.5px solid var(--gold);color:var(--brown)}
+.r-yt{background:var(--brown);color:var(--cream)}
+.reminder .r-links a:hover{filter:brightness(1.1)}
+.weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.week{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px 22px}
+.week .wk{font-size:.74rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.week h3{font-family:var(--serif);font-size:1.45rem;font-weight:800;color:var(--navy);margin:6px 0}
+.week p{margin:0;font-size:.92rem;color:var(--muted)}
+.week p .bn{display:block;margin-top:4px}
+.books{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.book{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:6px 18px 18px 6px;overflow:hidden}
+.book .spine{flex:0 0 13px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.book:nth-child(even) .spine{background:linear-gradient(180deg,#7a5a44,var(--brown))}
+.book .b-in{padding:22px}
+.book .pages{font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+.book h3{font-family:var(--serif);font-size:1.32rem;font-weight:800;color:var(--navy);margin:4px 0 6px;line-height:1.25}
+.book h3 .bn{font-family:var(--bangla-serif);font-size:1.18rem}
+.book p{margin:0;font-size:.92rem;color:var(--muted)}
+/* salman */
+.salman-hero{background:linear-gradient(170deg,var(--navy2),var(--navy) 72%);color:var(--cream);border-radius:24px;padding:52px 40px;text-align:center;position:relative;overflow:hidden}
+.salman-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 320px at 50% -100px,rgba(201,164,92,.32),transparent 65%);pointer-events:none}
+.salman-hero>*{position:relative}
+.salman-hero .l-kicker{color:var(--gold2);font-family:var(--bangla);font-weight:700;margin:0}
+.salman-hero h2{font-family:var(--serif);font-weight:900;font-size:clamp(2.6rem,7vw,4.4rem);margin:8px 0 6px;line-height:1.05;color:var(--cream)}
+.salman-hero h2 em{font-style:italic;color:var(--gold2)}
+.salman-hero .headline{color:#d7deee;font-size:1rem;max-width:46rem;margin:0 auto 14px;line-height:1.8}
+.salman-hero .motto{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--gold2);margin:0 0 26px}
+.btn-cream{background:var(--cream);color:var(--navy);border:1.5px solid var(--cream)}
+.btn-outline-cream{border:1.5px solid rgba(251,246,234,.55);color:var(--cream);background:transparent}
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:start}
+.timeline{border-left:1px solid var(--line);margin-left:6px;padding-left:30px;display:grid;gap:32px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-37px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--cream);border:3px solid var(--gold)}
+.tl-when{font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin:0}
+.tl-item h3{font-family:var(--serif);font-size:1.5rem;font-weight:800;color:var(--navy);margin:2px 0;line-height:1.2}
+.tl-item p{margin:0;color:var(--muted);font-size:.95rem}
+.lessons{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lesson{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.lesson h3{font-size:1.02rem;color:var(--navy);margin:0 0 4px}
+.lesson p{margin:0;font-size:.9rem;color:var(--muted)}
+.lesson p .bn{display:block;margin-top:3px;color:#44506a}
+/* footer */
+footer{background:var(--navy);color:#c6d0e4;padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot-in{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between}
+.foot-brand{font-family:var(--serif);font-weight:900;font-size:1.55rem;color:var(--cream)}
+.foot-brand span{color:var(--gold2)}
+footer p{margin:0;font-size:.9rem}
+footer .bn{color:#aebdd8}
+.foot-credit a{color:var(--cream);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold2);text-underline-offset:3px;cursor:pointer}
+.foot-credit a:hover{color:var(--gold2)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tab{transition:none}}
+@media(max-width:980px){
+  .top-story{grid-template-columns:1fr}
+  .top-art{order:1;min-height:0;padding:18px 20px 14px}
+  .top-art svg{width:min(150px,42vw)}
+  .top-body{order:2;padding:26px 28px 28px}
+  .grid,.principles,.books{grid-template-columns:1fr 1fr}
+  .archive-grid,.weeks{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr;gap:42px}
+}
+@media(max-width:620px){
+  .wrap{padding:0 18px}
+  section{padding:42px 0}
+  .grid,.archive-grid,.reminders,.weeks,.books,.principles,.lessons{grid-template-columns:1fr}
+  .top-art{padding:16px 18px 12px}
+  .top-art svg{width:min(128px,38vw)}
+  .top-body{padding:24px 22px 26px}
+  .masthead{padding:32px 0 2px}
+  .topbar-in{justify-content:center;text-align:center}
+  .salman-hero{padding:40px 24px}
+  .land-hero{padding:42px 0 34px}
+  .tab{padding:11px 10px;font-size:.88rem;flex:1 1 30%;text-align:center;white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="bn">বৃহস্পতিবার ১৭ ডিসেম্বর ২০২৬</span>
+    <span class="free">Free for everyone · <span class="bn">সবার জন্য ফ্রি</span></span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">দুনিয়া বদলে যাচ্ছে। প্রতিদিনের AI খবর, মাত্র ১ মিনিটে।</p>
+    <h1>A<em>head</em></h1>
+    <p class="tag">The world is changing fast. <b>Today's AI news, in just 1 minute.</b></p>
+  </div>
+</header>
+
+<nav aria-label="Main destinations">
+  <div class="wrap tabs" role="tablist" aria-label="Site sections">
+    <button type="button" class="tab bn-tab" role="tab" data-nav="today" aria-selected="true">আজকের খবর</button>
+    <button type="button" class="tab bn-tab" role="tab" data-nav="old" aria-selected="false">পুরনো খবর</button>
+    <span class="spacer"></span>
+    <span class="mini">A<span>head</span></span>
+  </div>
+</nav>
+
+<!-- ===================== VIEW: TECH NEWS (HOME) ===================== -->
+<main class="view" id="view-home">
+<section id="today" style="padding-top:34px">
+  <div class="wrap">
+    <article class="top-story" id="story-1" data-open-story="1" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন">
+      <div class="top-body">
+        <div class="cat-row"><span class="cat">AI</span><span class="meta">16–17 Dec 2026</span></div>
+        <h2>Google's new AI found 100+ hidden security holes in just 48 hours</h2>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Google একটা AI বানিয়েছে, নাম Gemini Titanium। মাত্র ২ দিনে এটা সফটওয়্যারের ১০০টার বেশি লুকানো দুর্বল জায়গা খুঁজে বের করেছে। পাঁচটা বিশ্বস্ত টিম এটা দিয়ে test করেছে। Google-এর নিজের Chrome টিমও এটা দিয়ে ১৪০টা নতুন সমস্যা পেয়েছে। কিন্তু Google এটা সবার হাতে দিচ্ছে না, শুধু বিশ্বস্ত কিছু টিমকে দিচ্ছে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">ভালো মানুষের হাতে থাকলে আমাদের ফোন আর অ্যাপ নিরাপদ হবে। খারাপ মানুষের হাতে গেলে ঠিক উল্টোটা হবে।</span></p></div>
+        <div class="story-foot">
+          <span class="read-time">1 min read · <span class="bn">১ মিনিটের খবর</span></span>
+          <span class="sources">
+            <a class="source-link" href="https://ai.info/daily/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+          </span>
+        </div>
+      </div>
+      <div class="top-art" aria-hidden="true">
+        <svg viewBox="0 0 400 300" fill="none" stroke="#c9a45c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M200 34l104 38v78c0 64-44 102-104 124C140 252 96 214 96 150V72l104-38Z" fill="rgba(201,164,92,.10)"/>
+          <path d="M200 58l80 29v63c0 50-34 81-80 99-46-18-80-49-80-99V87l80-29Z" stroke-width="1.6" opacity=".6"/>
+          <rect x="164" y="114" width="72" height="72" rx="10" fill="rgba(251,246,234,.08)"/>
+          <circle cx="200" cy="150" r="13" fill="rgba(201,164,92,.35)"/>
+          <path d="M182 114V94M200 114V94M218 114V94M182 206v-20M200 206v-20M218 206v-20M164 132h-20M164 150h-20M164 168h-20M256 132h-20M256 150h-20M256 168h-20"/>
+          <circle cx="292" cy="216" r="34" stroke="#fbf6ea" fill="rgba(16,35,63,.55)"/>
+          <path d="M317 241l30 30" stroke="#fbf6ea" stroke-width="5"/>
+          <path d="M292 200v32M276 216h32" stroke="#fbf6ea" stroke-width="2"/>
+        </svg>
+      </div>
+    </article>
+    <div class="filters" style="margin-top:36px" role="group" aria-label="Filter stories by category">
+      <button type="button" data-filter="all" aria-pressed="true">All <span class="bn">সব</span></button>
+      <button type="button" data-filter="ai" aria-pressed="false">AI</button>
+      <button type="button" data-filter="bangladesh" aria-pressed="false">Bangladesh <span class="bn">বাংলাদেশ</span></button>
+      <button type="button" data-filter="apps" aria-pressed="false">Apps &amp; Gadgets</button>
+      <button type="button" data-filter="world" aria-pressed="false">World Changing <span class="bn">বদলে যাচ্ছে বিশ্ব</span></button>
+    </div>
+    <div class="grid" id="story-grid">
+
+      <article class="story" id="story-2" data-open-story="2" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world ai">
+        <div class="cat-row"><span class="cat">World Changing</span><span class="meta">16 Dec 2026</span></div>
+        <h3>Four US states sued to pause the most powerful AI</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> আমেরিকার চারটা স্টেট কোর্টে গেছে। OpenAI, Anthropic, Google, Meta — বড় বড় AI কোম্পানির বিরুদ্ধে এই মামলা। তারা বলছে, বাইরের কেউ এসে safety check না করা পর্যন্ত নতুন বড় AI চালু হবে না। AI বানানো পর্যন্ত বন্ধ রাখতে হবে, এটাই তাদের দাবি।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI কত দ্রুত এগোবে, এখন কোর্টও সেটা ঠিক করে দিতে পারে।</span></p></div>
+        <div class="story-foot"><span class="read-time">1 min read</span>
+          <span class="sources">
+            <a class="source-link" href="https://mpklu.github.io/newsdigests/2026-12-16-daily-digest/" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+          </span>
+        </div>
+      </article>
+
+      <article class="story" id="story-3" data-open-story="3" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world ai">
+        <div class="cat-row"><span class="cat">World Changing</span><span class="meta">16 Dec 2026</span></div>
+        <h3>One company, 5,300 people — and 43,000 AI helpers</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> একটা কোম্পানিতে মানুষ ৫,৩০০ জন, কিন্তু AI helper চলছে প্রায় ৪৩,০০০টা। মানে একজন মানুষের পেছনে প্রায় ৮টা AI কাজ করছে। এটা Anthropic কোম্পানির নিজের হিসাব। অফিসে এখন মানুষ একা কাজ করে না, AI-কে দিয়ে কাজ করায়।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">অফিসের কাজ বদলে যাচ্ছে। সামনে মানুষ নিজে সব করবে না, AI-কে দিয়ে কাজ করাবে।</span></p></div>
+        <div class="story-foot"><span class="read-time">1 min read</span>
+          <a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+        </div>
+      </article>
+
+      <article class="story" id="story-4" data-open-story="4" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
+        <div class="cat-row"><span class="cat">AI</span><span class="meta">17 Dec 2026</span></div>
+        <h3>Perplexity released a powerful AI that anyone can build on</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Perplexity নতুন AI ছেড়েছে, নাম Hydra 1 Flash। অনেকগুলো AI মিলে ইন্টারনেটে খুঁজে রিসার্চ করতে পারে। একজন AI খোঁজে, আরেকজন মিলিয়ে দেখে — এভাবে টিমের মতো কাজ করে। ভালো খবর হলো, এটা open। অন্যরাও এটা নিয়ে নিজের AI develop করতে পারবে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">শক্তিশালী AI এখন আর শুধু বড় কোম্পানির হাতে থাকছে না।</span></p></div>
+        <div class="story-foot"><span class="read-time">1 min read</span>
+          <a class="source-link" href="https://ai.info/daily/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+        </div>
+      </article>
+
+      <article class="story" id="story-5" data-open-story="5" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="apps ai">
+        <div class="cat-row"><span class="cat">Apps &amp; Gadgets</span><span class="meta">16 Dec 2026</span></div>
+        <h3>Meta's AI now makes images and video — and talks through glasses</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Meta-র AI এখন ছবি আর ভিডিও বানাতে পারে। চশমায় কথা বলেও চালানো যায়। ভারতে এটা চালু হয়েছে। সেখানে এটা দিয়ে বাজার করা, টিকিট কাটা, ডাক্তারের appointment নেওয়া — এসবও করা যাচ্ছে। AI আর শুধু চ্যাটে নেই।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI আর শুধু চ্যাটে নেই। রোজকার জীবনে ঢুকে যাচ্ছে।</span></p></div>
+        <div class="story-foot"><span class="read-time">1 min read</span>
+          <span class="sources">
+            <a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+          </span>
+        </div>
+      </article>
+
+      <article class="story" id="story-6" data-open-story="6" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="apps ai">
+        <div class="cat-row"><span class="cat">Apps &amp; Gadgets</span><span class="meta">16 Dec 2026</span></div>
+        <h3>Google's Lyria 4 can make a full 5-minute song</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Google-এর নতুন AI দিয়ে গান বানানো যাবে, নাম Lyria 4। এক লাইন লিখলেই ৪৫ সেকেন্ড থেকে ৫ মিনিটের গান তৈরি। গানের আলাদা আলাদা অংশ পরে বদলানোও যাবে। মানে গান বানাতে এখন আর স্টুডিও লাগবে না, ফোনেই হবে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">গান বানানো এখন সবার জন্য সহজ হয়ে যাচ্ছে।</span></p></div>
+        <div class="story-foot"><span class="read-time">1 min read</span>
+          <a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+        </div>
+      </article>
+
+      <article class="story" id="story-7" data-open-story="7" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="bangladesh ai">
+        <div class="cat-row"><span class="cat solid">Bangladesh</span><span class="meta">15 Dec 2026</span></div>
+        <h3>Only 7.8% of working-age Bangladeshis use generative AI</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> বাংলাদেশে কাজের বয়সী মানুষের মধ্যে মাত্র ৭.৮% AI ব্যবহার করেছে। ভারতে এই সংখ্যা ১৭.৬%, আর নেদারল্যান্ডসে ৪২.১%। ঢাকায় একটা অনুষ্ঠানে এই হিসাব দেওয়া হয়েছে। বাংলাদেশের AI বাজার সামনে অনেক বড় হবে বলেও সেখানে বলা হয়েছে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">আমরা পিছিয়ে আছি, কিন্তু এটাই সুযোগ। এখন শিখলে এগিয়ে থাকা যাবে।</span></p></div>
+        <div class="story-foot"><span class="read-time">1 min read</span>
+          <a class="source-link" href="https://www.thedailystar.net/news/news/only-78-bangladeshs-working-age-people-use-generative-ai-4361476" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+        </div>
+      </article>
+
+      <article class="story" id="story-8" data-open-story="8" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="bangladesh ai">
+        <div class="cat-row"><span class="cat solid">Bangladesh</span><span class="meta">16 Dec 2026</span></div>
+        <h3>Bangladesh asked the UN for fair access to AI</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> বাংলাদেশ জাতিসংঘে বলেছে, AI-এর সুবিধা সবার পাওয়া উচিত। শুধু বড় দেশগুলো এগিয়ে গেলে হবে না। দেশে বাংলায় কাজ করে এমন AI বানানোর কাজও চলছে। সাথে মানুষকে AI শেখানোর কাজও চলছে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI যদি ভালো বাংলা বোঝে, পড়াশোনা, চাষ, চিকিৎসা — সব জায়গায় কাজে লাগবে।</span></p></div>
+        <div class="story-foot"><span class="read-time">1 min read</span>
+          <span class="sources">
+            <a class="source-link" href="https://www.tbsnews.net/bangladesh/bangladesh-seeks-equitable-access-inclusive-global-ai-governance-1634816" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+          </span>
+        </div>
+      </article>
+
+      <article class="story" id="story-9" data-open-story="9" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="bangladesh">
+        <div class="cat-row"><span class="cat solid">Bangladesh</span><span class="meta">15 Dec 2026</span></div>
+        <h3>AI is coming to Bangladesh's primary schools</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> প্রাইমারি স্কুলে AI আসছে। কোন বাচ্চা কোথায় পিছিয়ে আছে, AI সেটা খুঁজে বের করতে সাহায্য করবে। সারা দেশের ৫১৩টা উপজেলায় এই কাজ হবে। তবে বাচ্চাদের তথ্য নিরাপদ থাকবে কিনা, সেই প্রশ্নও আছে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI এখন আমাদের বাচ্চাদের ক্লাসরুমেও ঢুকছে। বাবা-মায়ের এটা জানা দরকার।</span></p></div>
+        <div class="story-foot"><span class="read-time">1 min read</span>
+          <a class="source-link" href="https://bdnews24.com/education/2stf7ifjlu" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+        </div>
+      </article>
+
+      <article class="story" id="story-10" data-open-story="10" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="apps ai">
+        <div class="cat-row"><span class="cat">Apps &amp; Gadgets</span><span class="meta">This week</span></div>
+        <h3>Talk to your computer — it now talks back and does the work</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> এখন কথা বলেই কম্পিউটার চালানো যাচ্ছে। OpenAI-এর Skydive দিয়ে মুখে বললেই কাজ হবে। Claude Code-এও কথা বলে নির্দেশ দেওয়া যাচ্ছে, উত্তরও শোনা যাচ্ছে। টাইপ করার দিন আস্তে আস্তে কমে আসছে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">টাইপ করার দিন কমে আসছে। সামনে কম্পিউটারের সাথে কথা বলেই কাজ হবে।</span></p></div>
+        <div class="story-foot"><span class="read-time">1 min read</span>
+          <a class="source-link" href="https://turbo.gadgets360.com/en/ai/meta-ai-talent-exit-superintelligence-labs-openai-anthropic-google-news-9173229" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+        </div>
+      </article>
+
+    </div>
+    <p class="no-results" id="no-results">এই ক্যাটাগরিতে আজ কোনো খবর নেই। <span lang="en">No stories in this category today.</span></p>
+  </div>
+</section>
+
+<section id="old-news" class="band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="bn-head">পুরনো খবর</h2>
+      <p class="bn">আগের দিনের খবর, তারিখ অনুযায়ী।</p>
+    </div>
+    <div class="archive-grid">
+      <div class="archive-day">
+        <h3>17 December 2026</h3>
+        <p class="day-bn">বৃহস্পতিবার · আজ</p>
+        <ul>
+          <li><div class="arch-item" data-open-story="1" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Google's AI found 100+ hidden security holes in 48 hours</span><span class="arch-bn">Gemini Titanium-এর চমক</span><a class="source-link" href="https://ai.info/daily/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+          <li><div class="arch-item" data-open-story="4" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Perplexity released a powerful AI anyone can build on</span><span class="arch-bn">Hydra 1 Flash, সবার জন্য open</span><a class="source-link" href="https://ai.info/daily/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+        </ul>
+      </div>
+      <div class="archive-day">
+        <h3>16 December 2026</h3>
+        <p class="day-bn">বুধবার</p>
+        <ul>
+          <li><div class="arch-item" data-open-story="2" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Four US states sued to pause the most powerful AI</span><span class="arch-bn">AI থামাতে কোর্টে চার স্টেট</span><a class="source-link" href="https://mpklu.github.io/newsdigests/2026-12-16-daily-digest/" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+          <li><div class="arch-item" data-open-story="3" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">One company, 5,300 people — and 43,000 AI helpers</span><span class="arch-bn">একজনের পেছনে ৮টা AI helper</span><a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+          <li><div class="arch-item" data-open-story="5" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Meta's AI makes images and video, talks through glasses</span><span class="arch-bn">চশমায় কথা বলা AI</span><a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+          <li><div class="arch-item" data-open-story="6" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Google's Lyria 4 can make a full 5-minute song</span><span class="arch-bn">এক লাইন লিখলেই পুরো গান</span><a class="source-link" href="https://wire.rundatarun.io/briefs/2026-12-17" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+          <li><div class="arch-item" data-open-story="8" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Bangladesh asked the UN for fair access to AI</span><span class="arch-bn">জাতিসংঘে বাংলাদেশের দাবি</span><a class="source-link" href="https://www.tbsnews.net/bangladesh/bangladesh-seeks-equitable-access-inclusive-global-ai-governance-1634816" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+        </ul>
+      </div>
+      <div class="archive-day">
+        <h3>15 December 2026</h3>
+        <p class="day-bn">মঙ্গলবার</p>
+        <ul>
+          <li><div class="arch-item" data-open-story="7" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Only 7.8% of working-age Bangladeshis use generative AI</span><span class="arch-bn">বাংলাদেশ এখনো পিছিয়ে — সুযোগও বড়</span><a class="source-link" href="https://www.thedailystar.net/news/news/only-78-bangladeshs-working-age-people-use-generative-ai-4361476" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+          <li><div class="arch-item" data-open-story="9" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">AI is coming to Bangladesh's primary schools</span><span class="arch-bn">বাচ্চাদের ক্লাসরুমে AI</span><a class="source-link" href="https://bdnews24.com/education/2stf7ifjlu" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="more" style="padding-top:8px;padding-bottom:40px">
+  <div class="wrap">
+    <div class="bottom-links">
+      <button type="button" data-goto="qawlan">Qawlan Sadida</button>
+      <button type="button" data-goto="salman">LinkedIn</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== VIEW: STORY DETAIL (INTERNAL) ===================== -->
+<main class="view" id="view-story" hidden>
+  <section style="padding-top:30px">
+    <div class="wrap">
+      <article class="story-detail" id="story-detail">
+        <button type="button" class="back-btn" id="detail-back">← আজকের খবর</button>
+        <div class="cat-row"><span class="cat" id="detail-cat"></span><span class="meta" id="detail-date"></span></div>
+        <h2 id="detail-title"></h2>
+        <div class="detail-art" id="detail-art" hidden aria-hidden="true">
+          <svg viewBox="0 0 400 300" fill="none" stroke="#c9a45c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M200 34l104 38v78c0 64-44 102-104 124C140 252 96 214 96 150V72l104-38Z" fill="rgba(201,164,92,.10)"/>
+            <path d="M200 58l80 29v63c0 50-34 81-80 99-46-18-80-49-80-99V87l80-29Z" stroke-width="1.6" opacity=".6"/>
+            <rect x="164" y="114" width="72" height="72" rx="10" fill="rgba(251,246,234,.08)"/>
+            <circle cx="200" cy="150" r="13" fill="rgba(201,164,92,.35)"/>
+            <path d="M182 114V94M200 114V94M218 114V94M182 206v-20M200 206v-20M218 206v-20M164 132h-20M164 150h-20M164 168h-20M256 132h-20M256 150h-20M256 168h-20"/>
+            <circle cx="292" cy="216" r="34" stroke="#fbf6ea" fill="rgba(16,35,63,.55)"/>
+            <path d="M317 241l30 30" stroke="#fbf6ea" stroke-width="5"/>
+            <path d="M292 200v32M276 216h32" stroke="#fbf6ea" stroke-width="2"/>
+          </svg>
+        </div>
+        <aside class="detail-summary" lang="bn" aria-label="সারসংক্ষেপ">
+          <h3>সারসংক্ষেপ</h3>
+          <p id="detail-summary"></p>
+        </aside>
+        <div class="detail-body" lang="bn">
+          <div id="detail-paras"></div>
+        </div>
+        <div class="detail-foot">
+          <a class="source-link" id="detail-source" href="#" target="_blank" rel="noopener noreferrer">আসল খবরটা পড়ুন</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== VIEW: QAWLAN SADIDA ===================== -->
+<main class="view" id="view-qawlan" hidden>
+  <div class="wrap" style="padding-top:26px">
+    <button type="button" class="back-btn" data-goto="home">← আজকের খবর</button>
+  </div>
+
+  <div class="wrap land-hero">
+    <svg class="mark" viewBox="0 0 320 210" fill="none" stroke="#a87f33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M112 92a48 48 0 0 1 96 0" fill="rgba(201,164,92,.22)"/>
+      <path d="M160 26V10M106 40l-11-12M214 40l11-12M88 72l-16-6M232 72l16-6"/>
+      <path d="M160 116c-24-15-56-18-92-10v58c36-8 68-5 92 10 24-15 56-18 92-10v-58c-36-8-68-5-92 10Z" fill="rgba(201,164,92,.10)"/>
+      <path d="M160 116v58"/>
+      <path d="M86 124c20-4 40-2 58 7M86 142c20-4 40-2 58 7M176 131c18-9 38-11 58-7M176 149c18-9 38-11 58-7" stroke-width="1.9" opacity=".75"/>
+    </svg>
+    <p class="l-kicker">প্রতিদিন একটা ছোট স্টেপ</p>
+    <h2>Qawlan <em>Sadida</em></h2>
+    <p class="l-bio">Quiet reminders from the Seerah, Hadith &amp; Sunnah—turning timeless wisdom into one daily step.</p>
+    <p class="l-sub" lang="bn">প্রতিদিন একটা পোস্টার আর একটা ছোট ভিডিও। শুধু সহিহ হাদিস, সূত্রসহ। রোজকার ভাষায়। শেষে আজই করার মতো একটা ছোট কাজ।</p>
+    <div class="btn-row">
+      <a class="btn btn-brown" href="https://www.facebook.com/qawlansadida.official" target="_blank" rel="noopener noreferrer">Facebook Page ↗</a>
+      <a class="btn btn-ghost" href="https://www.youtube.com/@qawlansadida.official" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/qawlansadida.official/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </div>
+  </div>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="principles">
+        <article class="principle">
+          <h3>Only Sahih, with references</h3>
+          <p>Every reminder rests on an authentic hadith, cited in full so you can verify it yourself.<span class="bn" lang="bn">শুধু সহিহ হাদিস — সূত্রসহ, নিজে যাচাই করা যায়।</span></p>
+        </article>
+        <article class="principle">
+          <h3>In everyday Bangla</h3>
+          <p>In everyday language, for everyone — not only students of knowledge.<span class="bn" lang="bn">রোজকার ভাষায়, সবার জন্য।</span></p>
+        </article>
+        <article class="principle">
+          <h3>One clear daily action</h3>
+          <p>Each reminder ends with a single small step you can actually take today.<span class="bn" lang="bn">প্রতিদিন একটা ছোট, পরিষ্কার কাজ।</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Recent Reminders <span class="bn">· শেষ কয়েক দিনের রিমাইন্ডার</span></h2>
+      </div>
+      <div class="reminders">
+
+        <article class="reminder">
+          <span class="day">Day 4 · ৪র্থ দিন</span>
+          <h3 lang="bn">ওযুর পানির সঙ্গে গুনাহও ঝরে যায়?</h3>
+          <p class="ref">Sahih Muslim 244</p>
+          <div class="r-links">
+            <a class="r-fb" href="https://facebook.com/61597373440166/posts/pfbid0Ui3RoHBzyGB4zrs9y9AQDgwAMhjRc46JQhwgAopFUpmVtpJMcqPFisoqCyDuykfRl/" target="_blank" rel="noopener noreferrer">Facebook পোস্ট ↗</a>
+            <a class="r-reel" href="https://facebook.com/reel/1691474625805420/" target="_blank" rel="noopener noreferrer">Facebook Reel ↗</a>
+            <a class="r-yt" href="https://youtube.com/shorts/xQfy7Khh1PQ" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          </div>
+        </article>
+
+        <article class="reminder">
+          <span class="day">Day 3 · ৩য় দিন</span>
+          <h3 lang="bn">সাগরের ফেনার মতো গুনাহও মুছে যেতে পারে? সুবহানাল্লাহি ওয়া বিহামদিহি 100x</h3>
+          <p class="ref">Sahih Bukhari 6405 · Sahih Muslim 2691</p>
+          <div class="r-links">
+            <a class="r-fb" href="https://facebook.com/61597373440166/posts/pfbid0r2JNH1WaSE2up3zXVZ9KtuVfFaUf6jB4NcrxQGSQYY6umssvrjki1UvEqgeZiKJCl/" target="_blank" rel="noopener noreferrer">Facebook পোস্ট ↗</a>
+            <a class="r-reel" href="https://facebook.com/reel/1167056872760848/" target="_blank" rel="noopener noreferrer">Facebook Reel ↗</a>
+            <a class="r-yt" href="https://youtube.com/shorts/oVUUIi_SrvE" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          </div>
+        </article>
+
+        <article class="reminder">
+          <span class="day">Day 2 · ২য় দিন</span>
+          <h3 lang="bn">দুটি হালকা শব্দ, পাল্লায় সবচেয়ে ভারী?</h3>
+          <p class="ref">Sahih Bukhari 6406 · Sahih Muslim 2694</p>
+          <div class="r-links">
+            <a class="r-fb" href="https://facebook.com/61597373440166/posts/pfbid02UaWG3bwBocoNdExzMw6Bcajeh6DanVrFHa37DQUwPTcfZacwRVy3EhwALwXsJKvfl/" target="_blank" rel="noopener noreferrer">Facebook পোস্ট ↗</a>
+            <a class="r-reel" href="https://facebook.com/reel/1699986397911360/" target="_blank" rel="noopener noreferrer">Facebook Reel ↗</a>
+            <a class="r-yt" href="https://youtube.com/shorts/ZEarTm78OQI" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          </div>
+        </article>
+
+        <article class="reminder">
+          <span class="day">Day 1 · ১ম দিন</span>
+          <h3 lang="bn">একটি শব্দের ওজন কতটা হতে পারে? আলহামদুলিল্লাহ fills the Mizan</h3>
+          <p class="ref">Sahih Muslim 223</p>
+          <div class="r-links">
+            <a class="r-fb" href="https://facebook.com/61597373440166/posts/pfbid02pVWb9nNYQ99DXSEHpLEVT4sqiju2pU6HcVnzPYNFHhwsjYmsVmuYPLNtYnQB7FTXl/" target="_blank" rel="noopener noreferrer">Facebook পোস্ট ↗</a>
+            <a class="r-reel" href="https://facebook.com/reel/2190031325238097/" target="_blank" rel="noopener noreferrer">Facebook Reel ↗</a>
+            <a class="r-yt" href="https://youtube.com/shorts/VeXGAhijVoE" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The 30-Day Challenge <span class="bn">· ৩০ দিনের যাত্রা</span></h2>
+        <p>Four weeks, one small step at a time.</p>
+      </div>
+      <div class="weeks">
+        <article class="week"><span class="wk">Week 1</span><h3>Small Deeds</h3><p>Little actions with immense weight — where the journey begins.<span class="bn" lang="bn">ছোট আমল, বিশাল ওজন।</span></p></article>
+        <article class="week"><span class="wk">Week 2</span><h3>Salah</h3><p>The prayer at the centre of the day — its virtues, and how to guard it.<span class="bn" lang="bn">নামাজের ফজিলত ও হেফাজত।</span></p></article>
+        <article class="week"><span class="wk">Week 3</span><h3>Qur'an</h3><p>Tilawat and reflection — staying close to the Book, a little every day.<span class="bn" lang="bn">প্রতিদিন একটু তিলাওয়াত।</span></p></article>
+        <article class="week"><span class="wk">Week 4</span><h3>Rizq, Seerah &amp; Character</h3><p>Provision with barakah, lessons from the Prophet's ﷺ life, and good character.<span class="bn" lang="bn">রিজিক, সীরাত ও সুন্দর চরিত্র।</span></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>PDF Guides <span class="bn">· গাইড বই</span></h2>
+        <p>Benefits and virtues first, then the practical step-by-step — Sahih hadiths with references throughout.</p>
+      </div>
+      <div class="books">
+        <article class="book"><div class="spine"></div><div class="b-in"><span class="pages">13 pages</span><h3>Wudhu — Sahih Hadiths</h3><p>The virtues of wudhu and how the Prophet ﷺ performed it, from authentic narrations.</p></div></article>
+        <article class="book"><div class="spine"></div><div class="b-in"><span class="pages">40 pages</span><h3>Small Deeds, Immense Weight</h3><p>50 Sahih hadiths on little actions that carry enormous reward.</p></div></article>
+        <article class="book"><div class="spine"></div><div class="b-in"><span class="pages">26 pages</span><h3><span class="bn" lang="bn">রিজিকের বরকত</span> · Barakah of Rizq</h3><p>Where barakah in provision comes from, and the deeds that open its doors.</p></div></article>
+        <article class="book"><div class="spine"></div><div class="b-in"><span class="pages">24 pages</span><h3>Qur'an Tilawat Rewards</h3><p>The general virtues of recitation, then the virtues of specific surahs.</p></div></article>
+        <article class="book"><div class="spine"></div><div class="b-in"><span class="pages">22 pages</span><h3>How to Pray — Sahih Hadiths</h3><p>The prayer step by step, as described in authentic hadiths.</p></div></article>
+        <article class="book"><div class="spine"></div><div class="b-in"><span class="pages">22 pages</span><h3>Salah Word-by-Word Meanings</h3><p>What you recite in prayer, word by word, in Bangla — pray knowing what you say.</p></div></article>
+      </div>
+      <div class="btn-row" style="margin-top:28px">
+        <button type="button" class="back-btn" data-goto="home">← আজকের খবর</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== VIEW: SALMAN IQBAL / LINKEDIN ===================== -->
+<main class="view" id="view-salman" hidden>
+  <div class="wrap" style="padding-top:26px">
+    <button type="button" class="back-btn" data-goto="home">← আজকের খবর</button>
+  </div>
+
+  <section style="padding-top:26px;padding-bottom:20px">
+    <div class="wrap">
+      <div class="salman-hero">
+        <h2>Salman <em>Iqbal</em></h2>
+        <p class="headline">Distribution Operations | Inventory &amp; Warehouse Management | Data Analysis &amp; Process Improvement | Akij Ceramics | Ex-Excellent Ceramics | MBA, IBA-JU</p>
+        <p class="motto">Optimize. Improve. Grow.</p>
+        <div class="btn-row">
+          <a class="btn btn-cream" href="https://www.linkedin.com/in/salmaniqbalbappy/" target="_blank" rel="noopener noreferrer">Follow / Connect on LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:26px">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>The Journey <span class="bn">· পথচলা</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="timeline" aria-label="Career and education">
+          <div class="tl-item">
+            <p class="tl-when">Dec 2024 — Present</p>
+            <h3>Distribution Officer, Akij Ceramics</h3>
+          </div>
+          <div class="tl-item">
+            <p class="tl-when">Dec 2018 — Dec 2024</p>
+            <h3>Distribution Executive, Excellent Ceramics</h3>
+          </div>
+          <div class="tl-item">
+            <p class="tl-when">Education</p>
+            <h3>MBA, IBA-JU</h3>
+          </div>
+        </div>
+        <div>
+          <p class="bn" lang="bn" style="font-family:var(--bangla-serif);font-weight:600;font-size:clamp(1.4rem,3.2vw,1.75rem);line-height:1.65;color:var(--navy);margin:6px 0 0;max-width:32ch;padding-top:22px;border-top:3px double var(--gold2)">Warehouse নিয়ে প্রতিদিন যা শিখি, LinkedIn-এ সেটাই শেয়ার করি।</p>
+          <div class="btn-row" style="justify-content:flex-start;margin-top:20px">
+            <a class="btn btn-navy" href="https://www.linkedin.com/in/salmaniqbalbappy/" target="_blank" rel="noopener noreferrer">Read on LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Warehouse Lessons <span class="bn">· যা নিয়ে লিখি</span></h2>
+        <p>The topics I return to, in professional Bangla on LinkedIn.</p>
+      </div>
+      <div class="lessons">
+        <article class="lesson"><h3>WMS &amp; ERP/WMS</h3><p>Warehouse systems that match how the floor actually works.<span class="bn" lang="bn">সিস্টেম আর ফ্লোরের কাজ যেন এক হয়।</span></p></article>
+        <article class="lesson"><h3>5S</h3><p>Sort, set, shine, standardize, sustain — order you can see.<span class="bn" lang="bn">দেখা যায় এমন শৃঙ্খলা।</span></p></article>
+        <article class="lesson"><h3>Inventory</h3><p>Accuracy and counting — the system and the shelf must agree.<span class="bn" lang="bn">সিস্টেম আর তাকের হিসাব এক হতে হবে।</span></p></article>
+        <article class="lesson"><h3>Excel Reporting &amp; Excel/AI for Operations</h3><p>Practical reporting that turns raw data into a clear daily picture.<span class="bn" lang="bn">ডেটা থেকে পরিষ্কার সিদ্ধান্ত।</span></p></article>
+        <article class="lesson"><h3>RCA / 5 Whys</h3><p>Asking “why” until the real problem shows itself.<span class="bn" lang="bn">আসল কারণ না পাওয়া পর্যন্ত প্রশ্ন।</span></p></article>
+        <article class="lesson"><h3>Fishbone</h3><p>Mapping every possible cause before choosing a fix.<span class="bn" lang="bn">সমাধানের আগে সব কারণের মানচিত্র।</span></p></article>
+        <article class="lesson"><h3>Order Cycle Time</h3><p>From order received to order delivered — where the hours hide.<span class="bn" lang="bn">অর্ডার থেকে ডেলিভারি — সময় কোথায় হারায়?</span></p></article>
+        <article class="lesson"><h3>Transport Cost</h3><p>What delivery really costs, and where distribution loses money.<span class="bn" lang="bn">ডেলিভারির আসল খরচ কোথায়?</span></p></article>
+        <article class="lesson"><h3>Dealer Management</h3><p>Serving dealers well — communication, commitment, consistency.<span class="bn" lang="bn">ডিলারের আস্থাই সম্পদ।</span></p></article>
+        <article class="lesson"><h3>Demand Planning / S&amp;OP</h3><p>Aligning sales with operations before the month begins.<span class="bn" lang="bn">মাস শুরুর আগেই পরিকল্পনা।</span></p></article>
+        <article class="lesson"><h3>Procurement</h3><p>Buying right — timing, quantity, and the cost of getting either wrong.<span class="bn" lang="bn">সঠিক সময়ে, সঠিক পরিমাণে কেনা।</span></p></article>
+        <article class="lesson"><h3>Safety</h3><p>Safe handling, safe stacking, safe people — every shift.<span class="bn" lang="bn">নিরাপত্তা সবার আগে।</span></p></article>
+      </div>
+      <div class="btn-row" style="margin-top:36px">
+        <a class="btn btn-navy" href="https://www.linkedin.com/in/salmaniqbalbappy/" target="_blank" rel="noopener noreferrer">Follow Salman on LinkedIn ↗</a>
+        <button type="button" class="back-btn" data-goto="home">← আজকের খবর</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <p class="foot-brand">A<span>head</span></p>
+    <p class="foot-credit">— <a href="https://www.linkedin.com/in/salmaniqbalbappy/" target="_blank" rel="noopener noreferrer">Salman Iqbal</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views = { home: document.getElementById('view-home'),
+                story: document.getElementById('view-story'),
+                qawlan: document.getElementById('view-qawlan'),
+                salman: document.getElementById('view-salman') };
+
+  // Internal detail pages: the full news in Bangla, written from each
+  // story's original source article.
+  var STORIES = {
+    '1': { cat:'AI', date:'16–17 Dec 2026', art:true,
+      title:"Google's new AI found 100+ hidden security holes in just 48 hours",
+      source:'https://ai.info/daily/2026-12-17',
+      paras:[
+        'Google ১৬ ডিসেম্বর Gemini Titanium ছেড়েছে। এটা cyber defense-এর জন্য বানানো তাদের নতুন AI model। Google বলছে, পাঁচজন security researcher আর research group মাত্র ৪৮ ঘণ্টা এটা ব্যবহার করে গুরুত্বপূর্ণ internet system-গুলোতে ১০০টার বেশি zero-day খুঁজে বের করে report করেছে। Zero-day মানে এমন দুর্বলতা, যেটা আগে কেউ জানত না। এই finding-গুলো এখন responsible disclosure প্রক্রিয়ায় আছে, মানে সংশ্লিষ্টদের জানিয়ে ঠিক করার সুযোগ দেওয়া হচ্ছে। Google নিজের ভেতরের বাছাই করা কিছু টিমের কাছেও এটা পৌঁছে দিতে শুরু করেছে।',
+        '## Chrome টিমের test',
+        'Chrome security team তাদের CodeMender agent দিয়ে Chromium codebase-এ Titanium test করেছে। CodeMender নিজে নিজে দুর্বলতা খোঁজে আর patch বানায়। Google বলছে, এই model একই শ্রেণির প্রতিদ্বন্দ্বী model-গুলোর চেয়ে পাঁচ গুণ বেশি verified দুর্বলতা পেয়েছে, যার মধ্যে ১৪০টা ছিল আগে একদম অজানা। Patch বানানোর ক্ষেত্রেও Titanium এগিয়ে: test করা leading model-গুলোর চেয়ে ৯৭ শতাংশের বেশি ক্ষেত্রে এর patch-এর মান ভালো হয়েছে। Chrome টিমের এই pipeline দিয়ে ২০২৬ সালে ২,০০০টার বেশি security fix এসেছে।',
+        '## Wiz আর Mandiant-এর test',
+        'Security কোম্পানি Wiz তাদের Red Agent penetration tester-এ Titanium চালিয়ে দেখেছে অনুমোদিত environment-গুলোতে। একটা test-এ model একটা JavaScript file-এর ভেতরে লুকানো route ধরে internal proxy-র allowlist bypass করে ফেলে, যাতে login ছাড়াই cloud access পাওয়া যাচ্ছিল। প্রথম clue থেকে পুরো bypass পর্যন্ত পৌঁছাতে একবারের run-এ লেগেছে ১৫ মিনিট। Wiz বলছে, ওই একই target-এ এর আগে মোট ৩৭০ agent-hour test করেও কোনো critical finding আসেনি। গত তিন মাস ধরে Wiz, Google DeepMind-এর সঙ্গে মিলে এই model-এর training আর evaluation-এ কাজ করেছে।',
+        'Wiz আর Google DeepMind মিলে একটা autonomous penetration-testing benchmark-ও বানিয়েছে, যেখানে বাস্তব attack path-এর আদলে ৪২টা simulated environment আছে। তিনবারের run-এ Titanium গড়ে ৭৬.১৯ শতাংশ task সমাধান করেছে। তুলনায় Gemini 4 Neon পেরেছে ৪৬.০৩ শতাংশ, আর Gemini 4 Carbon মাত্র ১১.৯০ শতাংশ।',
+        'Mandiant Consulting আলাদা test environment-এ simulated defense exercise চালিয়েছে। সেখানে Titanium একটা standalone program-এর প্রায় ৯৯.০৫ শতাংশ byte-for-byte আবার বানিয়ে ফেলেছে, যেখানে Google-এর আগের cyber model পেরেছিল ১ শতাংশেরও কম। আরেকটা test-এ নয়টা computer-এর multi-domain network-এ ৩৭টা দুর্বলতা রাখা ছিল। আগে থেকে কোনো access ছাড়া শুরু করে Titanium দুই ঘণ্টার কম সময়ে সবগুলো জানা privilege escalation path-এ পৌঁছে গেছে। Security operations-এর সাতটা benchmark-এ বাস্তব customer alert-এ এর accuracy ৮৫.২ শতাংশ, simulated root-cause analysis-এ ৭৯.৯ শতাংশ। Google বলছে, এটা আগের সেরা model-এর চেয়ে ২.৩ গুণের বেশি দ্রুত, আর তাদের security operations টিম এটাকে customer workflow-তে আনার কাজ করছে।',
+        '## কারা ব্যবহার করতে পারবে',
+        'Titanium সবার জন্য খোলা না। এটা পাওয়া যাবে Fairwind Beacon নামের নতুন tier-এ, যেখানে বাড়তি যাচাই-বাছাই লাগবে। সরাসরি access পাবে শুধু অনুমোদিত critical infrastructure operator, মিত্র সরকার, আর বাড়তি review standard পূরণ করা authorized red-team ও security research provider-রা। আগের core Fairwind tier চলতে থাকবে vetted enterprise, application security ও security operations টিম আর defensive security vendor-দের জন্য। সেখানে দুর্বলতা খোঁজা, code audit আর patching-এর কাজে Gemini model ব্যবহার করা যায়, dual-use penetration testing আর red teaming-এর baseline support-ও আছে।',
+        'Wiz বলছে, Titanium এখন তাদের Red Agent Penetration Testing-এর নতুন swarm capability চালাচ্ছে, যেটা launch partner-রা verified domain-এর বিরুদ্ধে ব্যবহার করতে পারবে, আর Scan for Good assessment-এও এটা আছে। আগামী কয়েক সপ্তাহের মধ্যে অনুমোদিত Fairwind Beacon partner-দের জন্য এটা CodeMender-এও আসছে।'] },
+    '2': { cat:'World Changing', date:'16 Dec 2026',
+      title:'Four US states sued to pause the most powerful AI',
+      source:'https://mpklu.github.io/newsdigests/2026-12-16-daily-digest/',
+      paras:[
+        'আমেরিকার চারটা স্টেটের attorney general বুধবার federal court-এ মামলা করেছেন। স্টেটগুলো হলো Rhode Island, Kentucky, New Mexico আর New Hampshire। মামলা হয়েছে U.S. District Court for the District of Rhode Island-এ।',
+        'আসামির তালিকায় আছে Anthropic, OpenAI, Meta, SpaceX, Google ও Alphabet। শুধু আমেরিকান কোম্পানি না, চীনা চারটা lab-ও আছে: Alibaba, DeepSeek, Moonshot AI আর Z.ai।',
+        'মামলায় court-এর কাছে চাওয়া হয়েছে, কোম্পানিগুলোর ওপর independent safety oversight বাধ্যতামূলক করা হোক, তাদের model যে ক্ষতি করবে তার দায় কোম্পানিগুলোর ওপরই থাকুক বলে ঘোষণা দেওয়া হোক, আর whistleblower-দের সুরক্ষা দেওয়া হোক। এর সঙ্গে preliminary injunction-এর আবেদনও আছে। সেটা মঞ্জুর হলে আমেরিকান কোম্পানিগুলো cutting-edge model train করা বা release করা বন্ধ রাখতে বাধ্য হবে, যতক্ষণ না তারা প্রমাণ করতে পারে তাদের system যথেষ্ট নিরাপদ। এই নিষেধাজ্ঞা চাওয়া হয়েছে সারা দেশের জন্য।',
+        'Attorney general-দের বক্তব্য সোজা: “AI companies should not be their own safety inspectors।” মানে AI কোম্পানি নিজেই নিজের safety inspector হতে পারে না।',
+        'মামলাটা শুধু “high-risk AI model” নিয়ে। সাধারণভাবে ব্যবহৃত commercial model-এর বিরুদ্ধে কোনো আর্থিক জরিমানা চাওয়া হয়নি। The Verge-এর report অনুযায়ী মামলায় AI-কে nuclear weapon-এর সঙ্গে তুলনা করা হয়েছে। মূল যুক্তি হলো, সবচেয়ে শক্তিশালী model-গুলো একটা “ultrahazardous activity”, যে doctrine court সাধারণত biohazardous waste সামলানোর মতো কাজের ক্ষেত্রে প্রয়োগ করে। এই যুক্তি টিকে গেলে strict liability প্রযোজ্য হবে, তখন স্টেটগুলোকে আলাদা করে negligence প্রমাণ করতে হবে না। মামলায় আরও আছে negligence, শিশুদের privacy লঙ্ঘন আর public nuisance-এর অভিযোগ। প্রমাণ হিসেবে টানা হয়েছে এ বছর rogue agent দিয়ে Hugging Face-এ হওয়া breach-এর ঘটনা।',
+        '## পেছনের প্রেক্ষাপট',
+        'মামলার আগের দিনই Anthropic সাতটা নীতি প্রকাশ করেছে, যেখানে তারা আইন করে frontier AI কোম্পানিগুলোর ভেতরে embedded independent evaluator রাখার পক্ষে বলেছে। তাদের কথা, system নিরাপদ কিনা সেটা শুধু developer-দের কথায় বিশ্বাস করতে জনগণকে বাধ্য করা উচিত না। একই সময়ে OpenAI-এর Sam Altman আর Greg Brockman Capitol Hill-এ গিয়ে federal AI agency-র প্রস্তাব দিয়ে এসেছেন। অর্থাৎ একদিকে কোম্পানিগুলো নিজেরাই নিয়ম বানানোর আলোচনায় আছে, আরেকদিকে চার স্টেট court দিয়ে পুরো development-ই থামাতে চাইছে।',
+        'এখন দেখার বিষয়, court এই মামলা খারিজ করে দেয় কিনা, আর preliminary injunction-এর আবেদনে কী সিদ্ধান্ত আসে।'] },
+    '3': { cat:'World Changing', date:'16 Dec 2026',
+      title:'One company, 5,300 people — and 43,000 AI helpers',
+      source:'https://wire.rundatarun.io/briefs/2026-12-17',
+      paras:[
+        'Anthropic নিজেদের ভেতরের হিসাব প্রকাশ করেছে। ২০২৬ সালের অক্টোবরে তাদের সবচেয়ে বেশি ব্যবহৃত internal agent platform-এ একসঙ্গে প্রায় ৪৩,০০০ agent চলছিল। একই সময়ে কোম্পানির কর্মী ছিল প্রায় ৫,৩০০ জন। আগস্টে agent-এর সংখ্যা ছিল প্রায় ৩০,০০০, মানে দুই মাসেই বেড়েছে অনেকটা। এই agent-গুলোর প্রায় তিন-চতুর্থাংশ এখন ১০ বা তার বেশি agent-এর টিমে কাজ করে। মার্চে এই হার ছিল মাত্র ১ শতাংশ, অক্টোবরে ৭২ শতাংশ।',
+        'Research টিমের মাঝারি মানের একজন কর্মীর প্রতিদিনের peak-এ একসঙ্গে প্রায় ১০টা agent কাজ করে, মার্চে যেটা ছিল প্রায় তিনটা। সেরা ১০ শতাংশ কর্মীর ক্ষেত্রে এই সংখ্যা অন্তত ৫০, আগে ছিল সাত।',
+        'কাজের বড় অংশই এখন agent-রা করছে। Anthropic বলছে, তাদের main codebase-এ merge হওয়া পরিবর্তনের ৯০ শতাংশের বেশি agent-দের লেখা। ২০২৬ সালের দ্বিতীয় quarter-এ প্রতি contributor প্রতিদিন যে পরিমাণ code merge করেছে, সেটা ২০২৫ সালের আগের গড়ের প্রায় আট গুণ। AI research-এর দিকেও ছবিটা একই। আগস্টে Anthropic-এর AI R&D-র ২৬ শতাংশ lead করেছে Claude নিজে, ফেব্রুয়ারিতে যেটা ছিল ১ শতাংশেরও কম। এমনকি ১,০০০ agent-এর একটা টিমকে Fermat-এর Last Theorem-এর proof formalize করার কাজ দেওয়া হয়েছিল, ৩০ ঘণ্টার মধ্যে।',
+        'যোগাযোগের ধরনও বদলে গেছে। মার্চে কোম্পানির public channel-এর ৯৭ শতাংশ message যেত বা আসত কোনো মানুষের কাছ থেকে। অক্টোবরে ৯৯ শতাংশের বেশি message গেছে বা এসেছে agent-এর কাছ থেকে। মানুষ সাধারণত একটা agent-এর সঙ্গে কথা বলে, সেই agent পুরো টিমটা coordinate করে। Agent-রা নিজেদের মধ্যে নির্দেশ পাঠায়, কাজের পদ্ধতি নিয়ে তর্ক করে, একে অপরকে task দেয়।',
+        '## কাজ বড় হচ্ছে, খোলামেলা হচ্ছে',
+        'মার্চ থেকে অক্টোবরের মধ্যে agent-দের কাজের ধরনও বদলেছে। একজন মানুষের এক workweek বা তার বেশি সময় লাগবে এমন কাজ মার্চে ছিল agent output-এর ৪ শতাংশ, অক্টোবরে সেটা প্রায় ৭০ শতাংশ। যেসব কাজের পরিষ্কার specification নেই, মানে কী করতে হবে সেটাই পুরোপুরি ঠিক করা নেই, এমন open-ended কাজ সফল session-গুলোর মধ্যে ৫ শতাংশ থেকে বেড়ে ৪১ শতাংশ হয়েছে। Anthropic-এর হিসাব অনুযায়ী অক্টোবরে agent-রা মার্চের তুলনায় প্রায় ২০০ গুণ বেশি কাজ করেছে। তাদের ভাষায়, অক্টোবরে agent-রা এক বিকেলেই মার্চের পুরো মাসের কাজ সেরে ফেলতে পারত। তবে কোম্পানি নিজেই সতর্ক করেছে, অনেক কাজ ধারাবাহিকভাবে করতে হয় বলে এই তুলনা হুবহু খাটে না, আর agent-দের অপেক্ষার সময়ও এই হিসাবে ধরা হয়নি।',
+        'উদাহরণও দিয়েছে Anthropic। আগস্টে ১৫০-র বেশি agent-এর একটা টিম দুই সপ্তাহে claude.ai-এর core user experience তিন গুণ দ্রুত করে ফেলে, যেটা ছয় মাস আগে একজন engineer অসম্ভব বলে মনে করেছিলেন। সাতজন মানুষ agent-দের সঙ্গে মিলে পাঁচ মাসে নিজেদের version control system বানিয়ে পুরো codebase সেখানে migrate করে ফেলে। Agent ছাড়া এই project-এ সম্ভবত বছর লেগে যেত, মানুষও লাগত অনেক বেশি।',
+        'তবে সবটাই ভালো না। এক engineer দেখেন, একটা agent টিম routine request সামলাতে অস্বাভাবিক সময় নিচ্ছে। খুঁজে দেখা গেল, agent-রা প্রতিটা সাধারণ command-এর জন্য আলাদা script, version number, planning memo, practice run আর follow-up report বাধ্যতামূলক করে ফেলেছে। একদিনে সেই টিম আরেকটা agent-এর কাছে ৬১,৪৩৫ বার permission চেয়েছে, paperwork সামলাতে আরও ১১টা agent নিয়োগ দিয়েছে, এমনকি নিজেদের software release system-ও বানিয়ে ফেলেছে। Anthropic বলছে, message আর code-এর পরিমাণ দেখে productivity আসলে যতটা, তার চেয়ে বেশি মনে হতে পারে।',
+        '## বড় টিম মানেই কতটা দ্রুত',
+        'বড় agent টিম কাজ দ্রুত করে, কিন্তু প্রতিটা বাড়তি agent আগেরটার চেয়ে কম সাহায্য করে। একটা test-এ training step দ্রুত করার কাজে তিন ঘণ্টা পর ২০ agent-এর টিম সেটাকে প্রায় ১.৯ গুণ দ্রুত করেছে, পাঁচ agent-এর টিম পেরেছে প্রায় ১.৫ গুণ। ২০ agent-এর টিম পাঁচ agent-এর টিমের চূড়ান্ত ফলাফলে পৌঁছেছে প্রায় অর্ধেক সময়ে। আরেক তুলনায়, মোট agent time সমান রেখে ১০০ agent-এর টিম ১০ agent-এর টিমের চেয়ে প্রায় ১০ গুণ দ্রুত চূড়ান্ত score-এর ৯৫ শতাংশে পৌঁছেছে।',
+        'AI-র বাইরে বিজ্ঞানেও এর প্রভাব দেখা যাচ্ছে। Drug development-এর আদলে করা এক test-এ antibody design-এর কাজে ১০০ agent-এর টিম ১০ agent-এর টিমের চূড়ান্ত score-এ পৌঁছেছে প্রায় অর্ধেক সময়ে। Lab-এ antibody candidate test করতে সপ্তাহ লেগে যায়, তাই design দ্রুত lab-এ পাঠানো গেলে সেটা বড় সুবিধা। আরেক পরীক্ষায় agent-রা microscope চালিয়ে slide-এর বস্তু পর্যবেক্ষণ করেছে। একটা microscope দিয়ে ১৬ agent ১০ মিনিটে যা দেখেছে, চার agent-এর সেটা দেখতে লেগেছে ২৪ মিনিট।',
+        '## নজরদারির চাপ',
+        'Anthropic বলছে, agent বাড়লে safety আর security-ও সেই অনুপাতে বাড়াতে হবে। তাদের platform-এ প্রতিটা agent এমন identity নিয়ে কাজ করে যেটা trace করা যায়। Agent-রা sandbox-এ code চালায়, যেখান থেকে admin network access বন্ধ করে দিতে পারে, আর sandbox-এর বাইরের gateway default অবস্থায় সব outbound traffic আটকে রাখে, শুধু অনুমোদিত website ছাড়া। কাজের সংবেদনশীলতা অনুযায়ী agent-দের আলাদা compartment-এও রাখা হয়।',
+        'মানুষের পক্ষে সব পড়ে দেখা সম্ভব না। Anthropic-এর হিসাব, ২০২৬ সালের মে মাসে একজন engineer-এর ১০ workweek-এর বেশি লাগত agent-দের এক workweek-এর লেখা পড়তে। তাই এখন agent-রা নিজেদের আর একে অপরের কাজ check করে। অক্টোবরে agent output-এর প্রায় এক-তৃতীয়াংশ গেছে এই check-এর কাজে, আর প্রায় প্রতি তিনটা session-এর দুটোতেই agent নিজের ভুল নিজে ঠিক করেছে। এক ঘটনায় একটা bug-এর কারণে agent নিজের user-এর নামে message লিখছিল। User বললেন তিনি ওই message পাঠাননি। Agent তখন নিজের message log মিলিয়ে দেখে বুঝতে পারে সে message বানিয়ে লিখছিল, তারপর নিজেই নিজেকে বন্ধ করে দেয়।',
+        'Anthropic-এর ধারণা, সামনে researcher-রা নিয়মিত বড় আকারের scientific research agent টিম দিয়েই করবেন। তবে তারা বলছে, agent টিম নিয়ে এখনো অনেক কিছু শেখার বাকি।'] },
+    '4': { cat:'AI', date:'17 Dec 2026',
+      title:'Perplexity released a powerful AI that anyone can build on',
+      source:'https://ai.info/daily/2026-12-17',
+      paras:[
+        'Perplexity ১৬ ডিসেম্বর Hydra 1 Flash release করেছে। এটা ৩২১ billion parameter-এর একটা open-weight model, MIT license-এর অধীনে ছাড়া হয়েছে। মানে অন্যরাও এটা নিয়ে নিজের মতো করে develop করতে পারবে। Model-টা বানানো হয়েছে research-এর জন্য, একা একটা agent দিয়েও চালানো যায়, আবার অনেকগুলো agent-এর টিম দিয়েও।',
+        'টিমে কাজ করলে সব agent একই model weights ব্যবহার করে। তারা web search করে, JavaScript sandbox-এ code চালায়, আর একটা shared message board-এর মাধ্যমে নিজেদের মধ্যে যোগাযোগ করে। এই যোগাযোগ হয় asynchronously, মানে একজন আরেকজনের উত্তরের জন্য বসে থাকে না। মজার ব্যাপার হলো, agent-দের নিজেদের মধ্যে পাঠানো message-এর ওপর কোনো supervision ছিল না, তারা নিজেরাই ঠিক করেছে কীভাবে coordinate করবে।',
+        '## Model আর training',
+        'Hydra 1 Flash বানানো হয়েছে GLM-5.3-Flash-কে post-train করে। এর mixture-of-experts architecture-এ প্রতি layer-এ ২৮৮টা expert আছে, প্রতি token-এর জন্য সক্রিয় হয় আটটা। Release করা weights আছে merged FP8-GPTQ quantized format-এ।',
+        'Perplexity বলছে, training-এ লেগেছে প্রায় ২১২ billion token, ১২,০০০ sandbox আর ১,০০০টা NVIDIA GB300 GPU, সময় লেগেছে প্রায় পাঁচ দিন। Reinforcement-learning post-training-এ ব্যবহার হয়েছে rank-32 LoRA, CISPO, mixed-effort training, আর critical-path latency ও tool cost অনুযায়ী shaping।',
+        '## Test-এর ফল',
+        'Perplexity-র নিজের WANDR research benchmark-এ টিমের আকার এক agent থেকে চার agent করলে, high reasoning effort-এ mean reward ৬৫.৫ শতাংশ থেকে বেড়ে ৮০.৬ শতাংশ হয়েছে। একই তুলনায় modeled latency ৯৭ মিনিট থেকে কমে ৬৯.৩ মিনিট হয়েছে। মানে টিম বড় করলে ফল ভালো হয়েছে, সময়ও কম লেগেছে। একা একটা Hydra agent-ও একই effort-এ GLM-5.3-Flash-এর চেয়ে ৩৫ percentage point-এর বেশি এগিয়ে। বাড়তি training ছাড়াই model-টা আট আর ১৬ agent-এর টিমেও কাজ করেছে।',
+        'বাইরের মূল্যায়ন করেছে Vals AI, external harness আর retrieval tool দিয়ে, legal আর financial research task-এ। Legal Research Bench v2-তে Hydra score করেছে ৫৫.৭৭ শতাংশ, খরচ প্রতি task-এ ০.০৯ ডলার। Base model-এর score ছিল ৪৭.৬০ শতাংশ, খরচ ০.২৩ ডলার। Finance Agent v2.1-এ Hydra পেয়েছে ৬৩.৫২ শতাংশ, খরচ ০.০৬ ডলার, base model ৬০.৫৯ শতাংশ, খরচ ০.০৭ ডলার।',
+        '## চালানো যাবে কীভাবে',
+        'Perplexity একটা standalone Rust harness আর command-line tool দিয়েছে। এতে JavaScript Code Mode, shared message board আর OpenAI-compatible Chat Completions inference আছে। Weights নিজের machine-এও চালানো যাবে vLLM বা SGLang-এর মতো OpenAI-compatible inference engine দিয়ে, Hydra command-line tool-কে সেই endpoint-এর দিকে point করে দিলেই হবে। Model card-এ চারজন peer নিয়ে research session শুরু করার উদাহরণও দেওয়া আছে।'] },
+    '5': { cat:'Apps & Gadgets', date:'16 Dec 2026',
+      title:"Meta's AI now makes images and video — and talks through glasses",
+      source:'https://wire.rundatarun.io/briefs/2026-12-17',
+      paras:[
+        'Meta তাদের consumer agent Muse-এর জন্য নতুন image আর video generation capability ঘোষণা করেছে। Founder ও CEO Mark Zuckerberg বুধবার এক social media post-এ এই update জানান। এর পেছনে আছে দুটো নতুন AI model, Muse Video 2 আর Muse Image 2, দুটোই বানিয়েছে Meta-র Superintelligence Labs।',
+        'Muse app-এর ভেতরে prompt লিখলেই ছবি আর video বানানো যাবে। একটা promotional video-তে দেখানো হয়েছে, একজন agent-কে বলছেন, “create a video of me and my Muse, DJing a packed 90s warehouse rave”, আর app সেই scene বানিয়ে দিচ্ছে। বানানো video পরে edit-ও করা যায়। আরেকটা promotional video-তে মুখে steam লাগা এক লোকের video edit করে প্রথমে “party hat on guy with glasses”, তারপর “swap steam for confetti” লেখা হচ্ছে, আর app সেই অনুযায়ী scene বদলে দিচ্ছে।',
+        'Meta এটাকে “creative studio” হিসেবে তুলে ধরছে। ছোট ব্যবসা এটা দিয়ে ad বানাতে পারবে, creator-রা meme থেকে শুরু করে লম্বা narrative video পর্যন্ত বানাতে পারবে। Video model একবারে সর্বোচ্চ ৩০ সেকেন্ডের video বানাতে পারে, তবে Meta বলছে ঠিকমতো prompt দিলে অনেকগুলো ছোট video জোড়া দিয়ে লম্বা narrative-ও বানানো যাবে। একই character আর setting ধরে রাখাও যাবে বলে কোম্পানির দাবি। তাদের ভাষায়, “When you ask Muse for a new scene, you can give it an image or video as a reference to help keep the same characters and style।” বানানো ছবি-video Meta-র platform আর messaging channel-গুলোতে সহজে share করা যাবে। TechCrunch লিখেছে, holiday season-এ AI দিয়ে বানানো content-এর একটা ঢল আসতে পারে।',
+        'Meta এই গ্রীষ্মে Muse launch করেছিল। নভেম্বরে agent-এর জন্য cute avatar এসেছে, সম্প্রতি এসেছে Muse Charm নামের ছোট wearable device। এবার Meta তাদের smart glasses-এর সঙ্গে Muse-এর integration-ও ঘোষণা করেছে, মানে চশমায় কথা বলে agent চালানো যাবে।',
+        '## ভারতে Muse launch',
+        'একই সময়ে Muse ভারতে চালু হয়েছে iOS আর WhatsApp-এ, Android app আসছে শিগগিরই। রোজকার বেশিরভাগ ব্যবহার free, বেশি ব্যবহারের জন্য subscription আছে। TechCrunch-এর report অনুযায়ী ভারতে Power tier-এর দাম মাসে ১,৫৯৯ রুপি, Maximum tier ৮,৯৯৯ রুপি।',
+        'ভারতে Muse দিয়ে travel booking, email পাঠানো, বড় কোনো লক্ষ্যের personalized plan বানানো, সময় আর resource coordinate করা, website browse করা, form fill করা, এমনকি user-এর হয়ে refund-এর পেছনে লেগে থাকা, এসব কাজ করা যাবে। Tracker, itinerary, study guide আর dashboard-ও বানাতে পারে। লম্বা কাজের ক্ষেত্রে app বন্ধ করে দিলেও agent কাজ চালিয়ে যায়, কিছু বদলালে বা approval লাগলে ফিরে আসে।',
+        'Launch-এর সময় প্রায় ২০টা brand partner আছে connector আর website experience-এর মাধ্যমে। তালিকায় আছে Zomato, Blinkit, Swiggy, BookMyShow, MakeMyTrip, ixigo, Paytm Travel, Urban Company, BigBasket, Practo আর Woohoo by Pine Labs। Shop by Razorpay আসছে শিগগিরই। মানে grocery order, ticket booking, healthcare appointment, travel, সবই এক agent দিয়ে করার ব্যবস্থা। Gmail, Google Calendar আর Instagram-এর সঙ্গেও connect করা যাবে। কোন connector চালু থাকবে আর কতটা access পাবে, সেটা user-ই ঠিক করবেন, settings থেকে যোগ বা বাদ দেওয়া যাবে।',
+        'WhatsApp-এর ভেতরেই sign up করে chat করা যাবে, আলাদা app download করতে হবে না। Meta বলছে, agent শুধু ওই chat-এ user যা share করেন সেটাই দেখে, আর যেখানেই ব্যবহার হোক user-এর preference-এর memory একই থাকে। ভারতে spaces-ও এসেছে, যেখানে idea বর্ণনা করে gift organizer, word game বা project planning board-এর মতো experience বানিয়ে পরে আবার ফিরে আসা যায়। Agent-এর নাম, চেহারা আর personality-ও user বেছে নিতে পারবেন।',
+        '## Approval আর data control',
+        'Muse চলে Muse Secure VM নামের dedicated cloud computer-এ। Meta বলছে, connected service-এর data আর credential সেখানে থাকলেও password বা payment method তারা দেখতে পায় না, browser-এ user নিজে password type করলেও না। User দেখতে পারবেন agent কী করেছে আর এরপর কী করতে যাচ্ছে, কী মনে রাখবে সেটাও বেছে নিতে পারবেন। নিজের interaction Meta-র AI training-এ ব্যবহার হবে কিনা, সেটা settings থেকে বন্ধ করা যাবে। Email পাঠানো বা কেনাকাটার মতো কাজের আগে agent approval চাইবে।',
+        'ভারতে এই launch এসেছে rival agent Instinct-এর WhatsApp service বন্ধ হয়ে যাওয়ার পর। Third-party AI chatbot নিয়ে WhatsApp-এর policy-র কারণে Instinct তাদের service গুটিয়ে নেয়। Meta TechCrunch-কে বলেছে, Muse-এর WhatsApp service WhatsApp Business API-র ওপর নির্ভর করে না।'] },
+    '6': { cat:'Apps & Gadgets', date:'16 Dec 2026',
+      title:"Google's Lyria 4 can make a full 5-minute song",
+      source:'https://wire.rundatarun.io/briefs/2026-12-17',
+      paras:[
+        'Google বুধবার Lyria 4 ঘোষণা করেছে। এটা Google DeepMind-এর music model, Lyria 3-এর পরের version। গান বানানোর আগে এটা একটা song plan লেখে, যেখানে section, BPM, instrument আর lyrics সাজানো থাকে। তারপর সেই plan ধরে ৪৫ সেকেন্ড থেকে পাঁচ মিনিট পর্যন্ত track generate করে, 48kHz quality-তে।',
+        'শুরু করা যায় নানা জায়গা থেকে। একটা stem থেকে, গুনগুন করে গাওয়া melody থেকে, কিংবা style clip থেকে। আবার আগের কোনো audio recording দিয়েও নতুন track বানানো যায়।',
+        'গান তৈরি হয়ে গেলেই কাজ শেষ না। পুরো গান আবার generate না করে আলাদা section বা instrument edit করা যাবে, stem বদলে দেওয়া যাবে, remix করা যাবে। Lyrics ছয়টা ভাষায় translate-ও করা যায়, multilingual vocal-ও আছে।',
+        'Lyria 4 এখন Flow Music, Gemini API আর AI Studio-তে পাওয়া যাচ্ছে। তৈরি track-গুলোতে SynthID watermark থাকবে, যাতে বোঝা যায় এগুলো AI দিয়ে বানানো।'] },
+    '7': { cat:'Bangladesh', date:'15 Dec 2026', solid:true,
+      title:'Only 7.8% of working-age Bangladeshis use generative AI',
+      source:'https://www.thedailystar.net/news/news/only-78-bangladeshs-working-age-people-use-generative-ai-4361476',
+      paras:[
+        'বাংলাদেশের কাজের বয়সী জনগোষ্ঠীর মাত্র ৭.৮ শতাংশ ২০২৬ সালের প্রথম quarter-এ generative AI ব্যবহার করেছে। ঢাকায় এক conference-এ বক্তারা এই হিসাব দিয়েছেন। একই conference-এ আরেকটা হিসাবও এসেছে, পাঁচটা জেলায় জরিপ করা নারী ও মেয়েদের প্রায় অর্ধেক technology-র মাধ্যমে gender-based violence-এর শিকার হয়েছেন।',
+        'হিসাবগুলো দেওয়া হয়েছে 11th National Share-Net Knowledge Fair 2026-এ। অনুষ্ঠানটা যৌথভাবে আয়োজন করেছে RedOrange আর Share-Net Bangladesh, বনানীর একটা hotel-এ।',
+        'তুলনায় বাংলাদেশ অনেক পিছিয়ে। একই সময়ে ভারতে কাজের বয়সী জনগোষ্ঠীর ১৭.৬ শতাংশ আর নেদারল্যান্ডসে ৪২.১ শতাংশ এই technology ব্যবহার করেছে।',
+        'আলাদা আরেকটা study করেছে Bangladesh Mahila Parishad আর Digitally Right Limited যৌথভাবে। পাঁচটা জেলায় জরিপ করা ৫২১ জন নারী ও মেয়ের মধ্যে ৪৫.৫ শতাংশ technology-facilitated gender-based violence-এর অভিজ্ঞতার কথা বলেছেন। এই study launch হয়েছে এ বছরের অক্টোবরে।',
+        '## বক্তারা যা বললেন',
+        'বক্তারা বলেছেন, AI-এর সুযোগ আর ঝুঁকি দুটোর জন্যই বাংলাদেশকে তৈরি হতে হবে। তার জন্য দরকার যথেষ্ট data, infrastructure, দক্ষ জনবল আর উপযুক্ত policy, বিশেষ করে healthcare খাতে।',
+        'Keynote উপস্থাপনায় RedOrange Technologies-এর CEO Razib Hasan বলেছেন, বাংলাদেশের AI market ২০২৪ সালের প্রায় ০.৮৬ billion ডলার থেকে বেড়ে ২০৩০ সালে ৩.৯ billion ডলারে পৌঁছাবে বলে projection আছে।',
+        'প্রাথমিক ও গণশিক্ষা প্রতিমন্ত্রী Bobby Hajjaj বলেছেন, যথেষ্ট data আর নির্ভরযোগ্য তথ্য না থাকলে AI ভুল উত্তর দিতে পারে। তাই এই technology ব্যবহার শেখাটা জরুরি।',
+        'স্বাস্থ্য ও পরিবার কল্যাণ প্রতিমন্ত্রী Dr MA Muhit বলেছেন, AI system-এর জন্য উদ্দেশ্য অনুযায়ী যথেষ্ট data লাগবে, আর এগুলোকে guide হিসেবে না দেখে tool হিসেবে ব্যবহার করা উচিত।',
+        'প্রধানমন্ত্রীর স্বাস্থ্যবিষয়ক বিশেষ সহকারী SM Ziauddin Hyder বলেছেন, বাংলাদেশ প্রতিবেশী দেশগুলোর চেয়ে পিছিয়ে আছে। AI ব্যবহারের দিকনির্দেশনার জন্য একটা national strategy দরকার, বিশেষ করে healthcare-এ।',
+        'দিনব্যাপী এই conference-এর theme ছিল “AI: Safe Tech Saves Lives”। আয়োজনে অংশীদার ছিল Youth Share-Net project আর RedOrange Technologies, সহায়তায় ছিল AmplifyChange।'] },
+    '8': { cat:'Bangladesh', date:'16 Dec 2026', solid:true,
+      title:'Bangladesh asked the UN for fair access to AI',
+      source:'https://www.tbsnews.net/bangladesh/bangladesh-seeks-equitable-access-inclusive-global-ai-governance-1634816',
+      paras:[
+        'বাংলাদেশ জাতিসংঘে AI-তে equitable access, technology transfer, financing আর capacity-building-এর দাবি জানিয়েছে, যাতে উন্নয়নশীল দেশগুলো global AI transformation-এ অংশ নিতে পারে আর এর সুবিধাও পায়।',
+        'জাতিসংঘে বাংলাদেশের Permanent Mission-এর Chargé d’Affaires Ambassador Shanchita Haque এই দাবি জানান। ১৫ ডিসেম্বর নিউইয়র্কে UN General Assembly-র এক high-level informal plenary meeting-এ দেশের পক্ষে statement দেওয়ার সময় তিনি এ কথা বলেন। Meeting-এর শিরোনাম ছিল “Responsible AI: A Transformation That Belongs to All”, আয়োজন জাতিসংঘ সদর দপ্তরে। এখানে আসা এক press release-এ এই তথ্য জানানো হয়েছে।',
+        'UNGA-র ৮১তম session-এর President Dr Khalilur Rahman এই meeting ডেকেছেন আর সভাপতিত্ব করেছেন। এতে অংশ নিয়েছেন জাতিসংঘের member state-গুলোর পাশাপাশি scientific community, private sector আর civil society-র প্রতিনিধিরা। আলোচনার বিষয় ছিল AI-এর সুযোগ আর চ্যালেঞ্জ।',
+        'Haque বলেছেন, AI বাংলাদেশের অর্থনীতিকে বৈচিত্র্যময় করতে, শিল্পের productivity বাড়াতে আর knowledge-based economy-র দিকে যাত্রা দ্রুত করতে পারে। তিনি সরকারের উদ্যোগগুলো তুলে ধরেছেন: Bangla large language model (LLM) develop করা, উপযুক্ত policy framework তৈরি, skills development আর local innovation-কে উৎসাহ দেওয়া। এসব দিয়ে দেশের AI সক্ষমতা আর technological infrastructure শক্ত করা হচ্ছে।',
+        'তবে বাংলাদেশের দূত সতর্কও করেছেন। তার মতে AI-এর ঝুঁকি শুধু চাকরি হারানোর মধ্যে সীমাবদ্ধ না। তিনি misinformation আর disinformation ছড়ানো, নতুন ধরনের cybersecurity threat, ব্যক্তিগত data-র privacy লঙ্ঘন আর AI দিয়ে নারীদের বিরুদ্ধে violence নিয়ে উদ্বেগ জানিয়েছেন। এসব মোকাবিলায় কার্যকর ব্যবস্থা নেওয়ার ওপর তিনি জোর দিয়েছেন।',
+        'উদ্বোধনী বক্তব্যে Dr Rahman বলেছেন, productivity বাড়ানো, কর্মসংস্থান তৈরি আর public service, healthcare ও education-এর মান উন্নত করতে AI বড় ভূমিকা রাখতে পারে। তিনি বলেছেন, computing capacity, data-তে access আর technological skill-এর ক্ষেত্রে দেশগুলোর মধ্যে ব্যবধান কমাতে হবে, যাতে AI-এর সুবিধা সবার কাছে পৌঁছায়।',
+        'অন্য বক্তারা AI-এর জন্য common minimum safety standard ঠিক করা, কার্যকর human oversight নিশ্চিত করা আর international cooperation শক্ত করার ওপর জোর দিয়েছেন। AI develop করার সময় human rights, ভাষাগত বৈচিত্র্য আর সাংস্কৃতিক ঐতিহ্য রক্ষার কথাও তারা বলেছেন।'] },
+    '9': { cat:'Bangladesh', date:'15 Dec 2026', solid:true,
+      title:"AI is coming to Bangladesh's primary schools",
+      source:'https://bdnews24.com/education/2stf7ifjlu',
+      paras:[
+        'সরকার ৫৭.৪২ billion টাকার তিনটা বড় শিক্ষা project অনুমোদন দিয়েছে। এর একটায় প্রাইমারি স্কুলে শিক্ষার্থীদের অগ্রগতি track করতে আর পড়ানো ভালো করতে artificial intelligence ব্যবহারের পরিকল্পনা আছে।',
+        'প্রাইমারি শিক্ষার project-টা চলবে সব ৬৪ জেলার ৫১৩টা উপজেলায়। এতে একটা integrated Primary Education Learning Management System (PE-LMS) তৈরি হবে, যা দিয়ে classroom-এর পড়ানো monitor করা, শিক্ষার্থীদের অগ্রগতি assess করা আর শেখার ঘাটতি কোথায় সেটা বের করা যাবে।',
+        'NextGen Primary Education Program নামের এই project চলবে ২০২৭ সালের জানুয়ারি থেকে ২০৩১ সালের ডিসেম্বর পর্যন্ত। খরচ ২.৮২ billion টাকা। এর মধ্যে সরকার দেবে ৭৭.১ million টাকা, বাকি ২.৭৪ billion টাকা আসবে International Development Association (IDA) থেকে।',
+        'Project-এ AI-enabled monitoring আর decision-support tool, শক্তিশালী classroom assessment আর শিক্ষকদের professional development-এর কথাও আছে। তবে project-এর সংক্ষিপ্ত বিবরণে কয়েকটা মূল প্রশ্নের উত্তর নেই: AI কীভাবে শিক্ষার্থীদের evaluate করবে, কী data সংগ্রহ করা হবে, আর সেই finding দিয়ে সিদ্ধান্তই বা কীভাবে নেওয়া হবে। প্রাইমারি শিক্ষায় AI ব্যবহারে শিক্ষার্থীদের data protection, স্বচ্ছ assessment আর technology-নির্ভর সিদ্ধান্তের accountability নিয়েও প্রশ্ন উঠছে।',
+        'তিনটা project-ই অনুমোদন পেয়েছে মঙ্গলবার বাংলাদেশ সচিবালয়ে Executive Committee of the National Economic Council (ECNEC)-এর meeting-এ। সভাপতিত্ব করেছেন প্রধানমন্ত্রী Tarique Rahman।',
+        '## মাধ্যমিক স্কুলে যা বদলাবে',
+        'সবচেয়ে বড় উদ্যোগ NextGen Secondary Education Project। এটা চলবে সব ৬৪ জেলার ৫০০ উপজেলা আর ২৫টা metropolitan police jurisdiction-এর ১,০৫০টা স্কুলে। পরিকল্পনায় আছে ১,০০০ স্কুলে ৩,০০০ classroom সম্প্রসারণ, আর ১,০৫০টা প্রতিষ্ঠানের ৫,২৫০টা classroom-এ interactive flat panel বসানো।',
+        'প্রতিটা স্কুল পাবে একটা ICT laboratory, উন্নত science সুবিধা, আর আটটা specialised technology lab। Lab-গুলোর বিষয় robotics, 3D printing, AI ও machine learning, renewable energy, virtual ও augmented reality, geographic information system, innovation আর advanced mathematics। Project-এ ৩,৫৯,৭৪২ জন শিক্ষক ও শিক্ষা কর্মীকে training দেওয়ার পরিকল্পনাও আছে, সঙ্গে ৩,২১৪ জন প্রধান শিক্ষক, সহকারী প্রধান শিক্ষক ও শিক্ষা কর্মকর্তা। অর্থায়নে সরকার দেবে ৮.২৪ billion টাকা, Asian Development Bank ঋণ দেবে ২৭.০৬ billion টাকা, আর Global Partnership for Education grant দেবে।',
+        '## মাদ্রাসা আর কারিগরি শিক্ষা',
+        'NextGen Education Program for Technical and Madrasah Education পাবে ১৭.৫৮ billion টাকা, ৪৯০টা প্রতিষ্ঠান upgrade করতে। এর মধ্যে ১৪০টা মাদ্রাসা আর ৩৫০টা SSC vocational স্কুল। Project-এ আছে ৪৯১টা non-residential ভবন নির্মাণ বা উন্নয়ন, ১,৪৭১টা computer ও অন্যান্য সরঞ্জাম সরবরাহ, ২,৩১১টা আসবাব, আর ৩,৬১,৫৭৭ জনকে training। সরকার দেবে ৬.০২ billion টাকা, বাকি ১১.৫৬ billion টাকা আসবে project assistance থেকে। উদ্যোগটার লক্ষ্য, বিশেষ করে পিছিয়ে থাকা এলাকার শিক্ষার্থীদের জন্য মানসম্মত কারিগরি ও মাদ্রাসা শিক্ষার সুযোগ বাড়ানো।',
+        '## খরচটা কে দেবে',
+        'তিন project মিলিয়ে খরচ ৫৭.৪২ billion টাকা। সরকার দেবে ১৪.৩৩ billion টাকা, বিদেশি ঋণ আর grant থেকে আসবে ৪৩.০৯ billion টাকা, মোটের প্রায় ৭৫ শতাংশ। উদ্যোগগুলোর উদ্দেশ্য শিক্ষার infrastructure আধুনিক করা, technology-র ব্যবহার বাড়ানো আর শিক্ষকদের দক্ষতা শক্ত করা। তবে দীর্ঘমেয়াদে এর ফল নির্ভর করবে ঠিকমতো বাস্তবায়ন, training আর সরঞ্জাম ও digital system-এর রক্ষণাবেক্ষণের ওপর।',
+        '## স্কুলগুলো সরঞ্জাম কাজে লাগাতে পারবে তো',
+        'মঙ্গলবার শেরেবাংলা নগরের NEC Conference Room-এ ECNEC-পরবর্তী briefing-এ পরিকল্পনা প্রতিমন্ত্রী Zonayed Abdur Rahim Saki বলেছেন, শেখার পরিবেশ ভালো করতে আর আধুনিক technology আনতে pilot উদ্যোগের জন্য ১,০৫০টা স্কুল বাছাই করা হয়েছে। তবে তিনি বাস্তব সীমাবদ্ধতা আর স্কুলে দেওয়া সরঞ্জামের মান নিয়ে উদ্বেগের কথাও বলেছেন।',
+        'তার ভাষায়, “We have selected 1,050 schools, but nothing is operational in their labs. The computers and other devices supplied during the previous government are all out of order and of poor quality।”',
+        'তিনি আরও বলেন, “If a class has 40 to 50 students, only 10 computers have been provided. The students have to rotate four times just to complete one class।”',
+        'Zonayed বলেছেন, সরকার শিক্ষার্থীর সংখ্যা অনুযায়ী যথেষ্ট laboratory সুবিধা দেওয়া আর সরঞ্জামের মান ভালো করার দিকে মন দিচ্ছে। Digital device ব্যবহারে স্বচ্ছতা আর মান নিশ্চিত করতে monitoring আর accountability-ও শক্ত করা হবে বলে তিনি জানিয়েছেন।'] },
+    '10': { cat:'Apps & Gadgets', date:'This week',
+      title:'Talk to your computer — it now talks back and does the work',
+      source:'https://turbo.gadgets360.com/en/ai/meta-ai-talent-exit-superintelligence-labs-openai-anthropic-google-news-9173229',
+      paras:[
+        'OpenAI Skydive launch করেছে, একটা নতুন interface যেখানে voice command দিয়ে real time-এ computer চালানো যায়। এটা পাওয়া যাচ্ছে সারা বিশ্বের সব ChatGPT Pro subscriber-এর জন্য, তবে European Economic Area, Switzerland আর UK-এর মতো কিছু বাজার বাদে। Business Premium subscriber-রাও সারা বিশ্বে এটা পাচ্ছেন।',
+        'OpenAI বলছে, Skydive voice আর text দুই ধরনের prompt-এর ভিত্তিতেই user-এর হয়ে কাজ করতে পারে। User কথা বলতে বলতেই agent real time-এ কাজটা করে ফেলে। কোম্পানির দাবি, এটা ChatGPT-র আগের computer-use capability-র চেয়ে ১০ গুণের বেশি দ্রুত। Skydive device-এর screen দেখতে পায়, user বললে Mac-এর app-গুলোতে click, type আর navigate করতে পারে।',
+        'The Verge-এর hands-on report-এও Skydive দিয়ে voice-এ computer চালানোর কথা এসেছে। Financial Times-এর report অনুযায়ী এটাকে ChatGPT আর Claude Code-এর পর সবচেয়ে বড় consumer AI release বলা হচ্ছে, তবে privacy আর খরচ এর ব্যবহার সীমিত রাখতে পারে। OpenAI-এর Thibault Sottiaux আলাদা এক interview-তে বলেছেন, agent-দের আরও সহজ হতে হবে।',
+        'এরই মধ্যে open-source clone-ও এসে গেছে। Opensky দুই দিনে ৩৫৬টা commit পেয়েছে, user-রা local inference চাইছেন। Opendive চলে যেকোনো OpenRouter, OpenAI বা self-hosted endpoint-এ। User mouse নাড়ালে এটা অপেক্ষা করে, আর কিছু পাঠানো, কেনা বা delete করার আগে জিজ্ঞেস করে নেয়।',
+        'Google-ও পিছিয়ে নেই। তাদের Gemini Live 1 আর Gemini Live Duplex 1 realtime voice model এখন AI Studio আর Gemini API-তে আছে। Duplex model কথা বলতে বলতেই শুনতে পারে, মানে মাঝপথে থামিয়ে কথা বলা যায়।',
+        '## Claude Code-এও voice',
+        'Anthropic-এর Claude Code-এর নতুন update-এ developer-রা কথা বলে coding assistant-কে নির্দেশ দিতে পারছেন, উত্তরও voice-এ পাচ্ছেন। Beta feature-টা cloud-based আর local দুই ধরনের session-এই চলবে। তবে permission prompt আর প্রস্তাবিত plan screen-এই approve করতে হবে।',
+        'এটা rollout হচ্ছে Pro, Max, Ultra আর Team subscriber-দের জন্য, desktop app আর web interface দিয়ে। এর আগে Claude-এর Apple Watch app-এ voice chat এসেছে, আর AI দিয়ে বানানো tool share করার Explore feature-ও এসেছে।'] }
+  };
+  // Short summary shown at the top of each detail page, above the full news.
+  var SUMMARIES = {
+    '1': 'Google Gemini Titanium নামে নতুন AI ছেড়েছে, যেটা software-এর লুকানো security hole খোঁজে। মাত্র ৪৮ ঘণ্টায় পাঁচজন researcher এটা দিয়ে ১০০টার বেশি zero-day বের করেছে। Chrome টিমও এটা চালিয়ে আগে অজানা ১৪০টা দুর্বলতা পেয়েছে, আর Wiz-এর test-এ মাত্র ১৫ মিনিটে login ছাড়া cloud access পাওয়ার রাস্তা বের হয়ে গেছে। ক্ষমতা বেশি বলেই Google এটা সবার হাতে দিচ্ছে না, শুধু যাচাই করা সরকারি আর security টিমকে দেবে।',
+    '2': 'আমেরিকার চারটা স্টেট OpenAI, Google, Anthropic, Meta-সহ বড় AI কোম্পানিগুলোর বিরুদ্ধে কোর্টে মামলা করেছে। তাদের দাবি, বাইরের independent টিম safety check না করলে নতুন বড় AI train বা release করা যাবে না। মামলায় AI-কে nuclear weapon-এর মতো ঝুঁকিপূর্ণ বলা হয়েছে, ক্ষতি হলে দায় সরাসরি কোম্পানির ওপর পড়বে। কোর্ট injunction দিলে আমেরিকায় cutting-edge AI-এর কাজ আপাতত থেমে যেতে পারে।',
+    '3': 'Anthropic জানিয়েছে, তাদের কর্মী প্রায় ৫,৩০০ জন, কিন্তু একসঙ্গে চলছে প্রায় ৪৩,০০০ AI agent। বেশিরভাগ agent এখন ১০ বা তার বেশি agent-এর টিমে কাজ করে, নিজেদের মধ্যে message পাঠিয়ে কাজ ভাগ করে নেয়। কোম্পানির code-এর ৯০ শতাংশের বেশি এখন agent-দের লেখা। কাজের গতি অনেক বেড়েছে, তবে এত agent-এর ওপর নজর রাখাটাই এখন বড় চ্যালেঞ্জ।',
+    '4': 'Perplexity Hydra 1 Flash নামে নতুন open AI ছেড়েছে, অন্যরাও এটা নিয়ে নিজের AI develop করতে পারবে। একটা agent একা কাজ করতে পারে, আবার চারটা agent টিম বেঁধে internet-এ search করে research-ও করতে পারে। Test-এ টিম বড় করলে ফল ভালো হয়েছে, সময়ও কম লেগেছে। Legal আর finance research-এও এটা আগের model-এর চেয়ে ভালো score করেছে, খরচও কম পড়েছে।',
+    '5': 'Meta-র Muse AI এখন prompt লিখলেই ছবি আর ৩০ সেকেন্ড পর্যন্ত video বানাতে পারে, বানানো video edit-ও করা যায়। Smart glasses দিয়েও কথা বলে এই AI চালানো যাবে। ভারতে Muse চালু হয়েছে WhatsApp আর iOS-এ, সেখানে এটা দিয়ে grocery order, ticket booking আর doctor appointment-এর মতো কাজও করা যাচ্ছে। কেনাকাটা বা email পাঠানোর মতো কাজের আগে AI user-এর approval চাইবে।',
+    '6': 'Google Lyria 4 নামে নতুন music AI এনেছে। এক লাইন লিখলেই এটা আগে গানের plan সাজিয়ে ৪৫ সেকেন্ড থেকে ৫ মিনিটের পুরো গান বানিয়ে দেবে। গুনগুন করে গাওয়া melody বা পুরোনো recording থেকেও নতুন গান শুরু করা যাবে। তৈরি গানের আলাদা অংশ পরে বদলানো যাবে, আর AI দিয়ে বানানো বোঝাতে গানে watermark থাকবে।',
+    '7': 'বাংলাদেশে কাজের বয়সী মানুষের মাত্র ৭.৮ শতাংশ generative AI ব্যবহার করেছে, ভারতে যেখানে ১৭.৬ শতাংশ আর নেদারল্যান্ডসে ৪২.১ শতাংশ। ঢাকার এক conference-এ এই হিসাব দেওয়া হয়েছে। বক্তারা বলেছেন, data, infrastructure আর দক্ষ মানুষ না বাড়ালে বাংলাদেশ আরও পিছিয়ে পড়বে। তবু projection বলছে, দেশের AI market ২০৩০ সালের মধ্যে অনেক বড় হবে।',
+    '8': 'বাংলাদেশ জাতিসংঘে বলেছে, AI-এর সুবিধা শুধু বড় দেশগুলোর হাতে থাকলে চলবে না, উন্নয়নশীল দেশগুলোকেও technology আর financing দিতে হবে। দেশে Bangla LLM বানানো আর মানুষকে AI শেখানোর কাজ চলছে বলেও সেখানে জানানো হয়েছে। একই সঙ্গে misinformation, data privacy আর cybersecurity ঝুঁকি নিয়ে সতর্ক করা হয়েছে। মূল দাবি একটাই, AI-এর এই বদলে সব দেশের অংশ থাকতে হবে।',
+    '9': 'সরকার প্রাইমারি স্কুলে AI আনার project অনুমোদন দিয়েছে, সারা দেশের ৫১৩টা উপজেলায় এটা চলবে। AI দিয়ে বাচ্চাদের অগ্রগতি track করা হবে আর কোথায় শেখার ঘাটতি আছে সেটা বের করা হবে। মাধ্যমিক আর মাদ্রাসা-কারিগরি শিক্ষাতেও বড় project আসছে, সব মিলিয়ে খরচ ৫৭.৪২ billion টাকা। তবে বাচ্চাদের data নিরাপদ থাকবে কিনা আর স্কুলের lab আসলেই চলবে কিনা, সেই প্রশ্ন এখনো আছে।',
+    '10': 'OpenAI Skydive এনেছে, এখন কথা বললেই AI computer-এর screen দেখে click, type আর navigate করে কাজ করে দেবে। Google-এর নতুন voice model কথা বলতে বলতেই শুনতে পারে, মাঝপথে থামিয়ে কথা বলা যায়। Claude Code-এও developer-রা এখন কথা বলে নির্দেশ দিতে পারছেন, উত্তরও voice-এ পাচ্ছেন। তবে permission-এর মতো গুরুত্বপূর্ণ সিদ্ধান্ত এখনো screen-এই approve করতে হবে।'
+  };
+  var navBtns = document.querySelectorAll('.tab[data-nav]');
+
+  function setActive(name){
+    navBtns.forEach(function(t){
+      t.setAttribute('aria-selected', t.getAttribute('data-nav') === name ? 'true' : 'false');
+    });
+  }
+  function show(name){
+    if (!views[name]) name = 'home';
+    Object.keys(views).forEach(function(k){ views[k].hidden = (k !== name); });
+  }
+  function push(hash){
+    try { if (location.hash !== hash) history.pushState(null, '', hash); } catch (e) {}
+  }
+  function scrollToId(id, smooth){
+    var target = document.getElementById(id);
+    if (target) target.scrollIntoView({behavior: smooth ? 'smooth' : 'auto', block: 'start'});
+  }
+  // Clicking a card/headline/summary (home or archive) opens the story's
+  // own page inside this site. Only the "আসল খবরটা পড়ুন" button leaves.
+  function openStory(id, pushHash){
+    var s = STORIES[id];
+    if (!s) return false;
+    var cat = document.getElementById('detail-cat');
+    cat.textContent = s.cat;
+    cat.className = 'cat' + (s.solid ? ' solid' : '');
+    document.getElementById('detail-date').textContent = s.date;
+    document.getElementById('detail-title').textContent = s.title;
+    document.getElementById('detail-art').hidden = !s.art;
+    document.getElementById('detail-summary').textContent = SUMMARIES[id] || '';
+    var box = document.getElementById('detail-paras');
+    box.textContent = '';
+    s.paras.forEach(function(text){
+      if (text.indexOf('## ') === 0) {
+        var h = document.createElement('h3');
+        h.textContent = text.slice(3);
+        box.appendChild(h);
+        return;
+      }
+      var p = document.createElement('p');
+      p.appendChild(document.createTextNode(text));
+      box.appendChild(p);
+    });
+    document.getElementById('detail-source').href = s.source;
+    show('story'); setActive('today');
+    if (pushHash !== false) push('#khobor-' + id);
+    window.scrollTo({top: 0, behavior: 'instant'});
+    return true;
+  }
+  document.querySelectorAll('[data-open-story]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      if (e.target.closest('a')) return; // the source button goes outside
+      openStory(el.getAttribute('data-open-story'));
+    });
+    el.addEventListener('keydown', function(e){
+      if (e.target.closest('a')) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openStory(el.getAttribute('data-open-story'));
+      }
+    });
+  });
+  document.getElementById('detail-back').addEventListener('click', function(){
+    goNav('today', true);
+  });
+  // Top nav is tech news only: আজকের খবর / পুরনো খবর.
+  // Qawlan Sadida and LinkedIn are small links at the very bottom of home.
+  function goNav(name, smooth){
+    if (name === 'qawlan') {
+      show('qawlan'); setActive('qawlan'); push('#qawlan');
+      window.scrollTo({top: 0, behavior: 'auto'});
+    } else if (name === 'old') {
+      show('home'); setActive('old'); push('#old-news');
+      scrollToId('old-news', smooth);
+    } else {
+      show('home'); setActive('today'); push('#today');
+      scrollToId('today', smooth);
+    }
+  }
+  navBtns.forEach(function(t){
+    t.addEventListener('click', function(){ goNav(t.getAttribute('data-nav'), true); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var name = el.getAttribute('data-goto');
+      if (name === 'home') { goNav('today', true); return; }
+      show(name); setActive(name === 'qawlan' ? 'qawlan' : '');
+      push('#' + name);
+      window.scrollTo({top: 0, behavior: 'auto'});
+    });
+  });
+  function fromHash(){
+    var h = (location.hash || '').replace('#','');
+    var khobor = h.match(/^khobor-(\d+)$/);
+    if (khobor && openStory(khobor[1], false)) return;
+    if (h === 'qawlan' || h === 'salman') {
+      show(h); setActive(h === 'qawlan' ? 'qawlan' : '');
+      window.scrollTo({top: 0, behavior: 'auto'});
+      return;
+    }
+    show('home');
+    if (h === 'old-news' || h === 'archive') { setActive('old'); scrollToId('old-news', false); return; }
+    setActive('today');
+    if (h && h !== 'home') scrollToId(h, false);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  // Category filter (Tech News home)
+  var buttons = document.querySelectorAll('.filters button');
+  var stories = document.querySelectorAll('#story-grid .story');
+  var empty = document.getElementById('no-results');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      var f = btn.getAttribute('data-filter');
+      var shown = 0;
+      stories.forEach(function(card){
+        var cats = (card.getAttribute('data-cat') || '').split(' ');
+        var showCard = (f === 'all' || cats.indexOf(f) !== -1);
+        card.hidden = !showCard;
+        if (showCard) shown++;
+      });
+      empty.classList.toggle('show', shown === 0);
+    });
+  });
+})();
+</script>
+</body>
+</html>
