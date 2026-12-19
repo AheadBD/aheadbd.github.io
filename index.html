@@ -132,7 +132,8 @@ section[id],article[id]{scroll-margin-top:92px}
 .detail-foot{border-top:1px solid var(--line);margin-top:34px;padding-top:22px;text-align:left}
 /* archive */
 .band{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.archive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.archive-grid{columns:3;column-gap:34px}
+.archive-day{break-inside:avoid;margin-bottom:34px}
 .archive-day h3{font-family:var(--serif);font-weight:900;font-size:1.5rem;color:var(--navy);margin:0}
 .archive-day .day-bn{font-family:var(--bangla);color:var(--gold);font-weight:700;font-size:.92rem;margin:0 0 14px}
 .archive-day ul{list-style:none;margin:0;padding:0}
@@ -232,13 +233,15 @@ footer .bn{color:#aebdd8}
   .top-art svg{width:min(150px,42vw)}
   .top-body{order:2;padding:26px 28px 28px}
   .grid,.principles,.books{grid-template-columns:1fr 1fr}
-  .archive-grid,.weeks{grid-template-columns:1fr 1fr}
+  .weeks{grid-template-columns:1fr 1fr}
+  .archive-grid{columns:2}
   .about-grid{grid-template-columns:1fr;gap:42px}
 }
 @media(max-width:620px){
   .wrap{padding:0 18px}
   section{padding:42px 0}
-  .grid,.archive-grid,.reminders,.weeks,.books,.principles,.lessons{grid-template-columns:1fr}
+  .grid,.reminders,.weeks,.books,.principles,.lessons{grid-template-columns:1fr}
+  .archive-grid{columns:1}
   .top-art{padding:16px 18px 12px}
   .top-art svg{width:min(128px,38vw)}
   .top-body{padding:24px 22px 26px}
@@ -253,7 +256,7 @@ footer .bn{color:#aebdd8}
 
 <div class="topbar">
   <div class="wrap topbar-in">
-    <span class="bn">শুক্রবার, ১৮ ডিসেম্বর ২০২৬</span>
+    <span class="bn">শনিবার, ১৯ ডিসেম্বর ২০২৬</span>
     <span class="free">Free for everyone · <span class="bn">সবার জন্য ফ্রি</span></span>
   </div>
 </div>
@@ -293,12 +296,12 @@ footer .bn{color:#aebdd8}
 <main class="view" id="view-home">
 <section id="today" style="padding-top:34px">
   <div class="wrap">
-    <article class="top-story" id="story-1" data-open-story="1" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন">
+    <article class="top-story" id="story-21" data-open-story="21" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন">
       <div class="top-body">
-        <div class="cat-row"><span class="cat">World Changing</span><span class="meta">17 Dec 2026</span></div>
-        <h2>Science magazine names AI in maths the breakthrough of 2026</h2>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> বিখ্যাত Science ম্যাগাজিন ২০২৬ সালের সবচেয়ে বড় বৈজ্ঞানিক অগ্রগতি হিসেবে বেছে নিয়েছে গণিতে AI-এর ভূমিকাকে। ১৬৭ বছর ধরে অমীমাংসিত Riemann hypothesis-এর সমাধান AI দিয়ে এসেছে বলে ঘোষণা দেওয়া হয়েছে। OpenAI আবার এক সন্ধ্যায় ৭২২টা গণিতের manuscript ইন্টারনেটে ছেড়ে দিয়েছে। তবে সব ফলাফল যাচাইয়ে টিকবে কি না, সেটা এখনো পরিষ্কার না।</p>
-        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">গণিতের সবচেয়ে কঠিন প্রশ্নেও এখন AI ঢুকে গেছে। বিজ্ঞানের কাজের ধরনই বদলে যাচ্ছে।</span></p></div>
+        <div class="cat-row"><span class="cat">AI</span><span class="meta">19 Dec 2026</span></div>
+        <h2>ChatGPT can now see you live while you talk</h2>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> ChatGPT-এর voice conversation-এ এখন live video যোগ হয়েছে। GPT-Live-1.2 model কথা বলার সময়ই camera-তে যা দেখছেন, তা দেখতে পারে। আগে পালা করে কথা বলতে হতো, এখন model শুনতে শুনতেই respond করতে পারে। ফলে phone ধরে কোনো জিনিস দেখিয়ে সরাসরি প্রশ্ন করা যাবে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI assistant এখন শুধু লেখা পড়ে না, চোখে দেখে সঙ্গে সঙ্গে কথা বলে।</span></p></div>
         <div class="story-foot">
           <span class="read-time">1 min read · <span class="bn">১ মিনিটের খবর</span></span>
           <span class="sources">
@@ -308,15 +311,19 @@ footer .bn{color:#aebdd8}
       </div>
       <div class="top-art" aria-hidden="true">
         <svg viewBox="0 0 400 300" fill="none" stroke="#c9a45c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M70 250h270M95 250V55" stroke-width="1.8" opacity=".65"/>
-          <path d="M95 225c55-8 82-38 108-78 24-37 48-72 104-88" stroke="#fbf6ea" stroke-width="3"/>
-          <circle cx="150" cy="203" r="6" fill="rgba(201,164,92,.5)"/>
-          <circle cx="203" cy="147" r="6" fill="rgba(201,164,92,.5)"/>
-          <circle cx="258" cy="96" r="6" fill="rgba(201,164,92,.5)"/>
-          <path d="M120 92h58l-30 34 30 34h-58" stroke-width="4"/>
-          <text x="238" y="205" fill="#c9a45c" stroke="none" font-family="Georgia,serif" font-size="54" font-style="italic">&#960;</text>
-          <text x="292" y="160" fill="#fbf6ea" stroke="none" font-family="Georgia,serif" font-size="34" font-style="italic">&#8730;x</text>
-          <path d="M118 262h34M118 276h22M282 262h34M282 276h22" stroke-width="1.8" opacity=".7"/>
+          <rect x="152" y="28" width="96" height="244" rx="18" stroke="#fbf6ea" stroke-width="3"/>
+          <path d="M186 48h28"/>
+          <circle cx="200" cy="118" r="27" fill="rgba(201,164,92,.25)"/>
+          <path d="M166 196c7-24 20-35 34-35s27 11 34 35"/>
+          <circle cx="227" cy="72" r="7" fill="#c9a45c" stroke="none"/>
+          <path d="M176 238h48" stroke-width="1.8" opacity=".7"/>
+          <rect x="42" y="66" width="82" height="52" rx="14"/>
+          <path d="M104 118l-6 18 24-18"/>
+          <path d="M60 86h46M60 100h30" stroke="#fbf6ea" stroke-width="2"/>
+          <path d="M276 96a34 34 0 0 1 0 48M294 82a54 54 0 0 1 0 76" stroke="#fbf6ea"/>
+          <path d="M58 196h52M58 214h36M292 204h50M292 222h34" stroke-width="1.8" opacity=".7"/>
+          <circle cx="84" cy="248" r="5" fill="rgba(201,164,92,.5)"/>
+          <circle cx="316" cy="252" r="5" fill="rgba(201,164,92,.5)"/>
         </svg>
       </div>
     </article>
@@ -329,91 +336,91 @@ footer .bn{color:#aebdd8}
     </div>
     <div class="grid" id="story-grid">
 
-      <article class="story" id="story-2" data-open-story="2" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
-        <div class="cat-row"><span class="cat">AI</span><span class="meta">17 Dec 2026</span></div>
-        <h3>Claude found hundreds of biology leads — now $100 million to test them</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Anthropic-এর Claude agent-রা প্রকাশ্য genome আর protein data ঘেঁটে জীববিজ্ঞানের শত শত নতুন সম্ভাবনা বের করেছে। এগুলোর নাম দেওয়া হয়েছে Claude Conjectures। কোনগুলো সত্যি, সেটা পরীক্ষা করতে বাইরের বিজ্ঞানীদের জন্য Anthropic রেখেছে সর্বোচ্চ ১০ কোটি ডলারের grant। তবে এখনো একটাও জীবন্ত প্রাণীতে প্রমাণিত হয়নি।</p>
-        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI এখন শুধু প্রশ্নের উত্তর দিচ্ছে না, নিজে নতুন গবেষণার প্রশ্নও খুঁজে বের করছে।</span></p></div>
+      <article class="story" id="story-22" data-open-story="22" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="bangladesh">
+        <div class="cat-row"><span class="cat solid">Bangladesh</span><span class="meta">19 Dec 2026</span></div>
+        <h3>Bangladesh-raised founder's US health AI venture secures $70 million</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> বাংলাদেশে বড় হওয়া Mainul Mondal-এর US health AI company Ellipsis Health ৭ কোটি ডলার funding পেয়েছে। CVS Health Ventures আর Salesforce Ventures এই Series B round-এর নেতৃত্ব দিয়েছে। তাদের Sage নামের AI care manager appointment-এর মাঝখানে phone আর text-এ রোগীর খোঁজ নেয়। ওষুধ, assessment আর follow-up — ঝুঁকিতে থাকা রোগীকে সে clinician-এর কাছে flag করে দেয়।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">বাংলাদেশি founder-এর AI এখন আমেরিকার হাসপাতাল ব্যবস্থায় জায়গা করে নিচ্ছে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
-      <article class="story" id="story-3" data-open-story="3" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="bangladesh ai">
-        <div class="cat-row"><span class="cat solid">Bangladesh</span><span class="meta">17 Dec 2026</span></div>
-        <h3>BRAC is training 30,000 Bangladeshis in AI — 18,488 already done</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> BRAC দেশের ৩০,০০০ তরুণ আর পেশাজীবীকে AI-তে দক্ষ করার উদ্যোগ নিয়েছে। দুই ধাপের এই project-এ ইতিমধ্যে ১৮,৪৮৮ জন training শেষ করেছে। Google-এর AI Essentials course বাংলাদেশের প্রেক্ষাপটে সাজিয়ে ১৫ ঘণ্টার training দেওয়া হচ্ছে। দ্বিতীয় ধাপে শিক্ষক, উদ্যোক্তা আর NGO কর্মীদের শেখানো হচ্ছে।</p>
-        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI শেখা এখন শহরের বাইরেও পৌঁছাচ্ছে। এই দক্ষতাই সামনে চাকরির বাজারে পার্থক্য গড়বে।</span></p></div>
+      <article class="story" id="story-23" data-open-story="23" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
+        <div class="cat-row"><span class="cat">World Changing</span><span class="meta">19 Dec 2026</span></div>
+        <h3>EFF wants Google to let everyone switch off AI in Search</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Google Search-এ AI result বন্ধ করার switch চাইছে Electronic Frontier Foundation। স্কুলগুলো FTC settlement-এর পর AI বন্ধ করতে পারছে, তাহলে সবাই কেন পারবে না — প্রশ্ন তুলেছে EFF। নিজেরা "Just the Links" নামে free browser extension-ও ছেড়েছে, যেটা Google আর Bing থেকে AI result সরিয়ে দেয়। Extension user data collect করে না বলে জানিয়েছে EFF।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI সবার জন্য বাধ্যতামূলক হবে, নাকি বন্ধ করার অধিকার থাকবে — লড়াইটা এখন সেখানে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
-      <article class="story" id="story-4" data-open-story="4" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="bangladesh ai">
-        <div class="cat-row"><span class="cat solid">Bangladesh</span><span class="meta">17 Dec 2026</span></div>
-        <h3>Bangladesh plans a Tk 790 crore shield against AI-powered cyberattacks</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> AI দিয়ে cyberattack এখন আগের চেয়ে সহজ আর ঘন ঘন হচ্ছে। তাই National Cyber Security Agency ৭৯০ কোটি টাকার তিন বছরের একটা project সাজিয়েছে। বিদ্যুৎ, অর্থ, telecom, আইনশৃঙ্খলা আর সামরিক খাতকে রক্ষা করাই লক্ষ্য। ADB ৫৫ মিলিয়ন ডলার ঋণ দিতে রাজি হয়েছে বলে জানানো হয়েছে, তবে project-টা এখনো অনুমোদন পায়নি।</p>
-        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">দেশের সবচেয়ে জরুরি খাতগুলো এখন AI-চালিত আক্রমণের মুখে। অথচ রক্ষা করার agency-তে মানুষ মাত্র ১৪ জন।</span></p></div>
+      <article class="story" id="story-24" data-open-story="24" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
+        <div class="cat-row"><span class="cat">World Changing</span><span class="meta">19 Dec 2026</span></div>
+        <h3>AI has unleashed a 'chaos phase' of cyber-attacks, BBC reports</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> AI tool সহজলভ্য হওয়ায় cyber-attack-এর সংখ্যা হঠাৎ বেড়ে গেছে, বলছে BBC। বিশেষজ্ঞরা এই সময়টাকে বলছেন cyber-security-র "chaos phase"। Reconnaissance, phishing আর exploit বানানো — আক্রমণের কাজগুলো AI এখন automate করে দিচ্ছে। Defence-এও AI আসছে, কিন্তু ছোট প্রতিষ্ঠানগুলো tool আর লোকবলে পিছিয়ে আছে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">আক্রমণ এখন সস্তা আর দ্রুত। ব্যাংক, হাসপাতাল, বিশ্ববিদ্যালয় — কেউই নিরাপদ না।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
-      <article class="story" id="story-5" data-open-story="5" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
-        <div class="cat-row"><span class="cat">AI</span><span class="meta">17 Dec 2026</span></div>
-        <h3>Mistral's new open AI runs on a single GPU — and rivals much bigger models</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> ফ্রান্সের Mistral AI দুটো open-weight model ছেড়েছে, Mistral 5 Nano আর Mistral 5 Flash। Nano একটা মাত্র H100 GPU-তেই চলবে, অথচ শক্তিতে অনেক বড় model-এর কাছাকাছি। দুটোই Nvidia-র সঙ্গে মিলে বানানো, text আর image দুটোই নিতে পারে। তবে এগুলো এখনো preview, আর licence-এ বড় কোম্পানির জন্য শর্ত আছে।</p>
-        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">শক্তিশালী AI এখন নিজের server-এ চালানো যাচ্ছে, বড় কোম্পানির API-র ওপর নির্ভর না করেও।</span></p></div>
+      <article class="story" id="story-25" data-open-story="25" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
+        <div class="cat-row"><span class="cat">AI</span><span class="meta">19 Dec 2026</span></div>
+        <h3>Google's Gemini Helium is built for speed, not size</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Google Gemini Helium নামে ছোট আর দ্রুত একটা model ছেড়েছে। বড় model-এর শক্তি না, এর জোর speed আর কম খরচে। Classification, data extraction আর বড় আকারের chat-এর মতো কাজে এটা ব্যবহারের জন্য। Developer-রা Google-এর AI platform থেকে model-টা পাবেন।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">সব কাজে সবচেয়ে বড় model লাগে না। কোটি কোটি ছোট কাজের জন্য সস্তা model-ই আসল ব্যবসা।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
-      <article class="story" id="story-6" data-open-story="6" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
-        <div class="cat-row"><span class="cat">AI</span><span class="meta">17 Dec 2026</span></div>
-        <h3>Google's new medical AI searches X-rays offline — patient data stays inside</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Google EmbeddingGemma for Biomedicine নামে একটা open model ছেড়েছে স্বাস্থ্য খাতের developer-দের জন্য। এটা medical image, clinical note আর single-cell data একই জায়গায় এনে search করতে পারে। Model-টা এত ছোট যে হাসপাতালের server, এমনকি ফোনেও offline চলবে। ফলে রোগীর data বাইরে পাঠাতে হবে না।</p>
-        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">হাসপাতালের data গোপন রাখা জরুরি। এই model সেই গোপনীয়তা রেখেই AI search চালু করতে দেবে।</span></p></div>
+      <article class="story" id="story-26" data-open-story="26" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
+        <div class="cat-row"><span class="cat">AI</span><span class="meta">19 Dec 2026</span></div>
+        <h3>Meta's Muse Glimmer 1.5 runs a serious AI agent on one GPU</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Meta Muse Glimmer 1.5 ছেড়েছে — প্রায় ৩০ billion parameter-এর open-weights model। এটা একটা consumer GPU-তেই চলবে, cloud API লাগবে না। Apache 2.0 licence-এ weights পাওয়া যাচ্ছে Hugging Face-এ। Meta-র দাবি, 32GB setup-এ context যাবে প্রায় ১০ লাখ token পর্যন্ত।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">শক্তিশালী AI agent এখন নিজের computer-এই চালানো যাবে, data বাইরে না পাঠিয়ে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
-      <article class="story" id="story-7" data-open-story="7" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="apps ai">
-        <div class="cat-row"><span class="cat">Apps &amp; Gadgets</span><span class="meta">17 Dec 2026</span></div>
-        <h3>Meta opens its Muse voice to developers — 200+ voices, 2 cents a minute</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Meta তাদের Muse Realtime Voice model developer-দের জন্য খুলে দিয়েছে। এটা সেই speech-to-speech model, যেটা Muse-এর voice চালায়। Developer-রা এখন নিজেদের agent-কে কথা বলার interface দিতে পারবে, ২০০-র বেশি preset voice থেকে বেছে নিয়ে। খরচ মিনিটে মাত্র ২ সেন্ট, connected থাকা সময় অনুযায়ী।</p>
-        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">কথা বলা AI app বানানো এখন অনেক সস্তা আর সহজ হয়ে গেল ছোট developer-দের জন্যও।</span></p></div>
+      <article class="story" id="story-27" data-open-story="27" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
+        <div class="cat-row"><span class="cat">World Changing</span><span class="meta">19 Dec 2026</span></div>
+        <h3>US regulators close the loophole AI labs used to swallow startups</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> বড় tech company startup না কিনে তার team আর technology নিয়ে নিলে এখন antitrust review লাগবে। আমেরিকার FTC আর Department of Justice এই "reverse acquihire" নিয়ে কড়া অবস্থান নিয়েছে। Microsoft-এর Inflection deal-এর মতো প্রায় ৬৫ কোটি ডলারের ঘটনাগুলোই এই নজরদারির কারণ। নিয়ম এড়িয়ে deal সাজালে legal action-এর মুখে পড়তে হবে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI talent কেনার ফাঁকফোকর বন্ধ হচ্ছে। বড় deal এখন সরকারের চোখের সামনেই করতে হবে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
-      <article class="story" id="story-8" data-open-story="8" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
-        <div class="cat-row"><span class="cat">AI</span><span class="meta">17 Dec 2026</span></div>
-        <h3>Mira Murati's AI listens and talks at the same time — now open to try</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Mira Murati-র Thinking Machines Lab তাদের real-time AI model-এর limited preview ছেড়েছে। Inkling Interaction নামের এই model একই সঙ্গে শোনে আর কথা বলে, video আর screen-ও দেখতে পারে। আমেরিকার user-রা ফ্রি web demo-তে চেষ্টা করতে পারছেন। Developer-দের product বানাতে এখনো waitlist-এ থাকতে হবে।</p>
-        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI-এর সঙ্গে কথা বলা এখন মানুষের মতোই একটানা হতে যাচ্ছে, পালা করে বলার দিন শেষের পথে।</span></p></div>
+      <article class="story" id="story-28" data-open-story="28" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="apps">
+        <div class="cat-row"><span class="cat">Apps &amp; Gadgets</span><span class="meta">19 Dec 2026</span></div>
+        <h3>ChatGPT's Skydive voice control lands on Windows</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> OpenAI-এর Skydive voice control এখন Windows-এও এসেছে ChatGPT desktop app-এ। আগে এটা শুধু macOS-এ ছিল, এই সপ্তাহেই চালু হয়েছিল। এখন Pro আর Business Premium user-রা পাচ্ছেন, Plus user-রা ২ জানুয়ারি পর্যন্ত সপ্তাহে এক ঘণ্টা free চেষ্টা করতে পারবেন। মুখে বললেই computer চালানো যাবে, তবে audio আর screen-recording permission দিতে হবে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">Mouse-keyboard ছাড়াই computer চালানোর দিন কাছে আসছে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
-      <article class="story" id="story-9" data-open-story="9" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
-        <div class="cat-row"><span class="cat">AI</span><span class="meta">17 Dec 2026</span></div>
-        <h3>One API call now gives Google's AI agent its own computer</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Google Gemini API-র Managed Agents preview আরও বাড়িয়েছে। এখন একটা API call-এই agent-এর জন্য hosted Linux sandbox তৈরি হয়ে যাবে। সেখানে agent code লিখতে ও চালাতে, file সামলাতে, web search করতে, এমনকি schedule অনুযায়ী কাজও করতে পারবে। Developer-রা Google AI Studio-তে সব run আর output দেখতে পারবেন।</p>
-        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI agent চালানোর ঝামেলার infrastructure এখন Google-ই সামলে দিচ্ছে। Developer-দের শুধু কাজটা ঠিক করে দিলেই হবে।</span></p></div>
+      <article class="story" id="story-29" data-open-story="29" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="apps">
+        <div class="cat-row"><span class="cat">Apps &amp; Gadgets</span><span class="meta">19 Dec 2026</span></div>
+        <h3>Your Muse chats will now help Meta target ads at you</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Muse-এর সঙ্গে আপনার কথা থেকে interest বুঝে Facebook আর Instagram-এ ad দেখাবে Meta। "Interests" নামের এই feature নতুন user-দের জন্য default-এ on থাকবে। কী share হচ্ছে, তা দেখা আর edit করা যাবে, sensitive তথ্য বাদ থাকবে বলে জানিয়েছে Meta। তবে feature off করলেও আগের তথ্য দিয়ে ad চলতে পারে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">AI assistant-এর কাছে বলা কথা এখন ad business-এর সম্পদ। Privacy নিয়ে প্রশ্ন উঠবেই।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
-      <article class="story" id="story-10" data-open-story="10" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world ai">
-        <div class="cat-row"><span class="cat">World Changing</span><span class="meta">14 Dec 2026</span></div>
-        <h3>UK orders Meta to keep WhatsApp open to rival AI agents</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> যুক্তরাজ্যের competition regulator Meta-কে নির্দেশ দিয়েছে, WhatsApp-এ প্রতিদ্বন্দ্বী AI agent-দের চলতে দিতেই হবে। তদন্ত চলার সময় নিজের Muse agent-কে সুবিধা দিয়ে অন্যদের আটকানো যাবে না। নির্দেশ না মানলে বিশ্বব্যাপী আয়ের ৫ শতাংশ পর্যন্ত জরিমানা হতে পারে। তবে Meta আইন ভেঙেছে, এমন সিদ্ধান্ত এখনো হয়নি।</p>
-        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">WhatsApp-এর মতো বড় platform-এ কে AI চালাতে পারবে, সেই লড়াই এখন regulator-এর হাতে।</span></p></div>
+      <article class="story" id="story-30" data-open-story="30" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
+        <div class="cat-row"><span class="cat">World Changing</span><span class="meta">19 Dec 2026</span></div>
+        <h3>'AI helps defence more than offence,' says a16z's Martin Casado</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> AI দিয়ে cyber-attack বাড়লেও ভয়ের কিছু নেই, বলছেন a16z-এর Martin Casado। তাঁর যুক্তি, একই AI tool defender-দের হাতেও আছে। আক্রমণকারীকে প্রতিটা ধাপে সফল হতে হয়, defender-এর একটা ধাপ আটকালেই চলে। তাই AI নাকি defence-কেই বেশি শক্তিশালী করবে।</p>
+        <div class="why"><p><span class="why-label">কেন গুরুত্বপূর্ণ:</span> <span lang="bn">BBC বলছে chaos, investor বলছেন defence এগিয়ে। কোনটা ঠিক, সময়ই বলবে।</span></p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
@@ -430,6 +437,22 @@ footer .bn{color:#aebdd8}
       <p class="bn">আগের দিনের খবর, তারিখ অনুযায়ী।</p>
     </div>
     <div class="archive-grid">
+      <div class="archive-day">
+        <h3>18 December 2026</h3>
+        <p class="day-bn">শুক্রবার</p>
+        <ul>
+          <li><div class="arch-item" data-open-story="1" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Science magazine names AI in maths the breakthrough of 2026</span><span class="arch-bn">গণিতে AI-এর বড় অগ্রগতি</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="2" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Claude found hundreds of biology leads — now $100 million to test them</span><span class="arch-bn">Claude-এর জীববিজ্ঞানের সম্ভাবনা</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="3" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">BRAC is training 30,000 Bangladeshis in AI — 18,488 already done</span><span class="arch-bn">BRAC-এর AI training</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="4" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Bangladesh plans a Tk 790 crore shield against AI-powered cyberattacks</span><span class="arch-bn">cyberattack ঠেকাতে ৭৯০ কোটি টাকার পরিকল্পনা</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="5" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Mistral's new open AI runs on a single GPU — and rivals much bigger models</span><span class="arch-bn">এক GPU-তেই চলা open AI</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="6" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Google's new medical AI searches X-rays offline — patient data stays inside</span><span class="arch-bn">offline চলা medical AI</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="7" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Meta opens its Muse voice to developers — 200+ voices, 2 cents a minute</span><span class="arch-bn">developer-দের জন্য Muse voice</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="8" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">Mira Murati's AI listens and talks at the same time — now open to try</span><span class="arch-bn">একসঙ্গে শোনা আর কথা বলা AI</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="9" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">One API call now gives Google's AI agent its own computer</span><span class="arch-bn">এক API call-এ agent-এর computer</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="10" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title">UK orders Meta to keep WhatsApp open to rival AI agents</span><span class="arch-bn">WhatsApp-এ প্রতিদ্বন্দ্বী AI agent</span><button type="button" class="source-link read-more">Read more</button></div></li>
+        </ul>
+      </div>
       <div class="archive-day">
         <h3>17 December 2026</h3>
         <p class="day-bn">বৃহস্পতিবার</p>
@@ -497,6 +520,23 @@ footer .bn{color:#aebdd8}
           <text x="238" y="205" fill="#c9a45c" stroke="none" font-family="Georgia,serif" font-size="54" font-style="italic">&#960;</text>
           <text x="292" y="160" fill="#fbf6ea" stroke="none" font-family="Georgia,serif" font-size="34" font-style="italic">&#8730;x</text>
           <path d="M118 262h34M118 276h22M282 262h34M282 276h22" stroke-width="1.8" opacity=".7"/>
+        </svg>
+        </div>
+        <div class="detail-art" id="detail-art-video" aria-hidden="true" hidden>
+          <svg viewBox="0 0 400 300" fill="none" stroke="#c9a45c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="152" y="28" width="96" height="244" rx="18" stroke="#fbf6ea" stroke-width="3"/>
+          <path d="M186 48h28"/>
+          <circle cx="200" cy="118" r="27" fill="rgba(201,164,92,.25)"/>
+          <path d="M166 196c7-24 20-35 34-35s27 11 34 35"/>
+          <circle cx="227" cy="72" r="7" fill="#c9a45c" stroke="none"/>
+          <path d="M176 238h48" stroke-width="1.8" opacity=".7"/>
+          <rect x="42" y="66" width="82" height="52" rx="14"/>
+          <path d="M104 118l-6 18 24-18"/>
+          <path d="M60 86h46M60 100h30" stroke="#fbf6ea" stroke-width="2"/>
+          <path d="M276 96a34 34 0 0 1 0 48M294 82a54 54 0 0 1 0 76" stroke="#fbf6ea"/>
+          <path d="M58 196h52M58 214h36M292 204h50M292 222h34" stroke-width="1.8" opacity=".7"/>
+          <circle cx="84" cy="248" r="5" fill="rgba(201,164,92,.5)"/>
+          <circle cx="316" cy="252" r="5" fill="rgba(201,164,92,.5)"/>
         </svg>
         </div>
         <aside class="detail-summary" lang="bn" aria-label="সারসংক্ষেপ">
@@ -1029,7 +1069,57 @@ footer .bn{color:#aebdd8}
         'Google-ও পিছিয়ে নেই। তাদের Gemini Live 1 আর Gemini Live Duplex 1 realtime voice model এখন AI Studio আর Gemini API-তে আছে। Duplex model কথা বলতে বলতেই শুনতে পারে, মানে মাঝপথে থামিয়ে কথা বলা যায়।',
         '## Claude Code-এও voice',
         'Anthropic-এর Claude Code-এর নতুন update-এ developer-রা কথা বলে coding assistant-কে নির্দেশ দিতে পারছেন, উত্তরও voice-এ পাচ্ছেন। Beta feature-টা cloud-based আর local দুই ধরনের session-এই চলবে। তবে permission prompt আর প্রস্তাবিত plan screen-এই approve করতে হবে।',
-        'এটা rollout হচ্ছে Pro, Max, Ultra আর Team subscriber-দের জন্য, desktop app আর web interface দিয়ে। এর আগে Claude-এর Apple Watch app-এ voice chat এসেছে, আর AI দিয়ে বানানো tool share করার Explore feature-ও এসেছে।'] }
+        'এটা rollout হচ্ছে Pro, Max, Ultra আর Team subscriber-দের জন্য, desktop app আর web interface দিয়ে। এর আগে Claude-এর Apple Watch app-এ voice chat এসেছে, আর AI দিয়ে বানানো tool share করার Explore feature-ও এসেছে।'] },
+    '21': { cat:"AI", date:"19 Dec 2026", art:'video',
+      title:"ChatGPT can now see you live while you talk",
+      source:"https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      paras:[
+        "OpenAI তাদের GPT-Live-1.2 model চালু করেছে। এর ফলে ChatGPT-এর voice conversation-এ এখন live video ব্যবহার করা যাবে। Model-টা full-duplex, মানে একই সময়ে শোনা, দেখা আর উত্তর দেওয়া — তিনটাই চলতে পারে। আগে AI-এর সঙ্গে কথা বলতে হতো পালা করে: আপনি বললেন, থামলেন, তারপর model উত্তর দিল। এখন আপনি কথা বলতে বলতেই model camera-তে দেখছে কী হচ্ছে, আর সেই অনুযায়ী respond করছে। GPT-Live line-এর আগের model ছিল audio-ভিত্তিক। এবার সেটাই এগিয়ে গেল continuous video input-এর দিকে। ChatGPT user-দের জন্য এই live-chat capability চালু হচ্ছে। AI assistant ধীরে ধীরে typed chat থেকে বেরিয়ে real-time দেখা-শোনা সঙ্গীর দিকে যাচ্ছে, এই update তারই বড় ধাপ।"] },
+    '22': { cat:"Bangladesh", date:"19 Dec 2026", solid:true,
+      title:"Bangladesh-raised founder's US health AI venture secures $70 million",
+      source:"https://www.thedailystar.net/news/technology/news/bangladesh-raised-founders-us-health-ai-venture-secures-70-million-4364006",
+      paras:[
+        "বাংলাদেশে বড় হওয়া Mainul Mondal-এর প্রতিষ্ঠা করা Ellipsis Health ৭ কোটি ডলারের Series B funding পেয়েছে। ১৭ ডিসেম্বর এই ঘোষণা এসেছে। Round-এর নেতৃত্ব দিয়েছে CVS Health Ventures আর Salesforce Ventures। সঙ্গে ছিল Khosla Ventures, AME Cloud Ventures, Mitsui, Nemours Children's Health, E12 আর Green Sands। এই টাকা দিয়ে company তাদের Sage নামের AI care manager আরও বড় করবে। Sage appointment-এর মাঝখানের সময়ে phone আর text-এ রোগীর সঙ্গে যোগাযোগ রাখে — ওষুধ ঠিকমতো খাচ্ছে কি না, assessment আর follow-up-এর খোঁজ নেয়। শুরুতে focus থাকবে specialist আর chronic care-এ, প্রথমে জটিল heart condition-এর রোগীদের নিয়ে। ঝুঁকিতে থাকা রোগীকে Sage clinician-দের কাছে flag করে দেয়। তাদের Empathy Engine voice system রোগীর কণ্ঠে distress ধরতে পারলে human clinician-এর কাছে refer করে। এই system train করা হয়েছে ৩০ লাখের বেশি clinical conversation দিয়ে। এর আগে company ২০২৫ সালের জুনে পেয়েছিল ৪ কোটি ৫০ লাখ ডলার, আর ২০২১ সালে Series A-তে ২ কোটি ৬০ লাখ ডলার। নভেম্বরে তারা Kouper নামের একটা company কিনেছে EHR scheduling আর referral-এর কাজের জন্য। Mondal বাংলাদেশে বড় হওয়ার সময় বোনকে সাহায্য করতেন মায়ের দেখাশোনায় — সেখান থেকেই এই idea। Company এখন শুধু আমেরিকায় কাজ করে, বাংলাদেশে আসার কোনো ঘোষণা দেয়নি।"] },
+    '23': { cat:"World Changing", date:"19 Dec 2026",
+      title:"EFF wants Google to let everyone switch off AI in Search",
+      source:"https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+      paras:[
+        "Electronic Frontier Foundation (EFF) Google-কে আহ্বান জানিয়েছে, সব user যেন Search-এ AI বন্ধ করতে পারে। সম্প্রতি ১০০ কোটি ডলারের এক FTC settlement-এর পর স্কুলগুলো Search-এ AI disable করার সুযোগ পেয়েছে। EFF-এর প্রশ্ন — স্কুল পারলে সাধারণ user কেন পারবে না? Google এতদিন বলে এসেছে, AI Search-এর সঙ্গে এত গভীরভাবে জড়িয়ে গেছে যে আলাদা করা যায় না। EFF বলছে, স্কুলের settlement-ই প্রমাণ করে এই যুক্তি টেকে না। নিজেদের দিক থেকে EFF \"Just the Links\" নামে একটা free browser extension ছেড়েছে। এটা Google আর Bing-এর result থেকে AI অংশ সরিয়ে শুধু link দেখায়। EFF জানিয়েছে, extension কোনো user data collect করে না। তবে তাদের মতে এটা stopgap মাত্র, built-in off switch-এর বিকল্প না। Google-কে তারা \"trillion-dollar monopolist\" বলেও সমালোচনা করেছে।"] },
+    '24': { cat:"World Changing", date:"19 Dec 2026",
+      title:"AI has unleashed a 'chaos phase' of cyber-attacks, BBC reports",
+      source:"https://www.bbc.com/news/articles/cm879zv1v791o",
+      paras:[
+        "BBC-র report অনুযায়ী, সহজলভ্য AI tool-এর কারণে cyber-attack-এর সংখ্যা বিস্ফোরণের মতো বেড়েছে। আগে একটা বড় আক্রমণ চালাতে দক্ষ লোক আর অনেক সময় লাগত। এখন AI সেই কাজগুলো automate করে দিচ্ছে — target খোঁজা বা reconnaissance, বিশ্বাসযোগ্য phishing message বানানো, এমনকি exploit develop করা পর্যন্ত। নিরাপত্তা বিশেষজ্ঞরা এই সময়টাকে বলছেন cyber-security-র \"chaos phase\", কারণ আক্রমণের গতি defence-এর চেয়ে এগিয়ে গেছে। Defender-রাও AI ব্যবহার শুরু করেছে, কিন্তু ছোট প্রতিষ্ঠানগুলো tool আর দক্ষ লোকের অভাবে পিছিয়ে আছে। বাংলাদেশের ব্যাংক, হাসপাতাল, বিশ্ববিদ্যালয় আর ছোট ব্যবসার জন্যও একই ঝুঁকি — আক্রমণ এখন আগের চেয়ে সস্তা, দ্রুত আর ঘন ঘন।"] },
+    '25': { cat:"AI", date:"19 Dec 2026",
+      title:"Google's Gemini Helium is built for speed, not size",
+      source:"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      paras:[
+        "Google তাদের নতুন Gemini Helium model ছেড়েছে। এটা বড় frontier model না — ছোট আর দ্রুত, যেখানে প্রচুর পরিমাণে request সামলাতে হয় আর উত্তর পেতে দেরি করা যায় না, সেসব কাজের জন্য। যেমন classification, বড় document থেকে data extraction, আর বড় আকারে চলা chat service। বড় Gemini model-এর তুলনায় প্রতি token-এর খরচ কম রাখার দিকেই Google জোর দিয়েছে। Developer-রা Google-এর AI আর API platform থেকে model-টা ব্যবহার করতে পারবেন। পুরো industry এখন দুই ভাগে এগোচ্ছে — একদিকে সবচেয়ে শক্তিশালী frontier model, অন্যদিকে কোটি কোটি everyday call-এর জন্য সস্তা আর দ্রুত model। Helium সেই দ্বিতীয় দলের।"] },
+    '26': { cat:"AI", date:"19 Dec 2026",
+      title:"Meta's Muse Glimmer 1.5 runs a serious AI agent on one GPU",
+      source:"https://research.meta.ai/blog/muse-glimmer-1-5",
+      paras:[
+        "Meta AI Research Muse Glimmer 1.5 ছেড়েছে। এটা প্রায় ৩০ billion parameter-এর open-weights, multimodal model। সবচেয়ে বড় কথা, এটা একটা consumer GPU-তেই চালানো যাবে — মানে cloud API-র ওপর নির্ভর না করে নিজের machine-এই local, private agent চলবে। Model ছাড়া হয়েছে Apache 2.0 licence-এ, weights পাওয়া যাচ্ছে Hugging Face-এ। Meta জানিয়েছে, 32GB setup-এ context প্রায় ১০ লাখ token পর্যন্ত যেতে পারে। Benchmark-এ আগের Glimmer 1.0-এর তুলনায় বড় লাফের দাবি করেছে Meta — যেমন DeepSWE-তে ৪.৪ থেকে ৭৪.১, আর Artificial Analysis index-এ score ৩৪। Frontier-মানের agent ধীরে ধীরে laptop আর desktop-এ নেমে আসছে। যেখানে internet ধীর বা data গোপন রাখা জরুরি, সেখানে local model-এর এই এগিয়ে যাওয়া বড় ব্যাপার।"] },
+    '27': { cat:"World Changing", date:"19 Dec 2026",
+      title:"US regulators close the loophole AI labs used to swallow startups",
+      source:"https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+      paras:[
+        "আমেরিকার FTC আর Department of Justice জানিয়ে দিয়েছে, \"reverse acquihire\" deal-গুলোকে antitrust review-এর মধ্য দিয়ে যেতে হবে। Reverse acquihire মানে বড় tech company কোনো startup সরাসরি কিনে নেয় না — বরং তার team-কে চাকরি দিয়ে নিয়ে নেয় আর technology licence করে নেয়। এতে merger scrutiny এড়িয়ে AI talent আর প্রযুক্তি দুটোই হাতে পাওয়া যেত। বড় AI lab-গুলো এই পথেই অনেক startup গিলে নিয়েছে। Agency দুটো উদাহরণ হিসেবে Microsoft আর Inflection-এর প্রায় ৬৫ কোটি ডলারের deal-এর ধরনটার দিকে ইঙ্গিত করেছে। এখন থেকে এমন deal সাজিয়ে review এড়ানোর চেষ্টা করলে legal action-এর মুখে পড়তে হবে। ফলে Google, Microsoft, Meta আর Amazon-এর AI talent deal-গুলোতে formal filing লাগবে, আর সেগুলো challenge-ও হতে পারে।"] },
+    '28': { cat:"Apps & Gadgets", date:"19 Dec 2026",
+      title:"ChatGPT's Skydive voice control lands on Windows",
+      source:"https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+      paras:[
+        "OpenAI-এর Skydive voice-control mode এখন Windows-এও পাওয়া যাচ্ছে। এই সপ্তাহে macOS-এ চালু হওয়ার পর এবার ChatGPT desktop app-এর Windows version-এ এসেছে এটা। প্রথমে পাচ্ছেন Pro plan (মাসে ১০০ ডলার থেকে শুরু) আর Business Premium user-রা। ChatGPT Plus (মাসে ২০ ডলার) আর Business Standard subscriber-রা ২ জানুয়ারি পর্যন্ত সপ্তাহে এক ঘণ্টা free চেষ্টা করতে পারবেন। Skydive দিয়ে মুখে বলে computer চালানো যায়, আর OpenAI এর speed নিয়ে বেশ আত্মবিশ্বাসী। The Verge-এর tester Allison Johnson বলেছেন, এটা \"quick and almost eerie how good it is\"। ব্যবহারের জন্য audio আর screen-recording permission দিতে হবে। OpenAI-এর দাবি, তারা screen image বা audio save করে না।"] },
+    '29': { cat:"Apps & Gadgets", date:"19 Dec 2026",
+      title:"Your Muse chats will now help Meta target ads at you",
+      source:"https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy",
+      paras:[
+        "Meta জানিয়েছে, Muse-এ \"Interests\" নামে একটা optional feature আসছে। এতে Muse আপনার interest আর shopping preference-এর একটা summary Facebook আর Instagram-এর সঙ্গে share করবে, যাতে ad আরও ঠিকমতো target করা যায়। যাদের account-এ অন্য Meta profile আছে, সেই নতুন Muse user-দের জন্য feature-টা default-এ on থাকবে। পুরনো user-রা চাইলে opt in করতে পারবেন। কী তথ্য share হচ্ছে, তা user দেখতে আর edit করতে পারবেন। Meta বলেছে, sexual orientation বা political belief-এর মতো sensitive data এর বাইরে থাকবে। ৩১ মার্চের আগে এই data দিয়ে ad personalise করা হবে না। তবে feature off করলে নতুন sharing বন্ধ হবে, কিন্তু আগে পাওয়া তথ্য Meta ব্যবহার চালিয়ে যেতে পারে — আর এই তথ্য আসে আপনার আগের Muse conversation থেকেও। Meta AI products chief Vishal Shah বলেছেন, এটা মানুষের আর business-এর জন্য কতটা কাজের হবে, তা এখনো জানা নেই। Muse-এর ভেতরে ad দেওয়ার পরিকল্পনা এখন নেই, তবে একেবারে বাদও দেওয়া হয়নি। Subscription আর commerce-এর পথও খতিয়ে দেখা হচ্ছে। পাশাপাশি Meta এমন এক confidential Muse version test করছে, যেখানে Meta নিজেও conversation দেখতে পারবে না — সেখানে Interests কীভাবে কাজ করবে, তা এখনো ঠিক হয়নি।"] },
+    '30': { cat:"World Changing", date:"19 Dec 2026",
+      title:"'AI helps defence more than offence,' says a16z's Martin Casado",
+      source:"https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+      paras:[
+        "Andreessen Horowitz (a16z)-এর general partner Martin Casado বলছেন, AI দিয়ে cyber-security-র apocalypse আসবে না। তাঁর কথা, \"I'm really not afraid of AI in security\" — তিনি বিশ্বাস করেন AI offence-এর চেয়ে defence-কেই বেশি সাহায্য করে। যুক্তিটা সহজ: আক্রমণকারীকে আক্রমণের প্রতিটা ধাপে সফল হতে হয়, কিন্তু defender-কে শুধু একটা ধাপ আটকালেই চলে। AI patching, detection আর response — তিনটাই দ্রুত করে দিচ্ছে, ফলে defender-এর সুবিধা বাড়ছে। এই বিশ্বাস থেকেই a16z AI security startup-গুলোতে বড় বিনিয়োগ করছে। মজার ব্যাপার হলো, একই সময়ে BBC report করছে AI-এর কারণে cyber-attack-এর \"chaos phase\" চলছে। একদিকে মাঠের report, অন্যদিকে investor-এর যুক্তি — কোনটা ঠিক প্রমাণিত হয়, সেটাই এখন দেখার।"] },
   };
   // Short summary shown at the top of each detail page, above the full news.
   var SUMMARIES = {
@@ -1052,7 +1142,17 @@ footer .bn{color:#aebdd8}
     '17': 'বাংলাদেশে কাজের বয়সী মানুষের মাত্র ৭.৮ শতাংশ generative AI ব্যবহার করেছে, ভারতে যেখানে ১৭.৬ শতাংশ আর নেদারল্যান্ডসে ৪২.১ শতাংশ। ঢাকার এক conference-এ এই হিসাব দেওয়া হয়েছে। বক্তারা বলেছেন, data, infrastructure আর দক্ষ মানুষ না বাড়ালে বাংলাদেশ আরও পিছিয়ে পড়বে। তবু projection বলছে, দেশের AI market ২০৩০ সালের মধ্যে অনেক বড় হবে।',
     '18': 'বাংলাদেশ জাতিসংঘে বলেছে, AI-এর সুবিধা শুধু বড় দেশগুলোর হাতে থাকলে চলবে না, উন্নয়নশীল দেশগুলোকেও technology আর financing দিতে হবে। দেশে Bangla LLM বানানো আর মানুষকে AI শেখানোর কাজ চলছে বলেও সেখানে জানানো হয়েছে। একই সঙ্গে misinformation, data privacy আর cybersecurity ঝুঁকি নিয়ে সতর্ক করা হয়েছে। মূল দাবি একটাই, AI-এর এই বদলে সব দেশের অংশ থাকতে হবে।',
     '19': 'সরকার প্রাইমারি স্কুলে AI আনার project অনুমোদন দিয়েছে, সারা দেশের ৫১৩টা উপজেলায় এটা চলবে। AI দিয়ে বাচ্চাদের অগ্রগতি track করা হবে আর কোথায় শেখার ঘাটতি আছে সেটা বের করা হবে। মাধ্যমিক আর মাদ্রাসা-কারিগরি শিক্ষাতেও বড় project আসছে, সব মিলিয়ে খরচ ৫৭.৪২ billion টাকা। তবে বাচ্চাদের data নিরাপদ থাকবে কিনা আর স্কুলের lab আসলেই চলবে কিনা, সেই প্রশ্ন এখনো আছে।',
-    '20': 'OpenAI Skydive এনেছে, এখন কথা বললেই AI computer-এর screen দেখে click, type আর navigate করে কাজ করে দেবে। Google-এর নতুন voice model কথা বলতে বলতেই শুনতে পারে, মাঝপথে থামিয়ে কথা বলা যায়। Claude Code-এও developer-রা এখন কথা বলে নির্দেশ দিতে পারছেন, উত্তরও voice-এ পাচ্ছেন। তবে permission-এর মতো গুরুত্বপূর্ণ সিদ্ধান্ত এখনো screen-এই approve করতে হবে।'
+    '20': 'OpenAI Skydive এনেছে, এখন কথা বললেই AI computer-এর screen দেখে click, type আর navigate করে কাজ করে দেবে। Google-এর নতুন voice model কথা বলতে বলতেই শুনতে পারে, মাঝপথে থামিয়ে কথা বলা যায়। Claude Code-এও developer-রা এখন কথা বলে নির্দেশ দিতে পারছেন, উত্তরও voice-এ পাচ্ছেন। তবে permission-এর মতো গুরুত্বপূর্ণ সিদ্ধান্ত এখনো screen-এই approve করতে হবে।',
+    '21': "OpenAI GPT-Live-1.2 ছেড়েছে, যাতে ChatGPT-তে live video chat এসেছে। Model একই সঙ্গে শুনতে, দেখতে আর কথা বলতে পারে। আগের GPT-Live ছিল শুধু audio, এবার continuous video যোগ হলো।",
+    '22': "San Francisco-ভিত্তিক Ellipsis Health ৭ কোটি ডলারের Series B funding পেয়েছে। Company-র founder Mainul Mondal বড় হয়েছেন বাংলাদেশে। তাদের Sage AI রোগীর সঙ্গে appointment-এর মাঝখানে যোগাযোগ রাখে। ঝুঁকি দেখলে human clinician-এর কাছে পাঠিয়ে দেয়।",
+    '23': "EFF Google-কে বলছে, সব user-কে Search-এ AI বন্ধ করার সুযোগ দিতে হবে। ১০০ কোটি ডলারের FTC settlement-এর পর স্কুলগুলো এই সুযোগ পেয়েছে। EFF নিজে free extension ছেড়েছে AI result সরানোর জন্য। তাদের মতে এটা সাময়িক সমাধান, আসল switch Google-কেই দিতে হবে।",
+    '24': "BBC জানাচ্ছে, AI tool-এর কারণে cyber-attack আগের চেয়ে অনেক বেড়ে গেছে। আক্রমণের খরচ আর দক্ষতার বাধা দুটোই কমে গেছে। বিশেষজ্ঞরা একে বলছেন cyber-security-র chaos phase। Defence পিছিয়ে আছে, বিশেষ করে ছোট প্রতিষ্ঠানে।",
+    '25': "Google Gemini Helium ছেড়েছে — ছোট, দ্রুত model। High-volume আর latency-sensitive কাজের জন্য এটা বানানো। বড় Gemini model-এর তুলনায় খরচ অনেক কম। Developer-রা API দিয়ে ব্যবহার করতে পারবেন।",
+    '26': "Meta Muse Glimmer 1.5 নামে open-weights model ছেড়েছে। প্রায় ৩০ billion parameter, multimodal। একটা consumer GPU-তেই local agent চালানো যাবে। Licence Apache 2.0, weights Hugging Face-এ।",
+    '27': "FTC আর DOJ বলেছে, reverse acquihire-এও antitrust review লাগবে। বড় company startup না কিনে team আর licence নিয়ে নেওয়ার পথ বন্ধ হচ্ছে। Microsoft-Inflection-এর মতো deal-ই এর কারণ। নিয়ম এড়ালে legal action হতে পারে।",
+    '28': "ChatGPT-এর Skydive voice control Windows-এ এসেছে। macOS-এর পর এবার Windows desktop app-এ পাওয়া যাচ্ছে। Pro user-রা এখনই পাচ্ছেন, Plus-রা সীমিত free trial পাবেন। মুখের কথায় computer control করা যাবে।",
+    '29': "Meta Muse-এর জন্য \"Interests\" feature আনছে। Muse আপনার interest আর shopping preference-এর summary Facebook-Instagram-এর সঙ্গে share করবে ad targeting-এর জন্য। নতুন user-দের জন্য default on। ৩১ মার্চের আগে এই data দিয়ে ad personalise করা হবে না।",
+    '30': "a16z-এর Martin Casado বলছেন, AI cyber-security apocalypse আনবে না। Defender-রাও একই tool পাচ্ছে। আক্রমণকারীকে সব ধাপে জিততে হয়, defender-এর এক ধাপ আটকালেই হয়। তাই AI defence-এর পক্ষেই যাবে বলে তাঁর বিশ্বাস।",
   };
   var navBtns = document.querySelectorAll('.tab[data-nav]');
 
@@ -1083,7 +1183,8 @@ footer .bn{color:#aebdd8}
     cat.className = 'cat' + (s.solid ? ' solid' : '');
     document.getElementById('detail-date').textContent = s.date;
     document.getElementById('detail-title').textContent = s.title;
-    document.getElementById('detail-art').hidden = !s.art;
+    document.getElementById('detail-art').hidden = !(s.art && s.art !== 'video');
+    document.getElementById('detail-art-video').hidden = s.art !== 'video';
     document.getElementById('detail-summary').textContent = SUMMARIES[id] || '';
     var box = document.getElementById('detail-paras');
     box.textContent = '';
