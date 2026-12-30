@@ -1,0 +1,82 @@
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --panel2: #1c2330;
+  --text: #f0f3f6;
+  --muted: #9aa7b4;
+  --line: #2a3342;
+  --green: #3fb950;
+  --amber: #d29922;
+  --red: #f85149;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+.title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 28px; margin: 0; letter-spacing: .2px; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.6px; color: var(--muted); margin: 28px 0 12px; }
+.badge {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+  padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line);
+}
+.badge.seed { color: var(--amber); border-color: var(--amber); }
+.badge.live { color: var(--green); border-color: var(--green); }
+.badge.partial { color: var(--amber); border-color: var(--amber); }
+.live-line { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; margin-top: 8px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex: none; animation: pulse 2s infinite; }
+.dot.stale-dot { background: var(--red); animation: none; }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: .35; } 100% { opacity: 1; } }
+.stale { color: var(--amber); font-size: 13px; margin: 8px 0 0; }
+
+.hero {
+  background: linear-gradient(160deg, var(--panel2), var(--panel));
+  border: 1px solid var(--line); border-radius: 20px;
+  padding: 26px 20px 20px; margin-top: 18px; text-align: center;
+}
+.hero-label { font-size: 12px; letter-spacing: 2.4px; color: var(--muted); font-weight: 700; }
+.hero-number { font-size: clamp(52px, 14vw, 84px); font-weight: 800; line-height: 1.05; margin: 6px 0 4px; }
+.hero-sub { color: var(--muted); font-size: 15px; }
+.hero-sub .sep { margin: 0 6px; }
+#today-gain.positive { color: var(--green); font-weight: 700; }
+.progress { height: 10px; background: #0a0e14; border-radius: 999px; overflow: hidden; margin: 16px 0 12px; }
+.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, #2a9d8f, #3fb950); border-radius: 999px; transition: width .8s ease; }
+.hero-split { display: flex; justify-content: center; gap: 28px; color: var(--muted); font-size: 15px; }
+.hero-split strong { color: var(--text); }
+
+.race { display: grid; gap: 10px; }
+.race-row { display: grid; grid-template-columns: 104px 1fr 76px; align-items: center; gap: 10px; font-size: 14px; }
+.race-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.race-track { height: 16px; background: var(--panel); border-radius: 6px; overflow: hidden; }
+.race-fill { height: 100%; width: 0; border-radius: 6px; transition: width .8s ease; }
+.race-total { text-align: right; font-weight: 700; }
+
+.cards { display: grid; gap: 14px; }
+.card {
+  background: var(--panel); border: 1px solid var(--line);
+  border-left: 5px solid var(--brand, #888);
+  border-radius: 16px; padding: 18px;
+}
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.card-name { font-size: 19px; font-weight: 800; }
+.card-rank { color: var(--muted); font-size: 13px; }
+.card-total { font-size: 38px; font-weight: 800; line-height: 1.1; margin: 4px 0 2px; }
+.card-today { color: var(--green); font-size: 14px; font-weight: 700; min-height: 18px; }
+.share { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #0a0e14; margin: 12px 0; }
+.share .fb { background: #4ea8de; }
+.share .yt { background: #f85149; }
+.card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 15px; }
+.card-grid .k { color: var(--muted); }
+.card-grid .v { text-align: right; font-weight: 700; }
+
+footer { color: var(--muted); font-size: 13px; line-height: 1.55; margin-top: 30px; }
+@media (min-width: 640px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .card:first-child { grid-column: 1 / -1; }
+}

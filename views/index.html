@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Pulse — Live Views</title>
+<meta name="description" content="Live Facebook + YouTube views for MinMath, Qawlan Sadida, Mintory, MinQuiz and Featherly.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="title-row">
+      <h1>Brand Pulse</h1>
+      <span id="badge" class="badge seed">SEED DATA</span>
+    </div>
+    <div class="live-line">
+      <span id="live-dot" class="dot"></span>
+      <span id="freshness">Loading…</span>
+    </div>
+    <p id="stale" class="stale" hidden></p>
+
+    <section class="hero" aria-label="All brands total">
+      <div class="hero-label">ALL 5 TOTAL VIEWS</div>
+      <div id="grand-total" class="hero-number">—</div>
+      <div class="hero-sub">
+        <span id="today-gain">Today: —</span>
+        <span class="sep">·</span>
+        <span id="to-100k">— to 100,000</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Progress to 100,000 views" aria-valuemin="0" aria-valuemax="100000" id="progress">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div class="hero-split">
+        <span>Facebook <strong id="fb-total">—</strong></span>
+        <span>YouTube <strong id="yt-total">—</strong></span>
+      </div>
+    </section>
+  </header>
+
+  <section aria-label="Brand race">
+    <h2>Race</h2>
+    <div id="race" class="race"></div>
+  </section>
+
+  <section aria-label="Brands">
+    <h2>Brands</h2>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <footer>
+    <p>YouTube updates every 60 seconds when a browser key is set, otherwise every 15 minutes. Facebook updates every 15 minutes. Numbers only move when a real new number arrives.</p>
+  </footer>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

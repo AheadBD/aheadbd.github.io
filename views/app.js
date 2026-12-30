@@ -1,0 +1,281 @@
+"use strict";
+/* Brand Pulse — zero-Muse-token live views.
+   - data.json (written by GitHub Actions every 15 min) is polled every 30s.
+   - If config.js has a YouTube API key, YouTube is also polled directly
+     every 60s from the browser. Numbers only move to real fetched values. */
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => (n == null || Number.isNaN(n) ? "—" : Math.round(n).toLocaleString("en-US"));
+const signed = (n) => (n == null ? "—" : (n >= 0 ? "+" : "") + fmt(n));
+
+let brands = [];            // from brands.json
+let data = null;            // from data.json
+let history = [];           // from history.json
+let ytDirectOk = false;     // a direct YouTube fetch has succeeded
+let lastFetchError = null;
+const shown = new Map();    // element id -> currently displayed number
+
+function animateNumber(el, to) {
+  if (!el || to == null) return;
+  const from = shown.get(el.id);
+  shown.set(el.id, to);
+  if (from == null || from === to) { el.textContent = fmt(to); return; }
+  const start = performance.now(), dur = 700;
+  const step = (t) => {
+    const p = Math.min(1, (t - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(from + (to - from) * eased);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* Start of today in Asia/Dhaka (UTC+6, no DST) as a Date. */
+function dhakaMidnight() {
+  const now = new Date();
+  const dhaka = new Date(now.getTime() + 6 * 3600 * 1000);
+  const y = dhaka.getUTCFullYear(), m = dhaka.getUTCMonth(), d = dhaka.getUTCDate();
+  return new Date(Date.UTC(y, m, d) - 6 * 3600 * 1000);
+}
+
+/* Snapshot nearest to Dhaka midnight; null if none within 6 hours of it. */
+function baseline() {
+  if (!history.length) return null;
+  const mid = dhakaMidnight().getTime();
+  let best = null, bestDiff = Infinity;
+  for (const snap of history) {
+    const t = Date.parse(snap.ts);
+    if (Number.isNaN(t)) continue;
+    const diff = Math.abs(t - mid);
+    if (diff < bestDiff) { bestDiff = diff; best = snap; }
+  }
+  return bestDiff <= 6 * 3600 * 1000 ? best : null;
+}
+
+function brandTotal(slug) {
+  const b = data && data.brands[slug];
+  if (!b) return 0;
+  return (b.facebook_views || 0) + (b.youtube_views || 0);
+}
+
+function timeHHMM(iso) {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return "—";
+  return new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Dhaka"
+  }).format(new Date(t));
+}
+
+function agoText(iso) {
+  const t = Date.parse(iso);
+  if (Number.isNaN(t)) return "unknown";
+  const s = Math.max(0, Math.round((Date.now() - t) / 1000));
+  if (s < 90) return s + "s ago";
+  const m = Math.round(s / 60);
+  if (m < 90) return m + " min ago";
+  return Math.round(m / 60) + "h ago";
+}
+
+function render() {
+  if (!brands.length || !data) return;
+  const sorted = [...brands].sort((a, b) => brandTotal(b.slug) - brandTotal(a.slug));
+  const grand = sorted.reduce((s, b) => s + brandTotal(b.slug), 0);
+  const fbTotal = sorted.reduce((s, b) => s + (data.brands[b.slug]?.facebook_views || 0), 0);
+  const ytTotal = sorted.reduce((s, b) => s + (data.brands[b.slug]?.youtube_views || 0), 0);
+  const base = baseline();
+
+  animateNumber($("grand-total"), grand);
+  $("fb-total").textContent = fmt(fbTotal);
+  $("yt-total").textContent = fmt(ytTotal);
+
+  const gainEl = $("today-gain");
+  if (base && typeof base.total === "number") {
+    const gain = grand - base.total;
+    gainEl.textContent = "Today: " + signed(gain);
+    gainEl.className = gain > 0 ? "positive" : "";
+  } else {
+    gainEl.textContent = "Today: —";
+    gainEl.className = "";
+  }
+
+  const left = Math.max(0, 100000 - grand);
+  $("to-100k").textContent = left > 0 ? fmt(left) + " to 100,000" : "100,000 reached";
+  const pct = Math.min(100, (grand / 100000) * 100);
+  $("progress-fill").style.width = pct.toFixed(2) + "%";
+  $("progress").setAttribute("aria-valuenow", String(Math.min(grand, 100000)));
+
+  // Honesty stamps + badge
+  $("freshness").textContent =
+    "YouTube updated " + agoText(data.youtube_as_of) +
+    " · Facebook as of " + timeHHMM(data.facebook_as_of);
+  const badge = $("badge");
+  if (data.source === "live" || ytDirectOk) {
+    badge.textContent = data.source === "live" ? "LIVE" : "LIVE · YOUTUBE";
+    badge.className = "badge live";
+  } else if (data.source === "partial") {
+    badge.textContent = "PARTIAL DATA";
+    badge.className = "badge partial";
+  } else {
+    badge.textContent = "SEED DATA";
+    badge.className = "badge seed";
+  }
+
+  const stale = $("stale");
+  const fbAgeMin = (Date.now() - Date.parse(data.facebook_as_of)) / 60000;
+  if (lastFetchError) {
+    stale.textContent = "Could not refresh just now — showing last known numbers.";
+    stale.hidden = false;
+    $("live-dot").className = "dot stale-dot";
+  } else if (data.source !== "seed" && fbAgeMin > 60) {
+    stale.textContent = "Facebook numbers are over an hour old — the 15-minute updater may be delayed.";
+    stale.hidden = false;
+    $("live-dot").className = "dot";
+  } else {
+    stale.hidden = true;
+    $("live-dot").className = "dot";
+  }
+
+  // Race bars
+  const max = Math.max(1, ...sorted.map((b) => brandTotal(b.slug)));
+  $("race").innerHTML = sorted.map((b) => {
+    const total = brandTotal(b.slug);
+    return `<div class="race-row">
+      <span class="race-name">${b.name}</span>
+      <span class="race-track"><span class="race-fill" style="display:block;background:${b.color};width:${((total / max) * 100).toFixed(1)}%"></span></span>
+      <span class="race-total">${fmt(total)}</span>
+    </div>`;
+  }).join("");
+
+  // Brand cards
+  $("cards").innerHTML = sorted.map((b, i) => {
+    const d = data.brands[b.slug] || {};
+    const total = brandTotal(b.slug);
+    const fbPct = total > 0 ? ((d.facebook_views || 0) / total) * 100 : 50;
+    let today = "";
+    const baseBrand = base && base.brands && base.brands[b.slug];
+    if (baseBrand && typeof baseBrand.total === "number") {
+      today = "Today " + signed(total - baseBrand.total);
+    }
+    return `<article class="card" style="--brand:${b.color}">
+      <div class="card-head">
+        <span class="card-name">${b.name}</span>
+        <span class="card-rank">#${i + 1}</span>
+      </div>
+      <div class="card-total" id="total-${b.slug}">${fmt(total)}</div>
+      <div class="card-today">${today}</div>
+      <div class="share" title="Facebook vs YouTube share">
+        <span class="fb" style="width:${fbPct.toFixed(1)}%"></span>
+        <span class="yt" style="width:${(100 - fbPct).toFixed(1)}%"></span>
+      </div>
+      <div class="card-grid">
+        <span class="k">Facebook views</span><span class="v">${fmt(d.facebook_views)}</span>
+        <span class="k">YouTube views</span><span class="v">${fmt(d.youtube_views)}</span>
+        <span class="k">Subscribers</span><span class="v">${fmt(d.subscribers)}</span>
+        <span class="k">Followers</span><span class="v">${fmt(d.followers)}</span>
+      </div>
+    </article>`;
+  }).join("");
+  for (const b of sorted) animateNumber($("total-" + b.slug), brandTotal(b.slug));
+}
+
+async function fetchJSON(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(url + " HTTP " + res.status);
+  return res.json();
+}
+
+async function refreshData() {
+  try {
+    const bust = "?t=" + Date.now();
+    const [freshData, freshHistory] = await Promise.all([
+      fetchJSON("data.json" + bust),
+      fetchJSON("history.json" + bust).catch(() => history)
+    ]);
+    // Never let a 15-min data.json overwrite fresher direct YouTube numbers.
+    if (ytDirectOk && data && Date.parse(data.youtube_as_of) > Date.parse(freshData.youtube_as_of)) {
+      for (const b of brands) {
+        if (freshData.brands[b.slug] && data.brands[b.slug]) {
+          freshData.brands[b.slug].youtube_views = data.brands[b.slug].youtube_views;
+          freshData.brands[b.slug].subscribers = data.brands[b.slug].subscribers;
+        }
+      }
+      freshData.youtube_as_of = data.youtube_as_of;
+    }
+    data = freshData;
+    history = Array.isArray(freshHistory) ? freshHistory : history;
+    lastFetchError = null;
+  } catch (e) {
+    lastFetchError = e; // keep last numbers on screen
+  }
+  render();
+}
+
+/* Direct YouTube polling (only when a restricted key is set in config.js). */
+async function refreshYouTubeDirect() {
+  const key = (window.BRAND_PULSE_CONFIG || {}).youtubeApiKey;
+  if (!key || !brands.length || !data) return;
+  try {
+    const cached = JSON.parse(localStorage.getItem("bp-channel-ids") || "{}");
+    const idBySlug = {};
+    for (const b of brands) {
+      idBySlug[b.slug] = b.youtube_channel_id || cached[b.slug] || null;
+    }
+    // Resolve unknown handles once, then cache them.
+    for (const b of brands) {
+      if (idBySlug[b.slug]) continue;
+      const url = "https://www.googleapis.com/youtube/v3/channels?part=id&forHandle=" +
+        encodeURIComponent(b.youtube_handle) + "&key=" + encodeURIComponent(key);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("YouTube resolve HTTP " + res.status);
+      const json = await res.json();
+      const id = json.items && json.items[0] && json.items[0].id;
+      if (id) { idBySlug[b.slug] = id; cached[b.slug] = id; }
+    }
+    localStorage.setItem("bp-channel-ids", JSON.stringify(cached));
+
+    const slugs = brands.filter((b) => idBySlug[b.slug]).map((b) => b.slug);
+    if (!slugs.length) return;
+    // ONE batched call for all channels.
+    const url = "https://www.googleapis.com/youtube/v3/channels?part=statistics&id=" +
+      slugs.map((s) => idBySlug[s]).join(",") + "&key=" + encodeURIComponent(key);
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("YouTube HTTP " + res.status);
+    const json = await res.json();
+    const byId = {};
+    for (const item of json.items || []) byId[item.id] = item.statistics || {};
+    let any = false;
+    for (const slug of slugs) {
+      const stats = byId[idBySlug[slug]];
+      if (!stats || !data.brands[slug]) continue;
+      if (stats.viewCount != null) data.brands[slug].youtube_views = Number(stats.viewCount);
+      if (stats.subscriberCount != null) data.brands[slug].subscribers = Number(stats.subscriberCount);
+      any = true;
+    }
+    if (any) {
+      data.youtube_as_of = new Date().toISOString();
+      ytDirectOk = true;
+      lastFetchError = null;
+    }
+  } catch (e) {
+    lastFetchError = e; // keep last numbers; data.json path still works
+  }
+  render();
+}
+
+async function init() {
+  try {
+    const cfg = await fetchJSON("brands.json");
+    brands = cfg.brands || [];
+  } catch (e) {
+    lastFetchError = e;
+    $("freshness").textContent = "Could not load brands.json";
+    return;
+  }
+  await refreshData();
+  refreshYouTubeDirect();
+  setInterval(refreshData, 30000);
+  setInterval(refreshYouTubeDirect, 60000);
+  setInterval(render, 15000); // keep "Xs ago" honest between fetches
+}
+
+init();
