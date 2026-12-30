@@ -147,8 +147,8 @@ section[id],article[id]{scroll-margin-top:92px}
 .arch-bn{font-family:var(--bangla);color:var(--muted);font-size:.9rem;display:block;margin-top:2px}
 /* small quiet links at the very bottom */
 .bottom-links{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:center;border-top:1px solid var(--line);padding-top:26px}
-.bottom-links button{background:none;border:0;padding:10px 4px;min-height:44px;font-family:var(--sans);font-size:.92rem;font-weight:700;color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold2);text-underline-offset:4px}
-.bottom-links button:hover{color:var(--navy)}
+.bottom-links button,.bottom-links a{background:none;border:0;padding:10px 4px;min-height:44px;font-family:var(--sans);font-size:.92rem;font-weight:700;color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold2);text-underline-offset:4px;display:inline-flex;align-items:center}
+.bottom-links button:hover,.bottom-links a:hover{color:var(--navy)}
 /* landing pages shared */
 .back-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;font-family:var(--sans);font-weight:800;font-size:.92rem;color:var(--brown);cursor:pointer}
 .back-btn:hover{background:var(--cream2)}
@@ -680,6 +680,7 @@ footer .bn{color:#aebdd8}
     <div class="bottom-links">
       <button type="button" data-goto="qawlan">Qawlan Sadida</button>
       <button type="button" data-goto="salman">LinkedIn</button>
+      <a href="https://aheadbd.github.io/views/">Brand Pulse Live</a>
     </div>
   </div>
 </section>
