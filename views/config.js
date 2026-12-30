@@ -6,5 +6,5 @@
 // If this stays empty, the page still works — YouTube numbers then update
 // every 15 minutes from data.json (fetched by GitHub Actions).
 window.BRAND_PULSE_CONFIG = {
-  youtubeApiKey: ""
+  youtubeApiKey: "AIzaSyAbrF7wuly4gYtn3_L-S_BZCHXxn9D2GAg"
 };
