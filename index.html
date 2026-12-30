@@ -149,6 +149,14 @@ section[id],article[id]{scroll-margin-top:92px}
 .bottom-links{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;justify-content:center;border-top:1px solid var(--line);padding-top:26px}
 .bottom-links button,.bottom-links a{background:none;border:0;padding:10px 4px;min-height:44px;font-family:var(--sans);font-size:.92rem;font-weight:700;color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-color:var(--gold2);text-underline-offset:4px;display:inline-flex;align-items:center}
 .bottom-links button:hover,.bottom-links a:hover{color:var(--navy)}
+.brand-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 26px;width:100%;text-align:center;padding-bottom:6px}
+.brand-links .brand-name{display:block;font-family:var(--sans);font-size:.95rem;font-weight:800;color:var(--navy);margin-bottom:2px}
+.brand-links .brand-name button{font-size:.95rem;font-weight:800;color:var(--navy);padding:6px 2px;min-height:0}
+.brand-links .brand-social{display:flex;justify-content:center;gap:16px}
+.brand-links .brand-social a{font-size:.85rem;padding:6px 2px;min-height:0}
+.scroll-btns{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;z-index:60}
+.scroll-btns button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold2);background:var(--navy);color:#fff;font-size:1.15rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.scroll-btns button:hover{background:var(--gold);color:var(--navy)}
 /* landing pages shared */
 .back-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;font-family:var(--sans);font-weight:800;font-size:.92rem;color:var(--brown);cursor:pointer}
 .back-btn:hover{background:var(--cream2)}
@@ -678,7 +686,13 @@ footer .bn{color:#aebdd8}
 <section style="padding-top:8px;padding-bottom:40px">
   <div class="wrap">
     <div class="bottom-links">
-      <button type="button" data-goto="qawlan">Qawlan Sadida</button>
+      <div class="brand-links">
+        <div><span class="brand-name"><button type="button" data-goto="qawlan">Qawlan Sadida</button></span><span class="brand-social"><a href="https://www.facebook.com/qawlansadida.official" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/@qawlansadida.official" target="_blank" rel="noopener noreferrer">YouTube</a></span></div>
+        <div><span class="brand-name">MinMath</span><span class="brand-social"><a href="https://www.facebook.com/minmath.bd" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/@minmathbd" target="_blank" rel="noopener noreferrer">YouTube</a></span></div>
+        <div><span class="brand-name">MinQuiz</span><span class="brand-social"><a href="https://www.facebook.com/minquiz.bd" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/@minquiz.official" target="_blank" rel="noopener noreferrer">YouTube</a></span></div>
+        <div><span class="brand-name">Mintory</span><span class="brand-social"><a href="https://www.facebook.com/MintoryBD" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/@MintoryBD" target="_blank" rel="noopener noreferrer">YouTube</a></span></div>
+        <div><span class="brand-name">Featherly</span><span class="brand-social"><a href="https://www.facebook.com/FeatherlyFables" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.youtube.com/@FeatherlyFables" target="_blank" rel="noopener noreferrer">YouTube</a></span></div>
+      </div>
       <button type="button" data-goto="salman">LinkedIn</button>
       <a href="https://aheadbd.github.io/views/">Brand Pulse Live</a>
     </div>
@@ -2283,6 +2297,14 @@ footer .bn{color:#aebdd8}
     });
   });
 })();
+</script>
+<div class="scroll-btns">
+  <button type="button" id="scroll-top-btn" aria-label="Go to top of page" title="Top">↑</button>
+  <button type="button" id="scroll-bottom-btn" aria-label="Go to bottom of page" title="Bottom">↓</button>
+</div>
+<script>
+document.getElementById('scroll-top-btn').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('scroll-bottom-btn').addEventListener('click',function(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});});
 </script>
 </body>
 </html>
