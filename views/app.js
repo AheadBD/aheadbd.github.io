@@ -240,20 +240,48 @@ async function refreshYouTubeDirect() {
 
     const slugs = brands.filter((b) => idBySlug[b.slug]).map((b) => b.slug);
     if (!slugs.length) return;
-    // ONE batched call for all channels.
-    const url = "https://www.googleapis.com/youtube/v3/channels?part=statistics&id=" +
-      slugs.map((s) => idBySlug[s]).join(",") + "&key=" + encodeURIComponent(key);
-    const res = await fetch(url);
-    if (!res.ok) throw new Error("YouTube HTTP " + res.status);
-    const json = await res.json();
+    // Sum per-video views: channel viewCount lags badly (today's video can
+    // have 1k views while the channel total barely moves).
+    const ytGet = async (path) => {
+      const r = await fetch("https://www.googleapis.com/youtube/v3/" + path + "&key=" + encodeURIComponent(key));
+      if (!r.ok) throw new Error("YouTube HTTP " + r.status);
+      return r.json();
+    };
+    const json = await ytGet("channels?part=statistics,contentDetails&id=" +
+      slugs.map((s) => idBySlug[s]).join(","));
     const byId = {};
-    for (const item of json.items || []) byId[item.id] = item.statistics || {};
+    for (const item of json.items || []) byId[item.id] = item;
     let any = false;
     for (const slug of slugs) {
-      const stats = byId[idBySlug[slug]];
-      if (!stats || !data.brands[slug]) continue;
-      if (stats.viewCount != null) data.brands[slug].youtube_views = Number(stats.viewCount);
+      const item = byId[idBySlug[slug]];
+      if (!item || !data.brands[slug]) continue;
+      const stats = item.statistics || {};
       if (stats.subscriberCount != null) data.brands[slug].subscribers = Number(stats.subscriberCount);
+      try {
+        const uploads = item.contentDetails && item.contentDetails.relatedPlaylists &&
+          item.contentDetails.relatedPlaylists.uploads;
+        if (!uploads) throw new Error("no uploads playlist");
+        const videoIds = [];
+        let pageToken = "";
+        for (let page = 0; page < 10; page++) {
+          const pJson = await ytGet("playlistItems?part=contentDetails&playlistId=" +
+            encodeURIComponent(uploads) + "&maxResults=50" +
+            (pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : ""));
+          for (const it of pJson.items || []) {
+            if (it.contentDetails && it.contentDetails.videoId) videoIds.push(it.contentDetails.videoId);
+          }
+          pageToken = pJson.nextPageToken || "";
+          if (!pageToken) break;
+        }
+        let sum = 0, seen = 0;
+        for (let i = 0; i < videoIds.length; i += 50) {
+          const vJson = await ytGet("videos?part=statistics&id=" + videoIds.slice(i, i + 50).join(","));
+          for (const v of vJson.items || []) {
+            if (v.statistics && v.statistics.viewCount != null) { sum += Number(v.statistics.viewCount); seen++; }
+          }
+        }
+        if (seen) data.brands[slug].youtube_views = sum;
+      } catch (e) { /* keep last views for this brand */ }
       any = true;
     }
     if (any) {
@@ -279,7 +307,7 @@ async function init() {
   await refreshData();
   refreshYouTubeDirect();
   setInterval(refreshData, 30000);
-  setInterval(refreshYouTubeDirect, 60000);
+  setInterval(refreshYouTubeDirect, 180000); // per-video sum costs more quota
   setInterval(render, 15000); // keep "Xs ago" honest between fetches
 }
 

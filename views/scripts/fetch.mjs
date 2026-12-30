@@ -49,16 +49,49 @@ async function fetchYouTube(brands, data, key) {
   }
   const slugs = brands.filter((b) => idBySlug[b.slug]).map((b) => b.slug);
   if (!slugs.length) return false;
-  const url = `${YT}/channels?part=statistics&id=${slugs.map((s) => idBySlug[s]).join(",")}&key=${encodeURIComponent(key)}`;
+  const url = `${YT}/channels?part=statistics,contentDetails&id=${slugs.map((s) => idBySlug[s]).join(",")}&key=${encodeURIComponent(key)}`;
   const json = await getJSON(url);
   const byId = {};
-  for (const item of json.items || []) byId[item.id] = item.statistics || {};
+  for (const item of json.items || []) byId[item.id] = item;
   let any = false;
   for (const slug of slugs) {
-    const stats = byId[idBySlug[slug]];
-    if (!stats) continue;
-    if (stats.viewCount != null) data.brands[slug].youtube_views = Number(stats.viewCount);
+    const item = byId[idBySlug[slug]];
+    if (!item) continue;
+    const stats = item.statistics || {};
     if (stats.subscriberCount != null) data.brands[slug].subscribers = Number(stats.subscriberCount);
+    // Sum per-video views: channel viewCount lags badly (today's video can
+    // have 1k views while the channel total barely moves).
+    try {
+      const uploads = item.contentDetails?.relatedPlaylists?.uploads;
+      if (!uploads) throw new Error("no uploads playlist");
+      const videoIds = [];
+      let pageToken = "";
+      for (let page = 0; page < 10; page++) {
+        const pUrl = `${YT}/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploads)}&maxResults=50` +
+          (pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : "") + `&key=${encodeURIComponent(key)}`;
+        const pJson = await getJSON(pUrl);
+        for (const it of pJson.items || []) {
+          if (it.contentDetails?.videoId) videoIds.push(it.contentDetails.videoId);
+        }
+        pageToken = pJson.nextPageToken || "";
+        if (!pageToken) break;
+      }
+      let sum = 0, seen = 0;
+      for (let i = 0; i < videoIds.length; i += 50) {
+        const vUrl = `${YT}/videos?part=statistics&id=${videoIds.slice(i, i + 50).join(",")}&key=${encodeURIComponent(key)}`;
+        const vJson = await getJSON(vUrl);
+        for (const v of vJson.items || []) {
+          if (v.statistics?.viewCount != null) { sum += Number(v.statistics.viewCount); seen++; }
+        }
+      }
+      if (!seen) throw new Error("no video view counts");
+      data.brands[slug].youtube_views = sum;
+    } catch (e) {
+      console.log(`youtube ${slug}: video sum failed (${e.message}), keeping old views`);
+      if (stats.viewCount != null && !data.brands[slug].youtube_views) {
+        data.brands[slug].youtube_views = Number(stats.viewCount);
+      }
+    }
     any = true;
   }
   return any;
