@@ -31,9 +31,9 @@ This page lives in the `views/` folder of the existing `AheadBD/aheadbd.github.i
    - **Application restrictions:** Websites. Add: `https://aheadbd.github.io/*`
    - **API restrictions:** Restrict key → tick **YouTube Data API v3** only.
    - Click **Save**.
-6. Copy the key. Then do these two things with it:
-   - Paste it into `views/config.js` in the `AheadBD/aheadbd.github.io` repo, between the quotes: `youtubeApiKey: "PASTE_HERE"`. Commit the change. (This key is safe to show because it only works on your website and only for YouTube reading.)
-   - In GitHub, open the `AheadBD/aheadbd.github.io` repo: **Settings → Secrets and variables → Actions → New repository secret**. Name: `YOUTUBE_API_KEY`. Value: the same key. Click **Add secret**.
+6. Copy this key (call it the **page key**). Paste it into `views/config.js` in the `AheadBD/aheadbd.github.io` repo, between the quotes: `youtubeApiKey: "PASTE_HERE"`. Commit the change. (This key is safe to show because it only works on your website and only for YouTube reading.)
+7. Make a **second** API key the same way (step 4), but this time: **Application restrictions: None**, **API restrictions: YouTube Data API v3 only**. Save. This is the **robot key** — the GitHub robot is not a website, so a website-locked key would not work for it.
+8. In GitHub, open the `AheadBD/aheadbd.github.io` repo: **Settings → Secrets and variables → Actions → New repository secret**. Name: `YOUTUBE_API_KEY`. Value: the robot key. Click **Add secret**. Never paste the robot key anywhere else.
 
 Free limit is 10,000 units per day. This page uses about 1 unit per minute while open, and 1 unit per 15 minutes in the background. You will not hit the limit.
 
