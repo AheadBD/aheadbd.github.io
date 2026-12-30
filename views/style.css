@@ -75,6 +75,27 @@ h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.6px; color: v
 .card-grid .k { color: var(--muted); }
 .card-grid .v { text-align: right; font-weight: 700; }
 
+.chart-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+.chart-title { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.chart-meta { color: var(--muted); font-size: 13px; margin-top: 8px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.chart-grid { display: grid; gap: 14px; }
+@media (min-width: 640px) { .chart-grid { grid-template-columns: 1.4fr 1fr; } .chart-grid .chart-panel { margin-bottom: 0; } }
+.today-row { display: grid; grid-template-columns: 92px 1fr 64px; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 9px; }
+.today-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.today-track { display: flex; height: 15px; background: #0a0e14; border-radius: 6px; overflow: hidden; }
+.today-track .fb { background: #4ea8de; }
+.today-track .yt { background: #f85149; }
+.today-val { text-align: right; font-weight: 700; color: var(--green); }
+.chart-legend { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.lg { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 4px 0 10px; vertical-align: -1px; }
+.lg:first-child { margin-left: 0; }
+.lg.fb { background: #4ea8de; } .lg.yt { background: #f85149; }
+.donut-wrap { display: flex; align-items: center; gap: 16px; }
+.donut { width: 118px; height: 118px; border-radius: 50%; flex: none; position: relative; }
+.donut::after { content: ""; position: absolute; inset: 20px; border-radius: 50%; background: var(--panel); }
+.donut-legend { font-size: 14px; display: grid; gap: 8px; }
+.donut-legend strong { display: block; font-size: 17px; }
+
 footer { color: var(--muted); font-size: 13px; line-height: 1.55; margin-top: 30px; }
 @media (min-width: 640px) {
   .cards { grid-template-columns: 1fr 1fr; }

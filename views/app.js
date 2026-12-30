@@ -76,6 +76,75 @@ function agoText(iso) {
   return Math.round(m / 60) + "h ago";
 }
 
+function renderCharts(sorted, grand, fbTotal, ytTotal, base) {
+  // Growth line: history snapshots + current total.
+  const pts = (history || [])
+    .filter((s) => typeof s.total === "number" && !Number.isNaN(Date.parse(s.ts)))
+    .map((s) => ({ t: Date.parse(s.ts), v: s.total }));
+  pts.push({ t: Date.now(), v: grand });
+  pts.sort((a, b) => a.t - b.t);
+  const growthEl = $("growth-chart");
+  if (pts.length >= 2) {
+    const W = 640, H = 190, padL = 8, padR = 8, padT = 14, padB = 10;
+    const t0 = pts[0].t, t1 = Math.max(pts[pts.length - 1].t, t0 + 1);
+    let vMin = Math.min(...pts.map((p) => p.v)), vMax = Math.max(...pts.map((p) => p.v));
+    if (vMax === vMin) { vMax += 1; vMin -= 1; }
+    const span = vMax - vMin;
+    vMin -= span * 0.12; vMax += span * 0.12;
+    const X = (t) => padL + ((t - t0) / (t1 - t0)) * (W - padL - padR);
+    const Y = (v) => padT + (1 - (v - vMin) / (vMax - vMin)) * (H - padT - padB);
+    const line = pts.map((p) => X(p.t).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" ");
+    const area = padL + "," + (H - padB) + " " + line + " " + (W - padR) + "," + (H - padB);
+    const dots = pts.map((p) =>
+      `<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3.5" fill="#3fb950"><title>${fmt(p.v)}</title></circle>`).join("");
+    growthEl.innerHTML =
+      `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Total views growth chart">` +
+      `<polygon points="${area}" fill="rgba(63,185,80,.16)"></polygon>` +
+      `<polyline points="${line}" fill="none" stroke="#3fb950" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>` +
+      dots + `</svg>`;
+    const day = (t) => new Intl.DateTimeFormat("en-GB", {
+      day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Dhaka"
+    }).format(new Date(t));
+    $("growth-meta").innerHTML =
+      `<span>${day(t0)} · ${fmt(pts[0].v)}</span>` +
+      `<span>${signed(grand - pts[0].v)} since then</span>` +
+      `<span>Now · ${fmt(grand)}</span>`;
+  } else {
+    growthEl.innerHTML = `<div class="chart-meta">Collecting history — the line appears after the first snapshots.</div>`;
+    $("growth-meta").textContent = "";
+  }
+
+  // Today by brand: stacked Facebook / YouTube gain bars.
+  const rows = sorted.map((b) => {
+    const d = data.brands[b.slug] || {};
+    const bb = base && base.brands && base.brands[b.slug];
+    const fbGain = bb ? (d.facebook_views || 0) - (bb.facebook_views || 0) : 0;
+    const ytGain = bb ? (d.youtube_views || 0) - (bb.youtube_views || 0) : 0;
+    return { name: b.name, fbGain, ytGain, gain: fbGain + ytGain };
+  }).sort((a, b) => b.gain - a.gain);
+  const maxGain = Math.max(1, ...rows.map((r) => Math.max(0, r.gain)));
+  $("today-chart").innerHTML = base ? rows.map((r) => {
+    const fbW = Math.max(0, (r.fbGain / maxGain) * 100);
+    const ytW = Math.max(0, (r.ytGain / maxGain) * 100);
+    return `<div class="today-row"><span class="today-name">${r.name}</span>` +
+      `<span class="today-track"><span class="fb" style="width:${fbW.toFixed(1)}%"></span>` +
+      `<span class="yt" style="width:${ytW.toFixed(1)}%"></span></span>` +
+      `<span class="today-val">${signed(r.gain)}</span></div>`;
+  }).join("") : `<div class="chart-meta">No baseline for today yet.</div>`;
+
+  // Facebook vs YouTube donut.
+  const total = Math.max(1, fbTotal + ytTotal);
+  const fbPct = (fbTotal / total) * 100;
+  $("split-chart").innerHTML =
+    `<div class="donut-wrap">` +
+    `<div class="donut" role="img" aria-label="Facebook ${fbPct.toFixed(1)} percent, YouTube ${(100 - fbPct).toFixed(1)} percent" ` +
+    `style="background:conic-gradient(#4ea8de 0 ${fbPct.toFixed(2)}%, #f85149 ${fbPct.toFixed(2)}% 100%)"></div>` +
+    `<div class="donut-legend">` +
+    `<span><span class="lg fb"></span>Facebook<strong>${fmt(fbTotal)} · ${fbPct.toFixed(1)}%</strong></span>` +
+    `<span><span class="lg yt"></span>YouTube<strong>${fmt(ytTotal)} · ${(100 - fbPct).toFixed(1)}%</strong></span>` +
+    `</div></div>`;
+}
+
 function render() {
   if (!brands.length || !data) return;
   const sorted = [...brands].sort((a, b) => brandTotal(b.slug) - brandTotal(a.slug));
@@ -137,6 +206,8 @@ function render() {
     stale.hidden = true;
     $("live-dot").className = "dot";
   }
+
+  renderCharts(sorted, grand, fbTotal, ytTotal, base);
 
   // Race bars
   const max = Math.max(1, ...sorted.map((b) => brandTotal(b.slug)));

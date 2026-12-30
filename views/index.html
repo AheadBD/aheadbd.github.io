@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brand Pulse — Live Views</title>
 <meta name="description" content="Live Facebook + YouTube views for MinMath, Qawlan Sadida, Mintory, MinQuiz and Featherly.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main class="wrap">
@@ -38,6 +38,26 @@
     </section>
   </header>
 
+  <section aria-label="Charts">
+    <h2>Growth</h2>
+    <div class="chart-panel">
+      <div class="chart-title">All 5 total over time</div>
+      <div id="growth-chart"></div>
+      <div id="growth-meta" class="chart-meta"></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-panel">
+        <div class="chart-title">Today by brand</div>
+        <div id="today-chart"></div>
+        <div class="chart-legend"><span class="lg fb"></span>Facebook <span class="lg yt"></span>YouTube</div>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-title">Facebook vs YouTube</div>
+        <div id="split-chart"></div>
+      </div>
+    </div>
+  </section>
+
   <section aria-label="Brand race">
     <h2>Race</h2>
     <div id="race" class="race"></div>
@@ -53,6 +73,6 @@
   </footer>
 </main>
 <script src="config.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
