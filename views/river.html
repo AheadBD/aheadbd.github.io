@@ -140,38 +140,48 @@ function render(){
  $("fresh").textContent="Facebook as of "+hm(data.facebook_as_of)+" · YouTube as of "+hm(data.youtube_as_of)+
   " (Asia/Dhaka). Numbers only move when a real new number arrives.";
 }
-/* River of light: 5 tributaries enter from brand rows (left), merge into
-   one river flowing down to the total. Width ∝ views, particle speed ∝
-   today gain, particles FB-blue / YT-red by each brand's split. */
+/* Tributaries, NOT a snake: 5 straight-ish diagonal light streams flow
+   down-right from each brand row and converge gently into a soft pool
+   above the total. No S-curve, no thick wavy trunk, no wiggle.
+   Width ∝ views, particle speed ∝ today gain, FB-blue / YT-red. */
 const cv=$("river"),ctx=cv.getContext("2d");let W=0,H=0;
 function resize(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
 addEventListener("resize",resize);
-function pathPoint(s,p,t){
- const x0=2,y0=s.row*H,x1=W*.62,y1=H*.98;
- const cx1=W*.55,cy1=y0,cx2=W*.30,cy2=H*.72,q=1-p;
- let x=q*q*q*x0+3*q*q*p*cx1+3*q*p*p*cx2+p*p*p*x1;
- let y=q*q*q*y0+3*q*q*p*cy1+3*q*p*p*cy2+p*p*p*y1;
- x+=Math.sin(p*7+t/800*s.speed+s.phase)*5*Math.sin(p*Math.PI);
- return[x,y];
+function pool(){return[W*.70,H*.965]}
+function pathPoint(s,p){
+ const[px,py]=pool();
+ const x0=4,y0=s.row*H;
+ // end points fan slightly around pool edge so streams stay separate
+ const ex=px+(s.row-.5)*W*.16,ey=py-Math.abs(s.row-.5)*14;
+ // single gentle control point near the straight diagonal: slight bow only
+ const cx=x0+(ex-x0)*.55,cy=y0+(ey-y0)*.42;
+ const q=1-p;
+ return[q*q*x0+2*q*p*cx+p*p*ex, q*q*y0+2*q*p*cy+p*p*ey];
 }
 function draw(t){
  requestAnimationFrame(draw);if(!W)resize();ctx.clearRect(0,0,W,H);
  if(!streams.length)return;
  const maxT=Math.max(...streams.map(s=>s.total));
+ const[px,py]=pool();
+ const g=ctx.createRadialGradient(px,py,2,px,py,W*.42);
+ g.addColorStop(0,"rgba(125,211,252,.38)");g.addColorStop(.45,"rgba(56,189,248,.14)");g.addColorStop(1,"rgba(56,189,248,0)");
+ ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(px,py,W*.42,34,0,0,6.29);ctx.fill();
+ ctx.beginPath();ctx.ellipse(px,py,W*.30,13,0,0,6.29);
+ ctx.strokeStyle="rgba(186,230,253,.55)";ctx.lineWidth=1.4;ctx.stroke();
  for(const s of streams){
-  const w=2.5+13*Math.sqrt(s.total/maxT);
-  for(const pass of [[w*2.6,"rgba(56,189,248,.10)"],[w,"rgba(125,211,252,.34)"],[Math.max(1,w*.34),"rgba(224,242,254,.85)"]]){
+  const w=1.2+5.5*Math.sqrt(s.total/maxT);
+  for(const pass of [[w*2.4,"rgba(56,189,248,.10)"],[w,"rgba(125,211,252,.42)"],[Math.max(.8,w*.32),"rgba(224,242,254,.9)"]]){
    ctx.beginPath();
-   for(let i=0;i<=40;i++){const[x,y]=pathPoint(s,i/40,t);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+   for(let i=0;i<=32;i++){const[x,y]=pathPoint(s,i/32);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
    ctx.strokeStyle=pass[1];ctx.lineWidth=pass[0];ctx.lineCap="round";
-   ctx.shadowColor="#38bdf8";ctx.shadowBlur=pass[0]>w?14:7;ctx.stroke();ctx.shadowBlur=0;}
-  for(let i=0;i<16;i++){const p=((t/5200*s.speed)+i/16+s.phase)%1;
-   const[x,y]=pathPoint(s,p,t);
-   ctx.beginPath();ctx.arc(x,y,p>.9?2.4:1.7,0,6.29);
-   ctx.fillStyle=(i/16)<s.fbShare?"#60a5fa":"#fb7185";
+   ctx.shadowColor="#38bdf8";ctx.shadowBlur=pass[0]>w?10:5;ctx.stroke();ctx.shadowBlur=0;}
+  for(let i=0;i<14;i++){const pp=((t/5200*s.speed)+i/14+s.phase)%1;
+   const[x,y]=pathPoint(s,pp);
+   ctx.beginPath();ctx.arc(x,y,1.7,0,6.29);
+   ctx.fillStyle=(i/14)<s.fbShare?"#60a5fa":"#fb7185";
    ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;}
-  const[sx,sy]=pathPoint(s,0,t);
+  const[sx,sy]=pathPoint(s,0);
   ctx.beginPath();ctx.arc(sx+3,sy,3.2,0,6.29);ctx.fillStyle=s.color;
   ctx.shadowColor=s.color;ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;
  }
