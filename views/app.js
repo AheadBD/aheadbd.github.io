@@ -76,6 +76,79 @@ function agoText(iso) {
   return Math.round(m / 60) + "h ago";
 }
 
+/* Day-wise growth: gain per Asia/Dhaka calendar day from history snapshots.
+   Each day = last snapshot of that Dhaka day minus last snapshot of the
+   previous day; the first recorded day counts from its first snapshot.
+   The current live total is appended as a snapshot for today, so today's
+   bar keeps moving with the normal polling. Zero extra requests. */
+function dhakaDayKey(t) {
+  const d = new Date(t + 6 * 3600 * 1000);
+  return d.getUTCFullYear() + "-" +
+    String(d.getUTCMonth() + 1).padStart(2, "0") + "-" +
+    String(d.getUTCDate()).padStart(2, "0");
+}
+
+function renderDaywise(grand) {
+  const el = $("daywise-chart");
+  if (!el) return;
+  const snaps = (history || [])
+    .filter((s) => typeof s.total === "number" && !Number.isNaN(Date.parse(s.ts)))
+    .map((s) => ({ t: Date.parse(s.ts), total: s.total, brands: s.brands || {} }))
+    .sort((a, b) => a.t - b.t);
+  // Append live total as today's latest snapshot (per-brand from data.json).
+  if (data && data.brands) {
+    const liveBrands = {};
+    for (const b of brands) {
+      const d = data.brands[b.slug] || {};
+      liveBrands[b.slug] = { total: (d.facebook_views || 0) + (d.youtube_views || 0) };
+    }
+    snaps.push({ t: Date.now(), total: grand, brands: liveBrands });
+  }
+  if (snaps.length < 2) {
+    el.innerHTML = `<div class="chart-meta">Collecting history — day-wise bars appear after the first snapshots.</div>`;
+    return;
+  }
+  const brandTotalOf = (snap, slug) => {
+    const b = snap.brands && snap.brands[slug];
+    if (!b) return null;
+    if (typeof b.total === "number") return b.total;
+    return (b.facebook_views || 0) + (b.youtube_views || 0);
+  };
+  // Last snapshot per Dhaka day, in day order.
+  const days = [];
+  for (const snap of snaps) {
+    const key = dhakaDayKey(snap.t);
+    if (days.length && days[days.length - 1].key === key) days[days.length - 1].last = snap;
+    else days.push({ key, first: snap, last: snap });
+  }
+  const rows = days.map((day, i) => {
+    const from = i === 0 ? day.first : days[i - 1].last;
+    const gain = day.last.total - from.total;
+    const perBrand = brands.map((b) => {
+      const a = brandTotalOf(from, b.slug), c = brandTotalOf(day.last, b.slug);
+      return { name: b.name, color: b.color, gain: (a == null || c == null) ? null : c - a };
+    }).sort((x, y) => (y.gain || 0) - (x.gain || 0));
+    const label = new Intl.DateTimeFormat("en-GB", {
+      weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Dhaka"
+    }).format(new Date(day.last.t));
+    return { label, gain, endTotal: day.last.total, perBrand, today: i === days.length - 1 };
+  }).reverse(); // newest day first
+  const maxGain = Math.max(1, ...rows.map((r) => Math.max(0, r.gain)));
+  el.innerHTML = rows.map((r) => {
+    const w = Math.max(0, (r.gain / maxGain) * 100);
+    const chips = r.perBrand.map((p) =>
+      `<span class="dw-chip"><span class="lg" style="background:${p.color}"></span>${p.name} <strong>${signed(p.gain)}</strong></span>`
+    ).join("");
+    return `<div class="dw-row">
+      <div class="dw-head"><span class="dw-date">${r.label}${r.today ? " · so far" : ""}</span>
+      <span class="dw-gain">${signed(r.gain)}</span></div>
+      <div class="dw-track"><span class="dw-fill" style="width:${w.toFixed(1)}%"></span></div>
+      <div class="dw-brands">${chips}</div>
+      <div class="dw-end">Day end total: ${fmt(r.endTotal)}</div>
+    </div>`;
+  }).join("");
+}
+
 function renderCharts(sorted, grand, fbTotal, ytTotal, base) {
   // Growth line: history snapshots + current total.
   const pts = (history || [])
@@ -143,6 +216,8 @@ function renderCharts(sorted, grand, fbTotal, ytTotal, base) {
     `<span><span class="lg fb"></span>Facebook<strong>${fmt(fbTotal)} · ${fbPct.toFixed(1)}%</strong></span>` +
     `<span><span class="lg yt"></span>YouTube<strong>${fmt(ytTotal)} · ${(100 - fbPct).toFixed(1)}%</strong></span>` +
     `</div></div>`;
+
+  renderDaywise(grand);
 }
 
 function render() {

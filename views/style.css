@@ -101,3 +101,17 @@ footer { color: var(--muted); font-size: 13px; line-height: 1.55; margin-top: 30
   .cards { grid-template-columns: 1fr 1fr; }
   .card:first-child { grid-column: 1 / -1; }
 }
+
+/* Day-wise growth */
+.daywise-panel { margin-top: 14px; }
+.dw-row { padding: 12px 0; border-top: 1px solid var(--line); }
+.dw-row:first-child { border-top: 0; padding-top: 2px; }
+.dw-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.dw-date { font-weight: 700; font-size: 15px; }
+.dw-gain { font-size: 26px; font-weight: 800; color: var(--green); }
+.dw-track { height: 16px; background: #0a0e14; border-radius: 6px; overflow: hidden; margin: 8px 0 10px; }
+.dw-fill { display: block; height: 100%; background: linear-gradient(90deg, #2a9d8f, #3fb950); border-radius: 6px; transition: width .8s ease; }
+.dw-brands { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.dw-chip strong { color: var(--text); }
+.dw-chip .lg { margin: 0 5px 0 0; }
+.dw-end { color: var(--muted); font-size: 12px; margin-top: 6px; }
