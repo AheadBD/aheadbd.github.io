@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living River — Brand Pulse (Specimen)</title>
+<meta name="description" content="Living River specimen: live Facebook + YouTube views as five streams merging into one river.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04101d;color:#e8f6ff;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+.top{text-align:center}.title{font-size:26px;font-weight:800;color:#5eead4;margin:6px 0 2px}
+.sub{color:#9fc3d9;font-size:13px}.badge{display:inline-block;margin-top:8px;padding:3px 10px;border:1px solid #2dd4bf;border-radius:999px;color:#5eead4;font-size:11px;font-weight:700;letter-spacing:.12em}
+.badge .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.hero{text-align:center;margin:16px 0 4px}.total{font-size:clamp(52px,14vw,84px);font-weight:900;line-height:1;color:#67e8f9;text-shadow:0 0 24px rgba(34,211,238,.45);font-variant-numeric:tabular-nums}
+.hero-sub{color:#c7e7f5;font-size:14px;margin-top:6px}.gain{color:#4ade80;font-weight:800}
+.ring-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 2px;color:#9fc3d9;font-size:13px}
+.ring{width:54px;height:54px;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:6}.ring .bg{stroke:#12324a}.ring .fg{stroke:#2dd4bf;stroke-linecap:round;transition:stroke-dashoffset 1s}
+.ring-wrap{position:relative;width:54px;height:54px}.ring-pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#5eead4}
+canvas#river{width:100%;height:340px;display:block}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:-6px}
+.chip{border:1px solid #16405e;background:rgba(8,32,52,.85);border-radius:10px;padding:7px 2px;text-align:center;min-width:0}
+.chip .n{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .v{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.chip .g{font-size:10px;color:#4ade80;font-weight:700}
+.unified{text-align:center;font-size:20px;font-weight:800;color:#5eead4;margin:10px 0 2px}
+.panel{border:1px solid #12324a;background:rgba(8,32,52,.55);border-radius:14px;padding:14px;margin-top:14px}
+.panel h2{font-size:14px;margin:0 0 10px;color:#f0abfc;letter-spacing:.04em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}
+.split .big{font-size:22px;font-weight:900}.fb-c{color:#60a5fa}.yt-c{color:#f87171}
+.splitbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:10px}.splitbar .fb{background:#2563eb}.splitbar .yt{background:#dc2626}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}.row .lab{width:86px;color:#c7e7f5}
+.track{flex:1;height:12px;background:#0b2740;border-radius:6px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#0d9488,#2dd4bf);border-radius:6px}
+.row .val{width:64px;text-align:right;color:#4ade80;font-weight:800;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1px solid #12324a;border-top:3px solid var(--c);background:rgba(8,32,52,.55);border-radius:12px;padding:12px}
+.card .name{font-weight:800}.card .tot{font-size:26px;font-weight:900;font-variant-numeric:tabular-nums}
+.card .meta{font-size:12px;color:#9fc3d9;line-height:1.7}.card .today{color:#4ade80;font-weight:700;font-size:12px}
+.share{display:flex;height:7px;border-radius:4px;overflow:hidden;margin:8px 0}.share .fb{background:#2563eb}.share .yt{background:#dc2626}
+footer{color:#7ea6bd;font-size:12px;text-align:center;margin-top:18px;line-height:1.6}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.chip .v{font-size:12px}.chip .n{font-size:9px}canvas#river{height:300px}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="title">🌊 Living River — Brand Pulse</div>
+<div class="sub">Five streams → one unified river · <span id="date"></span></div>
+<span class="badge"><span class="dot"></span><span id="badge">LIVE</span></span></header>
+
+<section class="hero"><div class="total" id="grand">—</div>
+<div class="hero-sub">TOTAL ACROSS ALL STREAMS · <span class="gain" id="today-gain">—</span></div>
+<div class="ring-row"><div class="ring-wrap"><svg class="ring" viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="23"/><circle class="fg" id="ring-fg" cx="27" cy="27" r="23"/></svg><div class="ring-pct" id="ring-pct">—</div></div>
+<span id="to100k">— to 100,000</span></div></section>
+
+<canvas id="river" aria-label="Five brand streams merging into one river"></canvas>
+<div class="chips" id="chips"></div>
+<div class="unified">Unified River</div>
+
+<section class="panel"><h2>FB / YT Split</h2><div class="split">
+<div><div class="big fb-c" id="fb-pct">—</div><div>Facebook</div><div id="fb-total">—</div></div>
+<div><div class="big yt-c" id="yt-pct">—</div><div>YouTube</div><div id="yt-total">—</div></div></div>
+<div class="splitbar"><span class="fb" id="fb-bar"></span><span class="yt" id="yt-bar"></span></div></section>
+
+<section class="panel"><h2>Growth — total over time</h2><div id="growth"></div><div class="sub" id="growth-meta"></div></section>
+
+<section class="panel"><h2>Day-wise growth (Asia/Dhaka)</h2><div id="daywise"></div></section>
+
+<section class="panel"><h2>Brands</h2><div class="cards" id="cards"></div></section>
+
+<footer id="fresh">Loading live numbers…</footer>
+<p style="text-align:center"><a href="./" style="color:#5eead4">← Current Brand Pulse</a> · Specimen — main page unchanged</p>
+</main>
+<script src="config.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),fmt=n=>n==null?"—":Math.round(n).toLocaleString("en-US"),
+signed=n=>(n>=0?"+":"")+fmt(n);
+let brands=[],data=null,history=[],shownTotal=null,streams=[];
+const COLORS={minmath:"#38bdf8",qawlan:"#a78bfa",mintory:"#2dd4bf",minquiz:"#818cf8",featherly:"#4ade80"};
+function dhakaDay(t){const d=new Date(t+6*3600e3);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
+function baseline(){const now=new Date(),dh=new Date(now.getTime()+6*3600e3),
+mid=Date.UTC(dh.getUTCFullYear(),dh.getUTCMonth(),dh.getUTCDate())-6*3600e3;
+let best=null,bd=1e18;for(const s of history){const d=Math.abs(Date.parse(s.ts)-mid);if(d<bd){bd=d;best=s}}
+return bd<=6*3600e3?best:null}
+function bTotal(slug,src){const b=(src||data).brands[slug]||{};return (b.facebook_views||0)+(b.youtube_views||0)}
+function animateTotal(to){const el=$("grand"),from=shownTotal;shownTotal=to;
+if(from==null||from===to){el.textContent=fmt(to);return}
+const t0=performance.now();(function step(t){const p=Math.min(1,(t-t0)/800);
+el.textContent=fmt(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0)}
+function render(){
+ if(!data||!brands.length)return;
+ const sorted=[...brands].sort((a,b)=>bTotal(b.slug)-bTotal(a.slug));
+ const grand=sorted.reduce((s,b)=>s+bTotal(b.slug),0);
+ const fb=sorted.reduce((s,b)=>s+(data.brands[b.slug]?.facebook_views||0),0);
+ const yt=sorted.reduce((s,b)=>s+(data.brands[b.slug]?.youtube_views||0),0);
+ const base=baseline();
+ animateTotal(grand);
+ $("today-gain").textContent=base?signed(grand-base.total)+" TODAY":"—";
+ $("date").textContent=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Dhaka"}).format(new Date());
+ const pct=Math.min(100,grand/1000),C=2*Math.PI*23;
+ $("ring-fg").style.strokeDasharray=C;$("ring-fg").style.strokeDashoffset=C*(1-pct/100);
+ $("ring-pct").textContent=Math.round(pct)+"%";
+ $("to100k").textContent=fmt(Math.max(0,100000-grand))+" to 100,000";
+ $("badge").textContent=data.source==="live"?"LIVE":(data.source||"DATA").toUpperCase();
+ $("fb-total").textContent=fmt(fb);$("yt-total").textContent=fmt(yt);
+ $("fb-pct").textContent=(fb/(fb+yt)*100).toFixed(0)+"%";$("yt-pct").textContent=(yt/(fb+yt)*100).toFixed(0)+"%";
+ $("fb-bar").style.width=(fb/(fb+yt)*100)+"%";$("yt-bar").style.width=(yt/(fb+yt)*100)+"%";
+ // chips in stream order = sorted order
+ $("chips").innerHTML=sorted.map(b=>{const bb=base?.brands?.[b.slug];
+  const g=bb?signed(bTotal(b.slug)-(bb.total??((bb.facebook_views||0)+(bb.youtube_views||0))))+" today":"";
+  return `<div class="chip"><div class="n" style="color:${COLORS[b.slug]}">${b.name.replace(" Sadida","")}</div><div class="v">${fmt(bTotal(b.slug))}</div><div class="g">${g}</div></div>`}).join("");
+ streams=sorted.map((b,i)=>{const d=data.brands[b.slug]||{},bb=base?.brands?.[b.slug];
+  const gain=bb?Math.max(0,bTotal(b.slug)-(bb.total??0)):0;
+  return{slug:b.slug,x:(i+.5)/5,total:bTotal(b.slug),fbShare:bTotal(b.slug)?(d.facebook_views||0)/bTotal(b.slug):.5,
+   speed:.4+Math.min(2.2,gain/250),color:COLORS[b.slug],phase:Math.random()*6.28}});
+ // growth line
+ const pts=history.filter(s=>typeof s.total==="number").map(s=>({t:Date.parse(s.ts),v:s.total}));
+ pts.push({t:Date.now(),v:grand});pts.sort((a,b)=>a.t-b.t);
+ if(pts.length>1){const W=640,H=150,t0=pts[0].t,t1=Math.max(pts.at(-1).t,t0+1);
+  let mn=Math.min(...pts.map(p=>p.v)),mx=Math.max(...pts.map(p=>p.v));const sp=(mx-mn)||1;mn-=sp*.15;mx+=sp*.15;
+  const X=t=>8+(t-t0)/(t1-t0)*(W-16),Y=v=>12+(1-(v-mn)/(mx-mn))*(H-24);
+  const line=pts.map(p=>X(p.t).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ");
+  $("growth").innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%"><polygon points="8,${H-8} ${line} ${W-8},${H-8}" fill="rgba(45,212,191,.15)"/><polyline points="${line}" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="3.5" fill="#5eead4"><title>${fmt(p.v)}</title></circle>`).join("")}</svg>`;
+  $("growth-meta").textContent=fmt(pts[0].v)+" → "+fmt(grand)+" · "+signed(grand-pts[0].v);}
+ // day-wise
+ const snaps=history.filter(s=>typeof s.total==="number").map(s=>({t:Date.parse(s.ts),total:s.total})).sort((a,b)=>a.t-b.t);
+ snaps.push({t:Date.now(),total:grand});
+ const days=[];for(const s of snaps){const k=dhakaDay(s.t);
+  if(days.length&&days.at(-1).k===k)days.at(-1).last=s;else days.push({k,first:s,last:s})}
+ const rows=days.map((d,i)=>({k:d.k,gain:d.last.total-(i?days[i-1].last.total:d.first.total),end:d.last.total})).reverse();
+ const maxG=Math.max(1,...rows.map(r=>r.gain));
+ $("daywise").innerHTML=rows.map(r=>{const lab=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(r.k+"T00:00:00Z"));
+  return `<div class="row"><span class="lab">${lab}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(2,r.gain/maxG*100)}%"></span></span><span class="val">${signed(r.gain)}</span></div>
+  <div class="sub" style="margin:-4px 0 6px 96px">day-end ${fmt(r.end)}</div>`}).join("");
+ // cards
+ $("cards").innerHTML=sorted.map(b=>{const d=data.brands[b.slug]||{},tot=bTotal(b.slug),bb=base?.brands?.[b.slug];
+  const today=bb?`Today ${signed(tot-(bb.total??0))} · FB ${signed((d.facebook_views||0)-(bb.facebook_views||0))} · YT ${signed((d.youtube_views||0)-(bb.youtube_views||0))}`:"";
+  return `<article class="card" style="--c:${COLORS[b.slug]}"><div class="name">${b.name}</div><div class="tot">${fmt(tot)}</div>
+  <div class="today">${today}</div><div class="share"><span class="fb" style="width:${tot?(d.facebook_views||0)/tot*100:50}%"></span><span class="yt" style="width:${tot?(d.youtube_views||0)/tot*100:50}%"></span></div>
+  <div class="meta">Facebook ${fmt(d.facebook_views)} · YouTube ${fmt(d.youtube_views)}<br>Followers ${fmt(d.followers)} · Subscribers ${fmt(d.subscribers)}</div></article>`}).join("");
+ $("fresh").textContent="Facebook as of "+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Dhaka"}).format(new Date(data.facebook_as_of))+
+  " · YouTube as of "+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Dhaka"}).format(new Date(data.youtube_as_of))+
+  " (Asia/Dhaka). Numbers only move when a real new number arrives.";
+}
+/* River animation: streams width ∝ views, particle speed ∝ today gain,
+   each stream split FB-blue / YT-red by share, merging at bottom. */
+const cv=$("river"),ctx=cv.getContext("2d");let W=0,H=0;
+function resize(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
+ W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+addEventListener("resize",resize);
+function draw(t){
+ requestAnimationFrame(draw);if(!W)resize();ctx.clearRect(0,0,W,H);
+ if(!streams.length)return;
+ const maxT=Math.max(...streams.map(s=>s.total));
+ for(const s of streams){
+  const x0=s.x*W,w=4+26*Math.sqrt(s.total/maxT);
+  // stream body: two ribbons FB blue (left) YT red (right), brand tint glow
+  for(const [share,col,off] of [[s.fbShare,"rgba(37,99,235,",-1],[1-s.fbShare,"rgba(220,38,38,",1]]){
+   if(share<=0)continue;const rw=Math.max(1.5,w*share);
+   ctx.beginPath();
+   for(let y=0;y<=H;y+=8){const p=y/H,merge=Math.pow(p,2.2);
+    const x=x0+(W/2-x0)*merge+Math.sin(p*5+t/900*s.speed+s.phase)*10*(1-merge)+off*rw/2;
+    y===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+   ctx.strokeStyle=col+"0.55)";ctx.lineWidth=rw;ctx.lineCap="round";
+   ctx.shadowColor=s.color;ctx.shadowBlur=12;ctx.stroke();ctx.shadowBlur=0;}
+  // flowing particles, speed ∝ today gain
+  for(let i=0;i<14;i++){const p=((t/4200*s.speed)+i/14+s.phase)%1,merge=Math.pow(p,2.2);
+   const x=x0+(W/2-x0)*merge+Math.sin(p*5+t/900*s.speed+s.phase)*10*(1-merge);
+   ctx.beginPath();ctx.arc(x,p*H,1.8,0,6.29);ctx.fillStyle=s.color;ctx.fill();}
+ }
+ // unified river surface
+ const grd=ctx.createLinearGradient(0,H-26,0,H);
+ grd.addColorStop(0,"rgba(45,212,191,.0)");grd.addColorStop(1,"rgba(45,212,191,.35)");
+ ctx.fillStyle=grd;ctx.fillRect(0,H-26,W,26);
+ ctx.beginPath();for(let x=0;x<=W;x+=6){const y=H-14+Math.sin(x/38+t/500)*2.5;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+ ctx.strokeStyle="rgba(94,234,212,.8)";ctx.lineWidth=2;ctx.stroke();
+}
+requestAnimationFrame(draw);
+async function j(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(u+" "+r.status);return r.json()}
+async function refresh(){try{const bust="?t="+Date.now();
+ [data,history]=await Promise.all([j("data.json"+bust),j("history.json"+bust).catch(()=>history)]);
+ }catch(e){/* keep last numbers */}render()}
+(async()=>{try{brands=(await j("brands.json")).brands||[]}catch(e){}
+ await refresh();setInterval(refresh,30000)})();
+</script></body></html>
