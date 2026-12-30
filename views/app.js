@@ -91,7 +91,10 @@ function render() {
   const gainEl = $("today-gain");
   if (base && typeof base.total === "number") {
     const gain = grand - base.total;
-    gainEl.textContent = "Today: " + signed(gain);
+    const baseFb = Object.values(base.brands || {}).reduce((s, x) => s + (x.facebook_views || 0), 0);
+    const baseYt = Object.values(base.brands || {}).reduce((s, x) => s + (x.youtube_views || 0), 0);
+    gainEl.textContent = "Today: " + signed(gain) +
+      " (Facebook " + signed(fbTotal - baseFb) + " · YouTube " + signed(ytTotal - baseYt) + ")";
     gainEl.className = gain > 0 ? "positive" : "";
   } else {
     gainEl.textContent = "Today: —";
@@ -154,7 +157,9 @@ function render() {
     let today = "";
     const baseBrand = base && base.brands && base.brands[b.slug];
     if (baseBrand && typeof baseBrand.total === "number") {
-      today = "Today " + signed(total - baseBrand.total);
+      today = "Today " + signed(total - baseBrand.total) +
+        " · FB " + signed((d.facebook_views || 0) - (baseBrand.facebook_views || 0)) +
+        " · YT " + signed((d.youtube_views || 0) - (baseBrand.youtube_views || 0));
     }
     return `<article class="card" style="--brand:${b.color}">
       <div class="card-head">
