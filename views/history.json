@@ -1,1 +1,64 @@
-[{"brands":{"featherly":{"facebook_views":90,"total":1459,"youtube_views":1369},"minmath":{"facebook_views":9649,"total":38210,"youtube_views":28561},"minquiz":{"facebook_views":2994,"total":3227,"youtube_views":233},"mintory":{"facebook_views":4338,"total":5845,"youtube_views":1507},"qawlan":{"facebook_views":17213,"total":30350,"youtube_views":13137}},"total":79091,"ts":"2026-12-30T03:23:00+06:00"}]
+[
+  {
+    "brands": {
+      "featherly": {
+        "facebook_views": 90,
+        "total": 1459,
+        "youtube_views": 1369
+      },
+      "minmath": {
+        "facebook_views": 9649,
+        "total": 38210,
+        "youtube_views": 28561
+      },
+      "minquiz": {
+        "facebook_views": 2994,
+        "total": 3227,
+        "youtube_views": 233
+      },
+      "mintory": {
+        "facebook_views": 4338,
+        "total": 5845,
+        "youtube_views": 1507
+      },
+      "qawlan": {
+        "facebook_views": 17213,
+        "total": 30350,
+        "youtube_views": 13137
+      }
+    },
+    "total": 79091,
+    "ts": "2026-12-30T03:23:00+06:00"
+  },
+  {
+    "ts": "2026-12-30T06:12:30.035Z",
+    "total": 79961,
+    "brands": {
+      "minmath": {
+        "facebook_views": 9802,
+        "youtube_views": 28577,
+        "total": 38379
+      },
+      "qawlan": {
+        "facebook_views": 17489,
+        "youtube_views": 13140,
+        "total": 30629
+      },
+      "mintory": {
+        "facebook_views": 4341,
+        "youtube_views": 1507,
+        "total": 5848
+      },
+      "minquiz": {
+        "facebook_views": 3377,
+        "youtube_views": 235,
+        "total": 3612
+      },
+      "featherly": {
+        "facebook_views": 121,
+        "youtube_views": 1372,
+        "total": 1493
+      }
+    }
+  }
+]
