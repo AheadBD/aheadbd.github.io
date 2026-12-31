@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand Pulse — Water Wave</title>
+<meta name="description" content="Water Wave: live Facebook + YouTube views for five brands, calm premium dashboard with graphic growth charts and insight.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#eaf6f8;--mut:#9fc3cf;--dim:#6f97a6;--line:rgba(148,210,222,.16);--glass:rgba(10,42,58,.55);--aqua:#5eead4;--sky:#7dd3fc;--green:#4ade80}
+body{margin:0;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+background:linear-gradient(180deg,#06202f 0%,#07303f 34%,#05222e 72%,#03151f 100%);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+background:radial-gradient(90% 42% at 50% -6%,rgba(94,234,212,.16),transparent 60%),
+radial-gradient(60% 36% at 88% 22%,rgba(56,150,190,.14),transparent 65%)}
+.wrap{position:relative;max-width:1180px;margin:0 auto;padding:26px 22px 44px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0}
+h1 .wave-mark{color:var(--aqua);font-weight:400}
+.tag{color:var(--mut);font-size:13.5px;margin-top:6px;letter-spacing:.02em}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+font-size:12px;font-weight:700;letter-spacing:.1em;background:var(--glass);backdrop-filter:blur(8px)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#f87171;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+/* HERO — pure grid, nothing absolute over anything */
+.hero{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:18px;align-items:stretch}
+.core{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;padding:34px 30px 92px;
+background:linear-gradient(165deg,rgba(16,74,96,.72),rgba(6,36,52,.78));backdrop-filter:blur(10px);
+box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.core .lab{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)}
+.core .total{font-size:76px;font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.core .today{font-size:16px;color:var(--mut)} .core .today b{color:var(--green)}
+.progress{height:9px;border-radius:99px;background:rgba(255,255,255,.10);margin:26px 0 10px;overflow:hidden}
+.progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2dd4bf,#7dd3fc);transition:width 1s ease}
+.core .goal{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.core .goal b{color:var(--ink);font-size:17px}
+.waves{position:absolute;left:0;right:0;bottom:0;height:74px;pointer-events:none;overflow:hidden}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.waves .w1{animation:drift 26s linear infinite;opacity:.5}
+.waves .w2{animation:drift 42s linear infinite reverse;opacity:.32}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.waves svg,.badge .dot{animation:none}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:var(--glass);backdrop-filter:blur(10px);
+box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.card.wide{grid-column:span 2}
+.card .name{font-size:14px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:9px}
+.card .name i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.card .name .share{margin-left:auto;color:var(--dim);font-size:12px;font-weight:600}
+.card .tot{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.card .rows{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.card .rows b{color:var(--ink);font-weight:650}
+.gain{color:var(--green);font-weight:700}
+h2.sec{font-size:21px;font-weight:750;letter-spacing:-.01em;margin:38px 0 5px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 14px;line-height:1.6;max-width:760px}
+.panel{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);border-radius:20px;padding:20px 22px;min-width:0;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.panel h3{font-size:14.5px;margin:0 0 6px;font-weight:700}
+.panel .hint{color:var(--dim);font-size:12px;margin:0 0 12px;line-height:1.55}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.small-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.insight-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.insight .lab{color:var(--aqua);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.insight .big{font-size:29px;font-weight:800;letter-spacing:-.02em;line-height:1.18;margin:7px 0 5px;font-variant-numeric:tabular-nums}
+.insight .note{color:var(--mut);font-size:12.5px;line-height:1.6}
+.mini .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mini .head b{font-size:15px}.mini .head span{font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
+.mini .meta{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.7;font-variant-numeric:tabular-nums}
+svg.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--mut);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sky);font-weight:700;font-size:12px;letter-spacing:.04em}
+.scroll{overflow-x:auto}
+.bar-row{display:grid;grid-template-columns:104px 1fr 76px;align-items:center;gap:12px;font-size:13.5px;margin:11px 0}
+.bar-track{height:16px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden;display:flex}
+.bar-track .fb{background:#2f7fe0}.bar-track .yt{background:#e5484d}
+.bar-track .fill{background:linear-gradient(90deg,#14b8a6,#7dd3fc)}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.bar-sub{font-size:12px;color:var(--dim);margin:-5px 0 12px 116px;font-variant-numeric:tabular-nums}
+.daybars{display:flex;align-items:flex-end;justify-content:center;gap:44px;min-height:150px;padding-top:8px}
+.daybar{text-align:center}.daybar .bar{width:46px;margin:0 auto;border-radius:7px 7px 0 0;
+background:linear-gradient(180deg,#7dd3fc,#0e7490)}
+.daybar .d{font-size:12px;color:var(--mut);margin-top:8px}.daybar .g{font-size:14px;color:var(--green);font-weight:800;margin-top:2px}
+.donut-wrap{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center}
+.fresh{color:var(--dim);font-size:12.5px;text-align:center;margin-top:26px;line-height:1.7}
+a{color:var(--aqua);text-decoration:none}a:hover{text-decoration:underline}
+@media(max-width:920px){
+ .hero{grid-template-columns:1fr}
+ .insight-grid{grid-template-columns:1fr 1fr}
+ .small-grid,.grid3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+ .wrap{padding:20px 14px 36px}h1{font-size:28px}
+ .core{padding:26px 22px 84px}.core .total{font-size:56px}
+ .cards,.grid2,.grid3,.small-grid,.insight-grid{grid-template-columns:1fr}
+ .card.wide{grid-column:span 1}
+ .donut-wrap{grid-template-columns:1fr;justify-items:center}
+ .bar-row{grid-template-columns:88px 1fr 66px}.bar-sub{margin-left:100px}
+ .daybars{gap:26px}
+}
+</style></head><body><main class="wrap">
+<header>
+ <div><h1><span class="wave-mark">〜</span> Brand Pulse</h1>
+ <div class="tag">Water Wave · five brands, one calm current · insight below</div></div>
+ <span class="badge"><span class="dot"></span><span id="badge">LIVE</span></span>
+</header>
+
+<section class="hero" aria-label="Total and brands">
+ <div class="core">
+  <div class="lab">Total views · all 5 brands</div>
+  <div class="total" id="grand">—</div>
+  <div class="today"><b id="today-gain">—</b> today · Facebook + YouTube</div>
+  <div class="progress"><i id="goal-fill" style="width:0%"></i></div>
+  <div class="goal"><span><b id="goal-pct">—</b> to 100K</span><span><b id="to-go">—</b> to go</span></div>
+  <div class="waves" aria-hidden="true">
+   <svg class="w1" viewBox="0 0 1200 74" preserveAspectRatio="none"><path d="M0 44 Q75 22 150 44 T300 44 T450 44 T600 44 T750 44 T900 44 T1050 44 T1200 44 V74 H0 Z" fill="rgba(45,212,191,.20)"/></svg>
+   <svg class="w2" viewBox="0 0 1200 74" preserveAspectRatio="none"><path d="M0 54 Q75 36 150 54 T300 54 T450 54 T600 54 T750 54 T900 54 T1050 54 T1200 54 V74 H0 Z" fill="rgba(125,211,252,.16)"/></svg>
+  </div>
+ </div>
+ <div class="cards" id="cards"></div>
+</section>
+
+<h2 class="sec">Pace insight</h2>
+<p class="sub">Estimate only — pace changes daily. Math shown, no promise.</p>
+<div class="insight-grid" id="insights"></div>
+
+<h2 class="sec">Growth charts — every brand together</h2>
+<p class="sub">One line per brand, day-end total views (Dhaka days). Lines rise at their own scale — read the labels, not just the slope.</p>
+<div class="panel"><h3>Combined growth · total views by day</h3>
+<p class="hint">Y-axis: total views. X-axis: Dhaka day. Hover / tap a point for the exact number.</p>
+<div id="combined"></div><div class="legend" id="combined-legend"></div></div>
+
+<h2 class="sec">Day-to-day growth — every brand</h2>
+<p class="sub">Each Dhaka day = last snapshot of that day minus last snapshot of the day before. First day counts from the first snapshot (30 Dec 03:23). Today is still growing.</p>
+<div class="small-grid" id="brand-charts"></div>
+<div class="panel" style="margin-top:16px"><h3>Day gains table</h3><div class="scroll" id="day-table"></div></div>
+
+<div class="grid2">
+ <div><h2 class="sec">Total growth</h2>
+  <div class="panel"><h3>All 5 brands · area chart</h3><p class="hint">Total views at each day-end.</p>
+  <div id="growth"></div><div class="mini"><div class="meta" id="growth-meta">—</div></div></div></div>
+ <div><h2 class="sec">Day-wise total</h2>
+  <div class="panel"><h3>Gain per day</h3><p class="hint">New views added each Dhaka day.</p>
+  <div class="daybars" id="daybars"></div></div></div>
+</div>
+
+<div class="grid2">
+ <div><h2 class="sec">Share of total</h2>
+  <div class="panel"><h3>Who carries the total?</h3><p class="hint">Each slice = that brand's share of all views.</p>
+  <div class="donut-wrap"><div id="share-donut"></div><div class="legend" id="share-legend" style="flex-direction:column;gap:10px;margin:0"></div></div></div></div>
+ <div><h2 class="sec">Facebook vs YouTube</h2>
+  <div class="panel"><h3>Overall split</h3><p class="hint">Where the views live, and where today's new views came from.</p>
+  <div class="donut-wrap"><div id="split-donut"></div><div id="split-side"></div></div></div></div>
+</div>
+
+<h2 class="sec">Today race</h2>
+<p class="sub">Views gained today (since the day-start baseline), ranked. Bar length = today's gain.</p>
+<div class="panel" id="race"></div>
+
+<div class="grid2">
+ <div><h2 class="sec">Growth rate</h2>
+  <div class="panel"><h3>Today's gain as % of brand total</h3><p class="hint">Small brands can grow fastest in % even with fewer views.</p>
+  <div id="growth-pct"></div></div></div>
+ <div><h2 class="sec">Tracked growth</h2>
+  <div class="panel"><h3>Gain since tracking began (30 Dec)</h3><p class="hint">Total new views per brand in the tracked window.</p>
+  <div id="tracked"></div></div></div>
+</div>
+
+<h2 class="sec">Facebook vs YouTube — every brand</h2>
+<p class="sub">Stacked bar = that brand's views split between platforms.</p>
+<div class="panel" id="splits"></div>
+
+<h2 class="sec">Audience</h2>
+<p class="sub">Followers and subscribers beside views — reach today, audience for tomorrow.</p>
+<div class="panel"><div class="scroll" id="audience"></div></div>
+
+<p class="fresh" id="fresh">Loading live numbers…</p>
+<p class="fresh"><a href="./">← Current Brand Pulse (Lightning)</a> · <a href="./classic.html">Classic</a> · <a href="./river.html">River</a></p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),fmt=n=>n==null?"—":Math.round(n).toLocaleString("en-US"),
+signed=n=>(n>=0?"+":"")+fmt(n);
+let brands=[],data=null,history=[],shownTotal=null;
+const COLORS={minmath:"#7dd3fc",qawlan:"#f2c94c",mintory:"#2dd4bf",minquiz:"#b7a6f5",featherly:"#6ee7a8"};
+const short=b=>b.name.replace(" Sadida","");
+function dhakaDay(t){const d=new Date(t+6*3600e3);return d.getUTCFullYear()+"-"+String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0")}
+function dayLabel(k){return new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}).format(new Date(k+"T00:00:00Z"))}
+function baseline(){const now=new Date(),dh=new Date(now.getTime()+6*3600e3),
+mid=Date.UTC(dh.getUTCFullYear(),dh.getUTCMonth(),dh.getUTCDate())-6*3600e3;
+let best=null,bd=1e18;for(const s of history){const d=Math.abs(Date.parse(s.ts)-mid);if(d<bd){bd=d;best=s}}
+return bd<=6*3600e3?best:null}
+function bTotal(slug,src){const b=(src||data).brands[slug]||{};return b.total??((b.facebook_views||0)+(b.youtube_views||0))}
+function animateTotal(to){const el=$("grand"),from=shownTotal;shownTotal=to;
+if(from==null||from===to){el.textContent=fmt(to);return}
+const t0=performance.now();(function step(t){const p=Math.min(1,(t-t0)/900);
+el.textContent=fmt(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)})(t0)}
+function daySeries(grand){
+ const snaps=history.filter(s=>typeof s.total==="number").map(s=>({t:Date.parse(s.ts),total:s.total,brands:s.brands||{}})).sort((a,b)=>a.t-b.t);
+ const live={};for(const b of brands)live[b.slug]={total:bTotal(b.slug),
+  facebook_views:data.brands[b.slug]?.facebook_views||0,youtube_views:data.brands[b.slug]?.youtube_views||0};
+ snaps.push({t:Date.now(),total:grand,brands:live});
+ const days=[],first={};
+ for(const s of snaps){const k=dhakaDay(s.t);
+  if(!first[k])first[k]=s;
+  if(days.length&&days.at(-1).k===k)days.at(-1).last=s;else days.push({k,last:s})}
+ return days.map((d,i)=>{const prev=i?days[i-1].last:first[d.k];
+  const gains={};for(const b of brands)gains[b.slug]=bTotal(b.slug,d.last)-bTotal(b.slug,prev);
+  return{k:d.k,total:d.last.total,gain:d.last.total-prev.total,gains,
+   totals:Object.fromEntries(brands.map(b=>[b.slug,bTotal(b.slug,d.last)]))}});
+}
+/* labelled line/area chart with axis values + date labels */
+function lineChart(pts,W,H,color,area){
+ if(pts.length<2)return"<div class='meta'>Collecting…</div>";
+ let mn=Math.min(...pts.map(p=>p.v)),mx=Math.max(...pts.map(p=>p.v));const sp=(mx-mn)||1;mn-=sp*.25;mx+=sp*.25;
+ const L=52,R=10,T=12,B=24,X=i=>L+i/(pts.length-1)*(W-L-R),Y=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B);
+ const line=pts.map((p,i)=>X(i).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ");
+ const grid=[mx,(mx+mn)/2,mn].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(148,210,222,.14)"/>
+  <text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="10.5" fill="#6f97a6">${fmt(v)}</text>`).join("");
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${grid}
+ ${area?`<polygon points="${L},${H-B} ${line} ${W-R},${H-B}" fill="rgba(94,234,212,.13)"/>`:""}
+ <polyline points="${line}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+ ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="3.6" fill="#eaf6f8" stroke="${color}" stroke-width="2"><title>${p.lab}: ${fmt(p.v)}</title></circle>
+ <text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#9fc3cf">${p.lab}</text>`).join("")}</svg>`;
+}
+/* combined multi-line: own scale per brand shown via end labels; axis = views */
+function combinedChart(series,W,H){
+ const all=series.flatMap(s=>s.pts.map(p=>p.v));
+ let mn=Math.min(...all),mx=Math.max(...all);const sp=(mx-mn)||1;mn-=sp*.08;mx+=sp*.14;
+ const L=56,R=86,T=14,B=26,n=series[0].pts.length;
+ const X=i=>L+i/(n-1)*(W-L-R),Y=v=>T+(1-(v-mn)/(mx-mn))*(H-T-B);
+ const grid=[mx,(mx+mn)/2,mn].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(148,210,222,.13)"/>
+  <text x="${L-7}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#6f97a6">${fmt(v)}</text>`).join("");
+ /* end labels nudged apart: min 17px vertical gap, never overlapping */
+ const labelY=series.map(s=>Y(s.pts.at(-1).v)+4);
+ for(let i=1;i<labelY.length;i++)if(labelY[i]-labelY[i-1]<17)labelY[i]=labelY[i-1]+17;
+ const lines=series.map((s,si)=>{
+  const line=s.pts.map((p,i)=>X(i).toFixed(1)+","+Y(p.v).toFixed(1)).join(" ");
+  return `<polyline points="${line}" fill="none" stroke="${s.color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  ${s.pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="3.4" fill="#07303f" stroke="${s.color}" stroke-width="2"><title>${s.name} · ${p.lab}: ${fmt(p.v)}</title></circle>`).join("")}
+  <text x="${W-R+9}" y="${labelY[si]}" font-size="12" font-weight="700" fill="${s.color}">${s.name}</text>`}).join("");
+ const dates=series[0].pts.map((p,i)=>`<text x="${X(i)}" y="${H-7}" text-anchor="middle" font-size="11" fill="#9fc3cf">${p.lab}</text>`).join("");
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${grid}${lines}${dates}</svg>`;
+}
+function donut(parts,size,centerTop,centerSub){
+ const total=parts.reduce((s,p)=>s+p.v,0)||1,r=70,c=2*Math.PI*r;let off=0;
+ const segs=parts.map(p=>{const frac=p.v/total,dash=frac*c;
+  const s=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="${p.color}" stroke-width="26"
+   stroke-dasharray="${Math.max(0,dash-2)} ${c-dash+2}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)">
+   <title>${p.name}: ${fmt(p.v)} (${(frac*100).toFixed(1)}%)</title></circle>`;off+=dash;return s}).join("");
+ return `<svg class="chart" viewBox="0 0 180 180" style="max-width:${size}px" role="img">${segs}
+ <text x="90" y="88" text-anchor="middle" font-size="21" font-weight="800" fill="#eaf6f8">${centerTop}</text>
+ <text x="90" y="108" text-anchor="middle" font-size="11.5" fill="#9fc3cf">${centerSub}</text></svg>`;
+}
+function render(){
+ if(!data||!brands.length)return;
+ const sorted=[...brands].sort((a,b)=>bTotal(b.slug)-bTotal(a.slug));
+ const grand=sorted.reduce((s,b)=>s+bTotal(b.slug),0);
+ const fb=sorted.reduce((s,b)=>s+(data.brands[b.slug]?.facebook_views||0),0);
+ const yt=sorted.reduce((s,b)=>s+(data.brands[b.slug]?.youtube_views||0),0);
+ const base=baseline(),todayGain=base?grand-base.total:null;
+ const gainOf=b=>base?bTotal(b.slug)-bTotal(b.slug,base):0;
+ const fbGainOf=b=>base?(data.brands[b.slug]?.facebook_views||0)-(base.brands[b.slug]?.facebook_views||0):0;
+ const ytGainOf=b=>base?(data.brands[b.slug]?.youtube_views||0)-(base.brands[b.slug]?.youtube_views||0):0;
+ animateTotal(grand);
+ $("today-gain").textContent=todayGain==null?"—":signed(todayGain);
+ $("to-go").textContent=fmt(Math.max(0,100000-grand));
+ const pct=Math.min(100,grand/1000);
+ $("goal-pct").textContent=pct.toFixed(1)+"%";
+ $("goal-fill").style.width=pct+"%";
+ $("badge").textContent=data.source==="live"?"LIVE":(data.source||"DATA").toUpperCase();
+ /* brand cards — grid only, 5th card spans wide on desktop */
+ $("cards").innerHTML=sorted.map((b,i)=>{const d=data.brands[b.slug]||{};
+  return `<div class="card${i===4?" wide":""}" style="--c:${COLORS[b.slug]}">
+  <div class="name"><i></i>${short(b)}<span class="share">${(bTotal(b.slug)/grand*100).toFixed(1)}% of total</span></div>
+  <div class="tot">${fmt(bTotal(b.slug))}</div>
+  <div class="rows">
+   <span>Facebook <b>${fmt(d.facebook_views)}</b></span><span>YouTube <b>${fmt(d.youtube_views)}</b></span>
+   <span>Today <span class="gain">${signed(gainOf(b))}</span></span>
+   <span>FB ${signed(fbGainOf(b))} · YT ${signed(ytGainOf(b))}</span>
+   <span>Followers <b>${fmt(d.followers)}</b></span><span>Subscribers <b>${fmt(d.subscribers)}</b></span>
+  </div></div>`}).join("");
+ const days=daySeries(grand);
+ /* pace */
+ const spanDays=Math.max(.25,(Date.now()-Date.parse(history[0]?.ts||Date.now()))/86400e3);
+ const totalGain=grand-(history[0]?.total??grand),perDay=totalGain/spanDays;
+ const daysTo100k=perDay>0?(100000-grand)/perDay:null;
+ const eta=daysTo100k?new Date(Date.now()+daysTo100k*86400e3):null;
+ const etaLab=eta?new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Dhaka"}).format(eta):"—";
+ const best=[...sorted].sort((a,b)=>gainOf(b)-gainOf(a))[0];
+ const fastest=[...sorted].sort((a,b)=>(gainOf(b)/Math.max(1,bTotal(b.slug,base||data)))-(gainOf(a)/Math.max(1,bTotal(a.slug,base||data))))[0];
+ $("insights").innerHTML=`
+  <div class="panel insight"><div class="lab">Views / day pace</div><div class="big">${fmt(perDay)}</div>
+   <div class="note">${signed(totalGain)} views in ${spanDays.toFixed(1)} days since tracking started 30 Dec.</div></div>
+  <div class="panel insight"><div class="lab">100K estimate</div><div class="big">${etaLab}</div>
+   <div class="note">${fmt(100000-grand)} to go ÷ ${fmt(perDay)}/day ≈ ${daysTo100k?daysTo100k.toFixed(0):"—"} days. Estimate only.</div></div>
+  <div class="panel insight"><div class="lab">Best brand today</div><div class="big">${short(best)}</div>
+   <div class="note"><span class="gain">${signed(gainOf(best))}</span> views today — strongest current.</div></div>
+  <div class="panel insight"><div class="lab">Fastest growing today</div><div class="big">${short(fastest)}</div>
+   <div class="note"><span class="gain">${signed(gainOf(fastest))}</span> today = ${(gainOf(fastest)/Math.max(1,bTotal(fastest.slug,base||data))*100).toFixed(1)}% of its total.</div></div>`;
+ /* combined */
+ const series=sorted.map(b=>({name:short(b),color:COLORS[b.slug],
+  pts:days.map(d=>({v:d.totals[b.slug],lab:dayLabel(d.k)}))}));
+ $("combined").innerHTML=combinedChart(series,860,320);
+ $("combined-legend").innerHTML=sorted.map(b=>
+  `<span><i style="background:${COLORS[b.slug]}"></i>${short(b)} · ${fmt(bTotal(b.slug))}</span>`).join("");
+ /* per-brand charts */
+ $("brand-charts").innerHTML=sorted.map(b=>{
+  const pts=days.map(d=>({v:d.totals[b.slug],lab:dayLabel(d.k)}));
+  return `<div class="panel mini"><div class="head"><b style="color:${COLORS[b.slug]}">${b.name}</b><span>${fmt(bTotal(b.slug))}</span></div>
+  ${lineChart(pts,340,110,COLORS[b.slug],true)}
+  <div class="meta">${days.map(d=>dayLabel(d.k)+" <span class='gain'>"+signed(d.gains[b.slug])+"</span>").join(" · ")}
+  <br>Tracked total <b>${signed(days.reduce((s,d)=>s+d.gains[b.slug],0))}</b></div></div>`}).join("");
+ $("day-table").innerHTML=`<table><tr><th>Brand</th>${days.map(d=>`<th>${dayLabel(d.k)}</th>`).join("")}<th>Total gain</th></tr>
+ ${sorted.map(b=>`<tr><td>${short(b)}</td>${days.map(d=>`<td class="gain">${signed(d.gains[b.slug])}</td>`).join("")}
+ <td><b>${signed(days.reduce((s,d)=>s+d.gains[b.slug],0))}</b></td></tr>`).join("")}
+ <tr><td><b>All 5</b></td>${days.map(d=>`<td class="gain"><b>${signed(d.gain)}</b></td>`).join("")}
+ <td><b>${signed(days.reduce((s,d)=>s+d.gain,0))}</b></td></tr></table>`;
+ /* total growth + day bars */
+ $("growth").innerHTML=lineChart(days.map(d=>({v:d.total,lab:dayLabel(d.k)})),460,190,"#5eead4",true);
+ $("growth-meta").innerHTML=fmt(days[0].total-days[0].gain)+" → "+fmt(grand)+" · <span class='gain'>"+signed(totalGain)+"</span> tracked";
+ const maxG=Math.max(1,...days.map(d=>d.gain));
+ $("daybars").innerHTML=days.map(d=>`<div class="daybar"><div class="bar" style="height:${Math.max(8,d.gain/maxG*96)}px"></div>
+  <div class="d">${dayLabel(d.k)}</div><div class="g">${signed(d.gain)}</div></div>`).join("");
+ /* share donut */
+ $("share-donut").innerHTML=donut(sorted.map(b=>({name:short(b),v:bTotal(b.slug),color:COLORS[b.slug]})),
+  190,fmt(grand),"total views");
+ $("share-legend").innerHTML=sorted.map(b=>
+  `<span><i style="background:${COLORS[b.slug]}"></i>${short(b)} · <b>${(bTotal(b.slug)/grand*100).toFixed(1)}%</b> · ${fmt(bTotal(b.slug))}</span>`).join("");
+ /* FB vs YT donut + today split */
+ const fbToday=sorted.reduce((s,b)=>s+fbGainOf(b),0),ytToday=sorted.reduce((s,b)=>s+ytGainOf(b),0);
+ $("split-donut").innerHTML=donut([{name:"Facebook",v:fb,color:"#2f7fe0"},{name:"YouTube",v:yt,color:"#e5484d"}],
+  190,Math.round(yt/(fb+yt)*100)+"% YT","of all views");
+ $("split-side").innerHTML=`
+  <div class="legend" style="flex-direction:column;gap:10px;margin:0">
+   <span><i style="background:#2f7fe0"></i>Facebook · <b>${fmt(fb)}</b> · ${(fb/(fb+yt)*100).toFixed(1)}%</span>
+   <span><i style="background:#e5484d"></i>YouTube · <b>${fmt(yt)}</b> · ${(yt/(fb+yt)*100).toFixed(1)}%</span>
+  </div>
+  <div class="mini"><div class="meta">Today's new views<br>
+   Facebook <span class="gain">${signed(fbToday)}</span> · YouTube <span class="gain">${signed(ytToday)}</span></div></div>`;
+ /* today race */
+ const race=[...sorted].sort((a,b)=>gainOf(b)-gainOf(a)),maxR=Math.max(1,...race.map(gainOf));
+ $("race").innerHTML=race.map((b,i)=>`<div class="bar-row"><span>${i+1}. ${short(b)}</span>
+  <span class="bar-track"><span class="fill" style="width:${Math.max(2,gainOf(b)/maxR*100)}%"></span></span>
+  <span class="bar-val gain">${signed(gainOf(b))}</span></div>`).join("");
+ /* growth % + tracked */
+ const pcts=sorted.map(b=>({b,p:gainOf(b)/Math.max(1,bTotal(b.slug,base||data))*100}))
+  .sort((a,b)=>b.p-a.p),maxP=Math.max(.1,...pcts.map(x=>x.p));
+ $("growth-pct").innerHTML=pcts.map(({b,p})=>`<div class="bar-row"><span>${short(b)}</span>
+  <span class="bar-track"><span class="fill" style="width:${Math.max(2,p/maxP*100)}%"></span></span>
+  <span class="bar-val gain">+${p.toFixed(1)}%</span></div>`).join("");
+ const tracked=sorted.map(b=>({b,g:days.reduce((s,d)=>s+d.gains[b.slug],0)}))
+  .sort((a,b)=>b.g-a.g),maxT=Math.max(1,...tracked.map(x=>x.g));
+ $("tracked").innerHTML=tracked.map(({b,g})=>`<div class="bar-row"><span>${short(b)}</span>
+  <span class="bar-track"><span class="fill" style="width:${Math.max(2,g/maxT*100)}%"></span></span>
+  <span class="bar-val gain">${signed(g)}</span></div>`).join("");
+ /* splits per brand */
+ $("splits").innerHTML=sorted.map(b=>{const d=data.brands[b.slug]||{},t=Math.max(1,bTotal(b.slug));
+  return `<div class="bar-row"><span>${short(b)}</span>
+  <span class="bar-track"><span class="fb" style="width:${(d.facebook_views||0)/t*100}%"></span><span class="yt" style="width:${(d.youtube_views||0)/t*100}%"></span></span>
+  <span class="bar-val">${Math.round((d.facebook_views||0)/t*100)}% FB</span></div>
+  <div class="bar-sub">FB ${fmt(d.facebook_views)} · YT ${fmt(d.youtube_views)} · today FB ${signed(fbGainOf(b))} · YT ${signed(ytGainOf(b))}</div>`}).join("")+
+  `<div class="bar-row" style="border-top:1px solid var(--line);padding-top:14px"><span><b>All 5</b></span>
+  <span class="bar-track"><span class="fb" style="width:${fb/(fb+yt)*100}%"></span><span class="yt" style="width:${yt/(fb+yt)*100}%"></span></span>
+  <span class="bar-val">${Math.round(fb/(fb+yt)*100)}% FB</span></div>
+  <div class="bar-sub">FB ${fmt(fb)} · YT ${fmt(yt)}</div>`;
+ /* audience */
+ const fol=sorted.reduce((s,b)=>s+(data.brands[b.slug]?.followers||0),0);
+ const subs=sorted.reduce((s,b)=>s+(data.brands[b.slug]?.subscribers||0),0);
+ $("audience").innerHTML=`<table><tr><th>Brand</th><th>FB followers</th><th>YT subscribers</th><th>Audience</th><th>Views</th><th>Views / audience</th></tr>
+ ${sorted.map(b=>{const d=data.brands[b.slug]||{},aud=(d.followers||0)+(d.subscribers||0);
+  return `<tr><td>${b.name}</td><td>${fmt(d.followers)}</td><td>${fmt(d.subscribers)}</td><td>${fmt(aud)}</td>
+  <td>${fmt(bTotal(b.slug))}</td><td>${aud?fmt(bTotal(b.slug)/aud):"—"}</td></tr>`}).join("")}
+ <tr><td><b>Total</b></td><td><b>${fmt(fol)}</b></td><td><b>${fmt(subs)}</b></td><td><b>${fmt(fol+subs)}</b></td>
+ <td><b>${fmt(grand)}</b></td><td><b>${fmt(grand/Math.max(1,fol+subs))}</b></td></tr></table>`;
+ const hm=iso=>new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"Asia/Dhaka"}).format(new Date(iso));
+ $("fresh").textContent="Facebook as of "+hm(data.facebook_as_of)+" · YouTube as of "+hm(data.youtube_as_of)+
+  " (Asia/Dhaka). Numbers only move when a real new number arrives.";
+}
+async function j(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(u+" "+r.status);return r.json()}
+async function refresh(){try{const bust="?t="+Date.now();
+ [data,history]=await Promise.all([j("data.json"+bust),j("history.json"+bust).catch(()=>history)]);
+ }catch(e){/* keep last numbers */}render()}
+(async()=>{try{brands=(await j("brands.json")).brands||[]}catch(e){}
+ await refresh();setInterval(refresh,30000)})();
+</script></body></html>
