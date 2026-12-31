@@ -7,13 +7,13 @@
       "youtube_views": 1390
     },
     "minmath": {
-      "facebook_views": 10850,
+      "facebook_views": 10858,
       "followers": 20,
       "subscribers": 153,
-      "youtube_views": 30978
+      "youtube_views": 30990
     },
     "minquiz": {
-      "facebook_views": 4834,
+      "facebook_views": 4836,
       "followers": 8,
       "subscribers": 4,
       "youtube_views": 344
@@ -22,17 +22,17 @@
       "facebook_views": 4359,
       "followers": 1,
       "subscribers": 2,
-      "youtube_views": 1528
+      "youtube_views": 1531
     },
     "qawlan": {
-      "facebook_views": 17930,
+      "facebook_views": 17931,
       "followers": 79,
       "subscribers": 53,
-      "youtube_views": 15073
+      "youtube_views": 15086
     }
   },
-  "facebook_as_of": "2026-12-31T19:30:43.609Z",
+  "facebook_as_of": "2026-12-31T19:45:36.964Z",
   "source": "live",
-  "updated_at": "2026-12-31T19:30:43.609Z",
-  "youtube_as_of": "2026-12-31T19:30:40.347Z"
+  "updated_at": "2026-12-31T19:45:36.964Z",
+  "youtube_as_of": "2026-12-31T19:45:31.362Z"
 }
