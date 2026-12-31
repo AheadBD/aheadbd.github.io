@@ -1,22 +1,22 @@
 {
   "brands": {
     "featherly": {
-      "facebook_views": 355,
+      "facebook_views": 356,
       "followers": 0,
       "subscribers": 1,
       "youtube_views": 1393
     },
     "minmath": {
-      "facebook_views": 10913,
+      "facebook_views": 10914,
       "followers": 20,
       "subscribers": 153,
-      "youtube_views": 31032
+      "youtube_views": 31058
     },
     "minquiz": {
-      "facebook_views": 4850,
+      "facebook_views": 4854,
       "followers": 8,
       "subscribers": 4,
-      "youtube_views": 338
+      "youtube_views": 334
     },
     "mintory": {
       "facebook_views": 4359,
@@ -28,11 +28,11 @@
       "facebook_views": 17932,
       "followers": 79,
       "subscribers": 53,
-      "youtube_views": 15173
+      "youtube_views": 15200
     }
   },
-  "facebook_as_of": "2026-12-31T23:15:37.305Z",
+  "facebook_as_of": "2026-12-31T23:30:48.052Z",
   "source": "live",
-  "updated_at": "2026-12-31T23:15:37.305Z",
-  "youtube_as_of": "2026-12-31T23:15:34.139Z"
+  "updated_at": "2026-12-31T23:30:48.053Z",
+  "youtube_as_of": "2026-12-31T23:30:44.580Z"
 }
