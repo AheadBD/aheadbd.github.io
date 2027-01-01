@@ -16,7 +16,7 @@
       "facebook_views": 5105,
       "followers": 8,
       "subscribers": 5,
-      "youtube_views": 368
+      "youtube_views": 366
     },
     "mintory": {
       "facebook_views": 4360,
@@ -28,11 +28,11 @@
       "facebook_views": 18209,
       "followers": 80,
       "subscribers": 78,
-      "youtube_views": 17802
+      "youtube_views": 17818
     }
   },
-  "facebook_as_of": "2027-01-01T21:15:35.815Z",
+  "facebook_as_of": "2027-01-01T21:31:00.303Z",
   "source": "live",
-  "updated_at": "2027-01-01T21:15:35.815Z",
-  "youtube_as_of": "2027-01-01T21:15:31.548Z"
+  "updated_at": "2027-01-01T21:31:00.303Z",
+  "youtube_as_of": "2027-01-01T21:30:57.333Z"
 }
