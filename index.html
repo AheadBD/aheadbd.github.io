@@ -50,16 +50,16 @@ nav{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,var(--nav
 .tab:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .tab[aria-selected="true"]{background:var(--cream);color:var(--navy);box-shadow:0 8px 18px -10px rgba(0,0,0,.7)}
 .tab[aria-selected="true"] svg{color:var(--gold)}
-a.tab{text-decoration:none;font-family:var(--sans);font-size:.98rem;letter-spacing:.01em}
-a.tab.brand-pulse{color:var(--gold2);border:1px solid rgba(201,164,92,.55)}
-a.tab.brand-pulse:hover{background:rgba(201,164,92,.18);color:var(--cream)}
+a.tab{text-decoration:none}
+a.tab.brand-pulse{color:var(--gold2);border:1px solid rgba(201,164,92,.65);margin-left:2px}
+a.tab.brand-pulse:hover{color:var(--cream)}
 @media(max-width:620px){
-  .nav-in{grid-template-columns:1fr;justify-items:center;gap:6px;padding:9px 0}
-  .nav-brand{justify-self:center}
-  .tabs{max-width:100%;overflow-x:auto}
-  .nav-brand{font-size:1.22rem;gap:6px}
-  .nav-brand svg{width:21px;height:16px}
-  .tab{padding:9px 14px;font-size:.96rem;gap:6px}
+  .nav-in{grid-template-columns:auto 1fr;gap:8px;padding:9px 0}
+  .nav-in>span{display:none}
+  .tabs{justify-self:end;max-width:100%;gap:2px;padding:3px}
+  .nav-brand{font-size:.98rem;gap:5px}
+  .nav-brand svg{width:18px;height:14px}
+  .tab{padding:8px 6px;font-size:.8rem;gap:6px}
   .tab svg{display:none}
 }
 /* sections */
@@ -264,7 +264,7 @@ footer .bn{color:#aebdd8}
 
 <div class="topbar">
   <div class="wrap topbar-in">
-    <span class="bn">বৃহস্পতিবার, ৩১ ডিসেম্বর ২০২৬</span>
+    <span class="bn">শুক্রবার, ১ জানুয়ারি ২০২৭</span>
     <span class="free">Free for everyone · <span class="bn">সবার জন্য ফ্রি</span></span>
   </div>
 </div>
@@ -295,10 +295,7 @@ footer .bn{color:#aebdd8}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 18.5v-5h5M12 7.5V12l3 2"/></svg>
         পুরনো খবর
       </button>
-      <a class="tab brand-pulse" href="/views/" aria-label="Brand Pulse — live views">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>
-        Brand Pulse
-      </a>
+      <a class="tab brand-pulse" href="/views/">Brand Pulse</a>
     </div>
     <span aria-hidden="true"></span>
   </div>
@@ -308,12 +305,12 @@ footer .bn{color:#aebdd8}
 <main class="view" id="view-home">
 <section id="today" style="padding-top:34px">
   <div class="wrap">
-    <article class="top-story" id="story-141" data-open-story="141" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="bangladesh">
+    <article class="top-story" id="story-151" data-open-story="151" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="bangladesh">
       <div class="top-body">
         <div class="cat-row"><span class="cat solid">Bangladesh</span></div>
-        <h2 lang="bn">নিজের AI নিয়ম নিজেকেই বানাতে হবে বাংলাদেশকে, বললেন বিশেষজ্ঞরা — জাতীয় AI নীতির কাজ চলছে</h2>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> বাংলাদেশের নিজের AI নিয়ম নিজেকেই বানানো উচিত, AI-র সিদ্ধান্তের দায় মানুষের কাছেই রাখতে হবে, আর AI যেসব দক্ষতা কমিয়ে দিতে পারে সেগুলো রক্ষা করতে হবে — ঢাকায় এক roundtable-এ বিশেষজ্ঞরা এমনটাই বলেছেন। ‘Safe AI for Business and Citizens of Bangladesh’ নামের এই আলোচনা আয়োজন করেছে Future Technology Forum আর The Daily Star, সহায়তায় Bondstein। ব্যাংকার, প্রযুক্তিবিদ আর আইন-নীতি বিশেষজ্ঞরা এতে ছিলেন, আর নভেম্বরে গঠিত সরকারের ১৬ সদস্যের কমিটি এখন জাতীয় AI নীতি নিয়ে কাজ করছে। আমেরিকার Northeastern University-র অধ্যাপক Upol Ehsan বলেছেন, বিশ্বের তৈরি মডেলের জন্য অপেক্ষা না করে বাংলাদেশের উচিত ‘টেবিলে বসা, দর্শক হয়ে না থাকা’। দেরিতে শুরু করায় অন্যের ব্যয়বহুল ভুল থেকে শেখার সুযোগ আছে বলেও তিনি মনে করেন।</p>
-        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>জাতীয় AI নীতি এখন লেখা হচ্ছে — এই সময়ে নিয়ম কোন দিকে যাবে, তা ঠিক করবে ব্যাংক, অফিস আর সাধারণ মানুষ AI ব্যবহারে কতটা সুরক্ষা পাবে। AI ভুল করলে দায় কার, এই প্রশ্নের উত্তর নীতিতেই থাকতে হবে।</p></div>
+        <h2 lang="bn">বাংলাদেশে AI ব্যবহার বাড়ছে, কিন্তু নিরাপত্তার প্রমাণ এখনো পিছিয়ে — বছরের হিসাবে মিশ্র ফল</h2>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> বাংলাদেশে AI-র ব্যবহার বাড়লেও সেটা কতটা নিরাপদ, তার প্রমাণ এখনো কম — Devlens-এর বছরের হিসাবে এমন ছবিই উঠে এসেছে। Microsoft-এর হিসাবে ২০২৬ সালের মাঝামাঝি ১৫ থেকে ৬৪ বছর বয়সীদের মাত্র ৮ শতাংশ generative AI ব্যবহার করেছে, যা বেশিরভাগ প্রতিবেশী দেশের চেয়ে কম। কক্সবাজারে ফোনের data দিয়ে সবচেয়ে গরিব পরিবার খোঁজার পরীক্ষায় AI পেয়েছে ৩২ শতাংশ, যেখানে সাধারণ household survey পেয়েছে ৫২ শতাংশ। আবার রংপুরের চোখের clinic-এ AI ব্যবহারে বিশেষজ্ঞরা ঘণ্টায় ৪০ শতাংশ বেশি রোগী দেখতে পেরেছেন, আর ঢাকায় ২৩,৯৫৪ জনের chest X-ray-তে পাঁচটা AI product-ই তিনজন স্থানীয় radiologist-এর চেয়ে ভালো করেছে যক্ষ্মার সম্ভাবনা ধরতে। অর্থাৎ AI কোথাও কাজ করছে, কোথাও মানুষের পদ্ধতির চেয়ে পিছিয়ে — এক কথায় সব জায়গায় একই ফল না।</p>
+        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>সামনে বড় পরিকল্পনা আসছে — digital ID, জাতীয় AI data centre, প্রাথমিক স্কুলে AI দিয়ে নজরদারি। এসব চালুর আগে কোন কাজে AI সত্যিই ভালো আর কোন কাজে ঝুঁকি বেশি, সেই প্রমাণ জানা জরুরি, নইলে গরিব মানুষের সাহায্যের মতো সংবেদনশীল সিদ্ধান্তেও ভুল হতে পারে।</p></div>
         <div class="story-foot">
           <span class="read-time">1 min read · <span class="bn">১ মিনিটের খবর</span></span>
           <span class="sources">
@@ -345,99 +342,99 @@ footer .bn{color:#aebdd8}
       <button type="button" data-filter="world" aria-pressed="false">World Changing <span class="bn">বদলে যাচ্ছে বিশ্ব</span></button>
     </div>
     <div class="grid" id="story-grid">
-      <article class="story" id="story-142" data-open-story="142" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="bangladesh">
-        <div class="cat-row"><span class="cat">Bangladesh</span></div>
-        <h3 lang="bn">এক বছরে প্রায় ৪০টা data breach, অর্ধেকই সরকারি প্রতিষ্ঠানে — New Age-এর হিসাবে ২০২৬ ছিল সবচেয়ে কঠিন বছর</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> ২০২৬ সালে বাংলাদেশে প্রায় ৪০টা data breach-এর ঘটনা New Age নথিভুক্ত করেছে, যার প্রায় অর্ধেক সরকারি প্রতিষ্ঠানে। শুধু ডিসেম্বরেই অন্তত ৩৫টা ব্যাংক cyber নিরাপত্তার উদ্বেগে digital সেবা বন্ধ বা সীমিত করেছে। নির্বাচন কমিশন, জাতীয় রাজস্ব বোর্ড, প্রবাসী কল্যাণ মন্ত্রণালয় আর ওষুধ প্রশাসন অধিদপ্তরের data dark web forum-এ ফাঁস হওয়ার খবরও এসেছে। সংশ্লিষ্ট সরকারি কর্মকর্তারা বছরটাকে দেশের cyber নিরাপত্তার জন্য সবচেয়ে চ্যালেঞ্জিং বলেছেন, আর বিশেষজ্ঞরা সতর্ক করেছেন, ২০২৭ সালে হামলা আরও জটিল হবে। এটা বছরের হিসাব-নিকাশের প্রতিবেদন, একটা নতুন হামলার খবর না।</p>
-        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>সরকারি data বারবার ফাঁস হলে সাধারণ মানুষের তথ্যই ঝুঁকিতে থাকে। AI দিয়ে হামলা দ্রুত হচ্ছে, অথচ পুরনো system আর দক্ষ লোকের ঘাটতি রয়ে গেছে — এই ফারাকটাই ২০২৭ সালের আসল পরীক্ষা।</p></div>
-        <div class="story-foot"><span class="read-time">1 min read</span>
-          <button type="button" class="source-link read-more">Read more</button>
-        </div>
-      </article>
-
-
-      <article class="story" id="story-143" data-open-story="143" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
+      <article class="story" id="story-152" data-open-story="152" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
         <div class="cat-row"><span class="cat">World Changing</span></div>
-        <h3 lang="bn">লুকিয়ে Anthropic-এর Claude দিয়ে Grok শেখানোর অভিযোগ SpaceX-এর বিরুদ্ধে, Musk বললেন access তিনিই বন্ধ করেছিলেন</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Elon Musk-এর SpaceX-এর প্রকৌশলীরা লুকিয়ে Anthropic-এর Claude model ব্যবহার করে নিজেদের Grok chatbot-কে training দিয়েছেন বলে New York Times ৩০ ডিসেম্বর জানিয়েছে, বর্তমান ও সাবেক কর্মীদের বরাতে। এক model-এর উত্তর দিয়ে আরেক model শেখানোকে বলে distillation — শিল্পে এটা চললেও Anthropic-সহ বেশির ভাগ বড় AI কোম্পানির শর্তে এটা নিষিদ্ধ। প্রতিবেদন অনুযায়ী, এক বছরের বেশি সময় ধরে Grok উন্নত করতে Anthropic-এর model ব্যবহার হয়েছে, আর access বন্ধ হলে নতুন পথ বের করা হয়েছে। Anthropic-এর শীর্ষ নেতারা অভিযোগ করার পর গত মাসে SpaceX আর Tesla-র কর্মীদের Claude ব্যবহার ‘সঙ্গে সঙ্গে বন্ধ’ করে দেওয়া হয়, আর শত শত কর্মীর Grok training project-ও বন্ধ হয়ে যায়। Musk ৩০ ডিসেম্বর X-এ বলেছেন, ‘tainted data’ নিয়ে বিরোধে access তিনিই সাময়িকভাবে বন্ধ করেছিলেন, কয়েক দিনের মধ্যে মিটমাট হয়ে access ফিরিয়েও দিয়েছেন।</p>
-        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>প্রতিদ্বন্দ্বীর model দিয়ে নিজের model শেখানো AI দৌড়ের সবচেয়ে বিতর্কিত কৌশলগুলোর একটা। আবার Anthropic নিজেই SpaceX-এর কাছ থেকে computing power কিনছে — প্রতিদ্বন্দ্বী আর গ্রাহক একই সঙ্গে হলে এই বিরোধ আরও জটিল হয়।</p></div>
+        <h3 lang="bn">Google-এর পর Anthropic-এও ঢোকার চেষ্টা, তবে কিছু চুরি হয়নি বলে জানা গেছে</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Google-এর Gemini code চুরির ঘটনার কাছাকাছি সময়ে Anthropic-এর system-এও ঢোকার চেষ্টা হয়েছে, তবে সেগুলো ব্যর্থ হয়েছে — বিষয়টা জানেন এমন এক সূত্র Reuters-কে বুধবার জানিয়েছেন। সূত্রের ভাষায়, কিছু চুরি হওয়ার কোনো ইঙ্গিত Anthropic পায়নি; source code, গ্রাহক ও কর্মীদের data, model বা model weights — কোনোটাতেই প্রভাব পড়েনি। Google মঙ্গলবার জানিয়েছিল, ২৪ আর ২৫ ডিসেম্বর এক আক্রমণকারী তাদের Gemini 4 Hydrogen আর Gemini 4 Carbon model-এর software code চুরি করেছে। দুই ঘটনার পেছনে একই ব্যক্তি বা দল কি না, Reuters তা নিশ্চিত করতে পারেনি। OpenAI, Meta আর SpaceX-এর কাছে মন্তব্য চাওয়া হলেও তারা তখনই জবাব দেয়নি।</p>
+        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>বড় AI কোম্পানিগুলোর model code এখন চোরদের প্রধান লক্ষ্য। এক কোম্পানিতে চুরি সফল আর আরেকটায় চেষ্টা ব্যর্থ হলে বোঝা যায়, নিরাপত্তার মানেই এখন প্রতিযোগিতার অংশ।</p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
 
-      <article class="story" id="story-144" data-open-story="144" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
+      <article class="story" id="story-153" data-open-story="153" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
         <div class="cat-row"><span class="cat">World Changing</span></div>
-        <h3 lang="bn">OpenAI-র নিজের chip কিনতে Broadcom-এর কাছ থেকে প্রায় ১,৬০০ কোটি ডলার ঋণের ব্যবস্থা Oracle-এর, প্রতিবেদন</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Oracle OpenAI-র নিজের নকশা করা data centre chip Jalapeño কিনতে Broadcom-এর কাছ থেকে প্রায় ১,৬০০ কোটি ডলার ঋণের ব্যবস্থা করেছে — The Information মঙ্গলবার এমনটাই জানিয়েছে, বিষয়টা জানেন এমন সূত্রের বরাতে। Reuters এই প্রতিবেদন নিজে যাচাই করতে পারেনি। প্রতিবেদন অনুযায়ী, Broadcom Oracle-কে সর্বোচ্চ ১,৫৭০ কোটি ডলার ঋণ দিতে রাজি হয়েছে; এই ব্যবস্থায় Oracle chip-গুলোর মালিক হয়ে সেগুলো OpenAI-কে আবার lease দিতে পারে, আর মোট কেনার মূল্য ঋণের অঙ্কের চেয়েও বেশি হতে পারে। Oracle মন্তব্য করতে রাজি হয়নি, আর Broadcom ও OpenAI Reuters-এর মন্তব্যের অনুরোধে তখনই সাড়া দেয়নি। OpenAI-র জন্য এ ধরনের অর্থায়ন এটাই প্রথম বলে প্রতিবেদনে বলা হয়েছে।</p>
-        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>AI chip কেনার টাকা এখন ঋণ আর lease-এর জটিল ব্যবস্থায় ঘুরছে — chip বানায় এক কোম্পানি, কেনে আরেকজন, ব্যবহার করে তৃতীয়জন। এই টাকার বোঝা শেষ পর্যন্ত কার ঘাড়ে পড়বে, সেটাই বড় প্রশ্ন।</p></div>
+        <h3 lang="bn">France-এ ‘নজিরবিহীন’ cyber হামলার ঢেউ, AI দিয়ে শিল্পের মতো হামলা চলছে বললেন প্রধানমন্ত্রী</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> France-এর প্রধানমন্ত্রী Sebastien Lecornu বুধবার সতর্ক করেছেন, দেশটা AI-চালিত cyber হামলার ‘নজিরবিহীন ঢেউ’-এর মুখে আছে। জাতীয় সংসদের website রাতারাতি হামলার শিকার হয়ে বুধবার বন্ধ ছিল, আর সংসদ নির্বাচনের তথ্যের আরেকটা site-ও আক্রান্ত হয়ে offline ছিল। Lecornu social media-তে লিখেছেন, ‘কৃত্রিম বুদ্ধিমত্তা এখন শিল্পের মাত্রায় হামলা চালানো সম্ভব করেছে, যা আমাদের cyber প্রতিরক্ষা আর আন্তর্জাতিক অংশীদারদের ওপর প্রচণ্ড চাপ ফেলেছে।’ বিশেষজ্ঞদের মতে, AI-সহায়ক hacking tool প্রতিরক্ষার চেয়ে এগিয়ে গেছে, ফলে অনেক সরকারি প্রতিষ্ঠান আর কোম্পানি ঝুঁকিতে আছে। আগামী বছর এপ্রিল থেকে France-এ রাষ্ট্রপতি আর সংসদ নির্বাচন আসছে বলেই নির্বাচনী site-এ হামলা বাড়তি উদ্বেগের।</p>
+        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>সংসদ আর নির্বাচনের website-এ হামলা মানে শুধু data চুরি না, গণতন্ত্রের ওপর আস্থার প্রশ্নও। AI হামলাকে সস্তা আর দ্রুত করলে ছোট দেশের সরকারি site-গুলোও একই ঝুঁকিতে পড়বে।</p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
 
-      <article class="story" id="story-145" data-open-story="145" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
+      <article class="story" id="story-154" data-open-story="154" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
         <div class="cat-row"><span class="cat">World Changing</span></div>
-        <h3 lang="bn">৯ ফেব্রুয়ারি আমেরিকার Congress-এ একসঙ্গে বসতে রাজি পাঁচ AI প্রধান, জাতীয় AI আইনের আলোচনা সামনে</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> OpenAI, Anthropic, Google, Meta আর SpaceX-এর প্রধানরা ৯ ফেব্রুয়ারি আমেরিকার Congress-এ AI নিয়ন্ত্রণ নিয়ে শুনানিতে একসঙ্গে বসতে রাজি হয়েছেন বলে Time-এর বরাতে ITdaily জানিয়েছে — পাঁচজন একসঙ্গে হাজির হওয়া এটাই প্রথম হবে। জানুয়ারিতে House Energy and Commerce Committee-র চেয়ার হতে যাওয়া Frank Pallone ২৯ ডিসেম্বর এই শুনানির ঘোষণা দিয়েছেন; সাক্ষীর তালিকায় আছেন Sam Altman, Dario Amodei, Sundar Pichai, Mark Zuckerberg আর Elon Musk। Pallone ২০২৭ সালে কার্যকর নিয়মসহ জাতীয় AI আইন চান। তিনি আর বর্তমান চেয়ার Brett Guthrie ১৪ ডিসেম্বর যৌথভাবে জানিয়েছিলেন, ২০২৭ সালে Congress দিয়ে জাতীয় AI আইন পাস করাতে চান। ডেমোক্র্যাটরা ৩ জানুয়ারি দুই কক্ষেই সংখ্যাগরিষ্ঠতা নেবে বলে প্রতিবেদনে বলা হয়েছে।</p>
-        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>আমেরিকায় এখনো একটাই জাতীয় AI আইন নেই; রাজ্যে রাজ্যে আলাদা নিয়ম চলছে। পাঁচ প্রধানকে এক টেবিলে বসালে বোঝা যাবে, কোম্পানিগুলো কোন নিয়ম মানতে রাজি আর কোনটায় আপত্তি।</p></div>
+        <h3 lang="bn">কোন encryption আগে বদলাতে হবে, নাম ধরে জানাল আমেরিকা — P-256 আর Ed25519-এর সময় শেষ ২০২৭-এ</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> আমেরিকার পাঁচটা সংস্থা — NSA, CISA, NIST, ODNI আর ONCD — যৌথ বিবৃতিতে প্রথমবার নাম ধরে জানিয়েছে, AI lab-গুলোর গাণিতিক আবিষ্কারে কোন encryption পদ্ধতি ঝুঁকিতে আছে। সবচেয়ে জরুরি তিনটা হলো DSA, পুরনো Diffie-Hellman group (যেমন VPN-এর IKE group 22, 23, 24), আর pairing-based cryptography। চতুর্থ দলটা সবচেয়ে বেশি system-কে ছোঁয়: P-256 আর Ed25519-এর মতো ছোট elliptic curve, যা website, login আর software-এর নিরাপত্তায় ব্যাপক ব্যবহৃত হয়। NIST এখনই এগুলো ব্যবহারে নিরুৎসাহিত করছে, আর ৩১ ডিসেম্বর ২০২৭-এর পর নতুন signature আর নতুন key তৈরিতে এগুলো আর অনুমোদিত থাকবে না — আগের পরিকল্পনার চেয়ে আট বছর আগে।</p>
+        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>P-256 প্রায় সব জায়গায় আছে — website-এর certificate থেকে remote login পর্যন্ত। সময়সীমা এগিয়ে আসা মানে bank, সরকার আর software কোম্পানিগুলোকে পরের এক বছরে বড় বদলের কাজ শেষ করতে হবে।</p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
 
-      <article class="story" id="story-146" data-open-story="146" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
+      <article class="story" id="story-155" data-open-story="155" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
         <div class="cat-row"><span class="cat">World Changing</span></div>
-        <h3 lang="bn">Bank-এর password AI agent-কে দেবেন না, সতর্ক করল UK-র আর্থিক নিয়ন্ত্রক — আটজনের একজন agent দিয়ে বিনিয়োগে রাজি</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> UK-র আর্থিক নিয়ন্ত্রক Financial Conduct Authority (FCA) মঙ্গলবার গ্রাহকদের সতর্ক করেছে, AI agent-এর সঙ্গে bank-এর password বা login-এর তথ্য ভাগ করবেন না। FCA-র গবেষণায় দেখা গেছে, জরিপে অংশ নেওয়া প্রাপ্তবয়স্কদের আটজনের একজন AI agent-কে ১০০ পাউন্ড (১২৭ ডলার) বিনিয়োগ করতে দিতে রাজি, প্রতিটা লেনদেন অনুমোদন না করেই। ১৮ থেকে ২৪ বছর বয়সীদের প্রায় এক-তৃতীয়াংশ personal AI agent ব্যবহার করেছে, যেখানে সব প্রাপ্তবয়স্কের মধ্যে হারটা ১৬ শতাংশ। FCA-র কৌশল পরিচালক Charlotte Clark বলেছেন, ‘AI-র কাছে সাহায্য চাওয়া আর তাকে কাজ করার অনুমতি দেওয়ার মধ্যে বড় ফারাক আছে।’ HSBC-সহ কিছু UK bank গ্রাহকদের AI agent দিয়ে account-এ ঢোকা বা online লেনদেন করা নিষেধ করেছে।</p>
-        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>AI agent এখন শুধু উত্তর দেয় না, কাজও করে — টাকা সরানো পর্যন্ত। Password দিয়ে দিলে agent-এর ভুল বা অপব্যবহারের ক্ষতি সরাসরি নিজের account-এ পড়বে, আর bank সেই দায় নেবে কি না ঠিক নেই।</p></div>
+        <h3 lang="bn">আজ থেকে California-তে AI ছবি-video-র লুকানো ট্যাগ দেখাতে হবে বড় platform-গুলোকে</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> ১ জানুয়ারি ২০২৭ থেকে California-র AI Transparency Act-এর নতুন ধাপ চালু হচ্ছে: বড় social media, search, messaging আর file-sharing platform-গুলোকে AI দিয়ে বানানো ছবি, video আর audio-র ভেতরে লুকানো provenance data খুঁজে বের করে ব্যবহারকারীকে দেখাতে হবে। বড় platform বলতে বোঝানো হয়েছে, গত ১২ মাসে যাদের মাসিক ব্যবহারকারী ২০ লাখ ছাড়িয়েছে। একই দিন থেকে, যেসব site AI model download করতে দেয়, তারা জেনেশুনে এমন model দিতে পারবে না যেটা আইনের লুকানো ট্যাগ বসায় না। এই ট্যাগে থাকে কোন কোম্পানির কোন model, কখন বানানো, আর AI বানিয়েছে নাকি বদলেছে — তবে লেখার ক্ষেত্রে এই আইন প্রযোজ্য না। নিয়ম ভাঙলে প্রতিটা লঙ্ঘনে ৫,০০০ ডলার জরিমানা, আর প্রতিদিন আলাদা লঙ্ঘন হিসেবে গণনা হবে।</p>
+        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>এতদিন ট্যাগ বসানোর দায় ছিল যারা AI বানায় তাদের; এখন যারা সেই content ছড়ায় আর model দেয়, তাদেরও দায় এলো। বড় platform-গুলো California-র জন্য বদল আনলে সেই বদল সারা বিশ্বের ব্যবহারকারীই দেখতে পেতে পারে।</p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
 
-      <article class="story" id="story-147" data-open-story="147" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
-        <div class="cat-row"><span class="cat">AI</span></div>
-        <h3 lang="bn">Prompt না, code দিয়ে চালানো যায় এমন ‘বিশ্ব’ বানাল ByteDance, SeedWorld এখন আমন্ত্রিত কোম্পানির জন্য</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> ByteDance-এর Seed দল ২৯ ডিসেম্বর SeedWorld 1.0 Preview চালু করেছে — এটা একটা world model, যেখানে শুধু prompt লিখে video বানানো না, digital বিশ্বটার নিয়মই ঠিক করে দেওয়া যায়। কোম্পানির ভাষায় এটা ‘Programmable World Model’: জায়গার সাজ, বস্তুর নড়াচড়া, camera-র দৃষ্টিকোণ আর ঘটনার যুক্তি আলাদা আলাদা নিয়ন্ত্রণ করা যায়। ছবি, video, sketch আর 3D আকার থেকে বিশ্ব বানানো যায়, আর শব্দ তৈরি হয় ছবির সঙ্গেই। তবে এটা এখন শুধু আমন্ত্রিত enterprise অংশীদারদের জন্য; বাকিদের জন্য waitlist আছে, দাম বা সবার জন্য চালুর তারিখ জানানো হয়নি।</p>
-        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>Video বানানো আর বিশ্ব বানানোর মধ্যে ফারাক হলো নিয়ন্ত্রণ: গেম, design আর robot-এর প্রশিক্ষণে এমন বিশ্ব লাগে যেখানে নিয়ম বদলে ফল দেখা যায়। তবে আমন্ত্রণ ছাড়া ঢোকা যায় না বলে বাইরের যাচাই এখনো হয়নি।</p></div>
+      <article class="story" id="story-156" data-open-story="156" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
+        <div class="cat-row"><span class="cat">World Changing</span></div>
+        <h3 lang="bn">কিশোরদের নিরাপত্তা মামলায় ৩৫ কোটি ডলার দেবে Snap, Snapchat-এ আসছে দিনে ৯০ মিনিটের সীমা</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Snapchat-এর মালিক Snap আমেরিকার ৩৩টা state, চারটা territory আর Washington DC-র সঙ্গে সমঝোতায় পৌঁছেছে কিশোরদের নিরাপত্তা নিয়ে। অভিযোগ ছিল, কোম্পানি app-টাকে এমনভাবে বানিয়েছে যাতে তরুণ ব্যবহারকারীরা আটকে থাকে, আর নিরাপত্তা নিয়ে জনগণকে ভুল বোঝানো হয়েছে। Snap প্রথমে প্রায় ৩৫ কোটি ডলার দেবে আটটা বার্ষিক কিস্তিতে; আরও state যোগ দিলে অঙ্কটা ৫০ কোটি ডলার পর্যন্ত যেতে পারে। ১৩ থেকে ১৭ বছর বয়সীদের জন্য আসছে দিনে screen-time-এর default সীমা, রাতে ব্যবহারে বাধা, আর স্কুলের সময় কম notification। কিশোরদের chat এখন default-এ অন্তত সাত দিন থাকবে, আর নগ্নতা থাকতে পারে এমন ছবি নিজে থেকেই ঝাপসা করে দেওয়ার প্রযুক্তি আসবে।</p>
+        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>Social media কোম্পানিগুলোর বিরুদ্ধে ‘আসক্তি বানানো design’-এর অভিযোগ এখন টাকা আর design বদল দুটোতেই গড়াচ্ছে। Snapchat-এর বদলগুলো অন্য app-এর জন্যও নজির হতে পারে।</p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
 
-      <article class="story" id="story-148" data-open-story="148" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
-        <div class="cat-row"><span class="cat">AI</span></div>
-        <h3 lang="bn">PlayStation-এর তথ্য দিয়ে AI training হতে পারে, policy বদলে জানাল Sony — বন্ধ করার আলাদা উপায় নেই</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Sony তাদের PlayStation privacy policy বদলে জানিয়েছে, খেলোয়াড়দের personal information দিয়ে AI আর machine learning model বানানো ও training করা হতে পারে। নতুন policy কার্যকর হয়েছে ২৯ সেপ্টেম্বর থেকে, কিন্তু account-ধারীদের email করে জানানো হয়েছে ডিসেম্বরের শেষে এসে; email-এ বলা হয়েছে, ‘এই পরিবর্তন কার্যকর হতে আপনার কিছু করতে হবে না।’ Policy-তে বলা আছে, সেবা উন্নত করা আর নতুন প্রযুক্তি বানানোর জন্য personal information ব্যবহার করা হতে পারে, যার মধ্যে AI model training-ও আছে। AI training থেকে নিজের তথ্য বাদ দেওয়ার পরিষ্কার কোনো উপায় policy-তে দেখা যাচ্ছে না। Polygon Sony-র কাছে জানতে চেয়েছে কীভাবে বাদ দেওয়া যাবে; জবাব এলে খবর হালনাগাদ হবে বলে তারা জানিয়েছে।</p>
-        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>গেম খেলার তথ্য, message আর profile — এসব দিয়েই এখন AI শেখানো হতে পারে, আর খেলোয়াড়ের হাতে ‘না’ বলার বোতাম নেই। Policy বদলের খবর তিন মাস পরে পাওয়াটাও আস্থার প্রশ্ন তোলে।</p></div>
+      <article class="story" id="story-157" data-open-story="157" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="world">
+        <div class="cat-row"><span class="cat">World Changing</span></div>
+        <h3 lang="bn">AI agent ফোন করলে লাইন কেটে দিতে পারবেন দক্ষিণ কোরিয়ার সরকারি কর্মীরা</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> দক্ষিণ কোরিয়া সরকারি call centre-এর কর্মীদের জন্য জরুরি নির্দেশিকা দিয়েছে AI agent-এর ফোন সামলাতে। AI সহকারী নিজের পরিচয় না দিলে, একই বিষয়ে তিনবার বা তার বেশি ফোন করলে, অনেকক্ষণ ধরে কথা চালালে, বা গালাগালি করলে কর্মীরা লাইন কেটে দিতে পারবেন। নাগরিকরা এখন নিজে ফোন না করে AI-কে দিয়ে সরকারি দপ্তরে খোঁজ নেওয়াচ্ছেন, আর এতে কর্মীদের কাজের চাপ আর ব্যক্তিগত তথ্য ফাঁসের ঝুঁকি দুটোই বেড়েছে। সরকারের হিসাবে, বড় personal AI agent সেবার সাপ্তাহিক ব্যবহারকারী অক্টোবরে ছিল প্রায় ২৩ হাজার, ডিসেম্বরে তা বেড়ে দাঁড়িয়েছে প্রায় ১১ লাখ ৭০ হাজারে — দুই মাসে প্রায় ৫০ গুণ। পরিচয় যাচাই লাগে এমন বিষয়ে AI-কে উত্তর দেওয়া হবে না; মানুষকেই সরাসরি কথা বলতে হবে।</p>
+        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>AI agent এখন মানুষের হয়ে ফোনও করছে — সরকারি সেবা তার জন্য তৈরি ছিল না। পরিচয় গোপন রাখা AI আর বারবার ফোন করা agent সামলানোর নিয়ম অন্য দেশেও লাগবে।</p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
 
-      <article class="story" id="story-149" data-open-story="149" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
+      <article class="story" id="story-158" data-open-story="158" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
         <div class="cat-row"><span class="cat">AI</span></div>
-        <h3 lang="bn">নিজের chip বিক্রি আর বিজ্ঞাপনে free ChatGPT চালানোর পরিকল্পনা OpenAI-র, Financial Times-এর প্রতিবেদন</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> OpenAI ২০২৭ সালে তিনটা নতুন আয়ের পথ ভাবছে বলে Financial Times ২৮ ডিসেম্বর জানিয়েছে, পরিকল্পনা জানেন এমন সূত্রের বরাতে: নিজের Jalapeño chip অন্য কোম্পানির কাছে বিক্রি, ChatGPT-তে বিজ্ঞাপন বাড়ানো, আর একেক গ্রাহকের জন্য আলাদা custom model বানানো। এর কোনোটাই OpenAI ঘোষণা করেনি — এটা প্রতিবেদনে ওঠা পরিকল্পনা। FT-র হিসাবে, OpenAI আশা করে ২০২৭ সালে বিজ্ঞাপনের আয় দিয়েই বিশ্বজুড়ে free ব্যবহারকারীদের সেবা দেওয়ার খরচ উঠে যাবে। Consumer ব্যবসা ১২০ কোটির বেশি মানুষকে সেবা দেয় আর আয়ের প্রায় অর্ধেক সেখান থেকে আসে বলে FT জানিয়েছে, বাকি অর্ধেক business subscription থেকে। Chip বিক্রি হবে শুধু যদি সেটা আশা মতো কাজ করে — কোনো গ্রাহক, দাম বা পরিমাণ ঘোষণা হয়নি।</p>
-        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>Free ChatGPT চালানোর খরচ বিজ্ঞাপন দিয়ে উঠলে free সেবা টিকে থাকার হিসাব বদলে যাবে। আর chip বিক্রি শুরু হলে OpenAI শুধু chip-এর ক্রেতা থাকবে না, বিক্রেতাও হয়ে যাবে।</p></div>
+        <h3 lang="bn">একদিনে ছবি আর কণ্ঠের দুই model পরিবার ছাড়ল Alibaba, Qwen-Image ১০০ বার edit-এও অটুট থাকার দাবি</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Alibaba-র Qwen দল ৩০ ডিসেম্বর একই দিনে দুটো model পরিবার ছেড়েছে: ছবির Qwen-Image-3.5 আর কণ্ঠের Qwen-Audio-4। ছবির model-টার বড় দাবি হলো ধৈর্য — একই ছবি ১০০ বারের বেশি edit করলেও যেসব অংশ ছোঁয়া হয়নি সেগুলো একই থাকে, আর transparent background-এর ছবি সরাসরি পাওয়া যায়। দাম প্রতি 1K ছবিতে ১.২ সেন্ট, আগের Pro version-এর চেয়ে ৭০ শতাংশ কম; তবে model-টা শুধু Alibaba-র cloud API-তেই চলবে, নিজে download করে চালানোর weights দেওয়া হয়নি। কণ্ঠের পরিবারে আছে একসঙ্গে শোনা-বলা Live model, ১৩৮ ভাষায় কথা বানানো TTS, আর ১৫৩ ভাষা বোঝা ASR। TTS model-টা একই দিনে Artificial Analysis-এর দুটো English Speech Arena তালিকাতেই প্রথম হয়েছে বলে প্রতিবেদনে বলা হয়েছে।</p>
+        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>ছবি edit-এ বারবার বদলালেও বাকি অংশ নষ্ট না হওয়া design-এর কাজে বড় সুবিধা। তবে weights না থাকায় Alibaba-র API-র বাইরে এই model ব্যবহারের উপায় নেই, আর ১০০ edit-এর দাবিটা কোম্পানির নিজের।</p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
       </article>
 
 
-      <article class="story" id="story-150" data-open-story="150" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
+      <article class="story" id="story-159" data-open-story="159" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
         <div class="cat-row"><span class="cat">AI</span></div>
-        <h3 lang="bn">Mac ছাড়াই iPhone-এ app বানিয়ে live preview দেখা যাবে Codex Cloud-এ, তবে install করতে Mac-ই লাগবে</h3>
-        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> OpenAI তাদের coding tool Codex Cloud-এ iPhone আর iPad app-এর live preview যোগ করেছে। এখন iPhone-এ ChatGPT-কে বললেই app-এর বর্ণনা থেকে preview বানিয়ে chat-এর পাশেই চালিয়ে দেখা যাবে, button-এর জায়গা পছন্দ না হলে বললেই Codex সরিয়ে দেবে — Mac ছোঁয়ার দরকার নেই। OpenAI Developers ২৮ ডিসেম্বর জানিয়েছে, ‘এখন iPhone থেকেই iPhone app বানিয়ে preview দেখা যাবে, Xcode setup লাগবে না।’ Live preview পাবেন ChatGPT Plus, Pro আর Business গ্রাহকরা, যাদের Codex Cloud-এ প্রবেশ আছে। তবে preview চলে browser-এ, Apple-এর SwiftUI-র একাংশ মাত্র সমর্থন করে; আসল app বানিয়ে sign করে iPhone-এ install করতে এখনো Mac আর Xcode লাগবে।</p>
-        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>App বানানোর প্রথম বাধা ছিল Mac কেনা; এখন ধারণা পরীক্ষা করা যাবে ফোন থেকেই। কিন্তু দোকানে ছাড়ার শেষ ধাপটা এখনো Apple-এর যন্ত্রেই আটকে আছে — preview আর প্রকাশ এক জিনিস না।</p></div>
+        <h3 lang="bn">Grok 5 beta চালু, স্বাধীন পরীক্ষায় score ৬০ — Claude Opus-এর চেয়ে ৫ পয়েন্ট পেছনে, দাম অর্ধেক ছাড়ে</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> Elon Musk-এর AI কোম্পানি SpaceXSI ৩১ ডিসেম্বর Grok 5-এর beta চালু করেছে — coding, engineering আর knowledge work-এর জন্য বানানো নতুন frontier model। স্বাধীন পরীক্ষক Artificial Analysis-এর Intelligence Index-এ Grok 5 পেয়েছে ৬০, যা আগের Grok 4.7-এর চেয়ে ২৫ পয়েন্ট বেশি; Google-এর Gemini 4 Neon ৫৯-এ, আর ওপরে আছে OpenAI-র GPT-6.3 Astra (৬১), Anthropic-এর Claude Fable 5.2 (৬২) আর Claude Opus 5.6 (৬৫)। কোম্পানির নিজের দাবি, Tesla আর SpaceX-এর বাস্তব engineering পরীক্ষায় কোনো প্রকাশিত model Grok 5-কে ছুঁতে পারেনি — TeslaBench-এ ৮৫.৩ শতাংশ, SpaceX-এর guidance-navigation পরীক্ষায় ৯৪.৮ শতাংশ। Model-টা ১.৮ trillion parameter-এর looped transformer, ১০০ trillion token দিয়ে training, ২,২০,০০০ Nvidia GPU-তে ১১ দিনে। Beta-তে আবেদন করা যাবে grok.com দিয়ে, মাসে ২০০ ডলারের Ultra গ্রাহকরা ইতিমধ্যে পেয়েছেন বলে 9to5Mac জানিয়েছে।</p>
+        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>Grok এতদিন Anthropic আর OpenAI-র অনেক পেছনে ছিল; এক লাফে ব্যবধান ৩০ পয়েন্ট থেকে ৫-এ নেমেছে স্বাধীন পরীক্ষায়। তবে engineering-এর বড় দাবিগুলো কোম্পানির নিজের পরীক্ষার, বাইরের যাচাই এখনো হয়নি।</p></div>
+        <div class="story-foot"><span class="read-time">1 min read</span>
+          <button type="button" class="source-link read-more">Read more</button>
+        </div>
+      </article>
+
+
+      <article class="story" id="story-160" data-open-story="160" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন" data-cat="ai">
+        <div class="cat-row"><span class="cat">AI</span></div>
+        <h3 lang="bn">Nike-Facebook logo-র ভেতরে লুকানো server-এর ঠিকানা, ৯০-এর বেশি দেশে হাজার হাজার iPhone আক্রান্ত</h3>
+        <p class="bn-summary" lang="bn"><span class="label">খবরটা হলো:</span> iPhone-এর data চুরি করা malware P7 এখন Nike, Facebook আর Telegram logo-র ছবির ভেতরে লুকিয়ে রাখছে তার server-এর ঠিকানা — নিরাপত্তা কোম্পানি iVerify জানিয়েছে। ডিসেম্বরের শেষে ৯০-এর বেশি দেশে হাজার হাজার iPhone আক্রান্ত হয়েছে; চুরি যাচ্ছে সংরক্ষিত password, cryptocurrency wallet-এর তথ্য আর WeChat message। Logo-গুলো রাখা ছিল AWS, Alibaba আর Tencent-এর ২৫টা cloud storage-এ; ছবির pixel-এর ভেতরে লুকানো তথ্য পড়ে malware বুঝে নেয় চুরির data কোথায় পাঠাতে হবে। Amazon তাদের ছয়টা storage বন্ধ করে দিয়েছে, বাকিগুলো তখনো online ছিল। পরিষ্কার করে বলা দরকার: logo দেখলেই ফোন আক্রান্ত হয় না, আর Nike, Facebook বা Telegram-এর নিজেদের system-এ হামলাও হয়নি — আক্রমণকারীরা পরিচিত logo-র নকল ছবি আড়াল হিসেবে ব্যবহার করেছে।</p>
+        <div class="why"><p lang="bn"><span class="why-label">কেন গুরুত্বপূর্ণ?</span>Server-এর ঠিকানা ছবির ভেতরে লুকালে একটা বন্ধ হলে আরেকটা ছবি বদলেই নতুন ঠিকানা দেওয়া যায় — ধরাটা কঠিন হয়ে যায়। ভুয়া video আর গল্পের site থেকে এই malware ছড়াচ্ছে বলে সাধারণ ব্যবহারকারীর ঝুঁকিও বাস্তব।</p></div>
         <div class="story-foot"><span class="read-time">1 min read</span>
           <button type="button" class="source-link read-more">Read more</button>
         </div>
@@ -454,6 +451,22 @@ footer .bn{color:#aebdd8}
       <p class="bn">আগের দিনের খবর, তারিখ অনুযায়ী।</p>
     </div>
     <div class="archive-grid">
+      <div class="archive-day">
+        <h3>31 December 2026</h3>
+        <p class="day-bn">বৃহস্পতিবার</p>
+        <ul>
+          <li><div class="arch-item" data-open-story="141" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title" lang="bn">নিজের AI নিয়ম নিজেকেই বানাতে হবে বাংলাদেশকে, বললেন বিশেষজ্ঞরা — জাতীয় AI নীতির কাজ চলছে</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="142" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title" lang="bn">এক বছরে প্রায় ৪০টা data breach, অর্ধেকই সরকারি প্রতিষ্ঠানে — New Age-এর হিসাবে ২০২৬ ছিল সবচেয়ে কঠিন বছর</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="143" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title" lang="bn">লুকিয়ে Anthropic-এর Claude দিয়ে Grok শেখানোর অভিযোগ SpaceX-এর বিরুদ্ধে, Musk বললেন access তিনিই বন্ধ করেছিলেন</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="144" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title" lang="bn">OpenAI-র নিজের chip কিনতে Broadcom-এর কাছ থেকে প্রায় ১,৬০০ কোটি ডলার ঋণের ব্যবস্থা Oracle-এর, প্রতিবেদন</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="145" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title" lang="bn">৯ ফেব্রুয়ারি আমেরিকার Congress-এ একসঙ্গে বসতে রাজি পাঁচ AI প্রধান, জাতীয় AI আইনের আলোচনা সামনে</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="146" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title" lang="bn">Bank-এর password AI agent-কে দেবেন না, সতর্ক করল UK-র আর্থিক নিয়ন্ত্রক — আটজনের একজন agent দিয়ে বিনিয়োগে রাজি</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="147" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title" lang="bn">Prompt না, code দিয়ে চালানো যায় এমন ‘বিশ্ব’ বানাল ByteDance, SeedWorld এখন আমন্ত্রিত কোম্পানির জন্য</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="148" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title" lang="bn">PlayStation-এর তথ্য দিয়ে AI training হতে পারে, policy বদলে জানাল Sony — বন্ধ করার আলাদা উপায় নেই</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="149" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title" lang="bn">নিজের chip বিক্রি আর বিজ্ঞাপনে free ChatGPT চালানোর পরিকল্পনা OpenAI-র, Financial Times-এর প্রতিবেদন</span><button type="button" class="source-link read-more">Read more</button></div></li>
+          <li><div class="arch-item" data-open-story="150" tabindex="0" aria-label="খবরটা ভেতরে পড়ুন"><span class="arch-title" lang="bn">Mac ছাড়াই iPhone-এ app বানিয়ে live preview দেখা যাবে Codex Cloud-এ, তবে install করতে Mac-ই লাগবে</span><button type="button" class="source-link read-more">Read more</button></div></li>
+        </ul>
+      </div>
       <div class="archive-day">
         <h3>30 December 2026</h3>
         <p class="day-bn">বুধবার</p>
@@ -2087,7 +2100,67 @@ footer .bn{color:#aebdd8}
       source:"https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/",
       paras:[
         "OpenAI তাদের coding tool Codex Cloud-এ iPhone আর iPad app-এর live preview যোগ করেছে। এখন iPhone-এ ChatGPT-কে বললেই app-এর বর্ণনা থেকে preview বানিয়ে chat-এর পাশেই চালিয়ে দেখা যাবে, button-এর জায়গা পছন্দ না হলে বললেই Codex সরিয়ে দেবে — Mac ছোঁয়ার দরকার নেই। OpenAI Developers ২৮ ডিসেম্বর জানিয়েছে, ‘এখন iPhone থেকেই iPhone app বানিয়ে preview দেখা যাবে, Xcode setup লাগবে না।’ Live preview পাবেন ChatGPT Plus, Pro আর Business গ্রাহকরা, যাদের Codex Cloud-এ প্রবেশ আছে। তবে preview চলে browser-এ, Apple-এর SwiftUI-র একাংশ মাত্র সমর্থন করে; আসল app বানিয়ে sign করে iPhone-এ install করতে এখনো Mac আর Xcode লাগবে।",
-        "OpenAI-র demo-তে snowboarding গেমে ‘backflip যোগ করো’ বলতেই preview বদলে যেতে দেখানো হয়েছে। Codex Cloud Android-এও আছে, আর OpenAI ইঙ্গিত দিয়েছে smartphone ও tablet-এর live preview ভবিষ্যতে সেখানেও আসবে। Free ব্যবহারকারীদের জন্য এই সুবিধা নেই, কারণ Codex Cloud-ই paid plan-এর অংশ। তাই খবরটা হলো: app-এর ধারণা যাচাই সস্তা আর সহজ হলো, কিন্তু iPhone-এ সত্যিকারের app পৌঁছে দেওয়ার রাস্তা এখনো আগের মতোই।"] }
+        "OpenAI-র demo-তে snowboarding গেমে ‘backflip যোগ করো’ বলতেই preview বদলে যেতে দেখানো হয়েছে। Codex Cloud Android-এও আছে, আর OpenAI ইঙ্গিত দিয়েছে smartphone ও tablet-এর live preview ভবিষ্যতে সেখানেও আসবে। Free ব্যবহারকারীদের জন্য এই সুবিধা নেই, কারণ Codex Cloud-ই paid plan-এর অংশ। তাই খবরটা হলো: app-এর ধারণা যাচাই সস্তা আর সহজ হলো, কিন্তু iPhone-এ সত্যিকারের app পৌঁছে দেওয়ার রাস্তা এখনো আগের মতোই।"] },
+    '151': { cat:"Bangladesh", date:"1 Jan 2027", bn:true, art:true, solid:true,
+      title:"বাংলাদেশে AI ব্যবহার বাড়ছে, কিন্তু নিরাপত্তার প্রমাণ এখনো পিছিয়ে — বছরের হিসাবে মিশ্র ফল",
+      source:"https://devlensbd.org/2026/12/29/ai-in-development-2026-year-in-review-adopted-faster-than-safe-bangladesh/",
+      paras:[
+        "বাংলাদেশে AI-র ব্যবহার বাড়লেও সেটা কতটা নিরাপদ, তার প্রমাণ এখনো কম — Devlens-এর বছরের হিসাবে এমন ছবিই উঠে এসেছে। Microsoft-এর হিসাবে ২০২৬ সালের মাঝামাঝি ১৫ থেকে ৬৪ বছর বয়সীদের মাত্র ৮ শতাংশ generative AI ব্যবহার করেছে, যা বেশিরভাগ প্রতিবেশী দেশের চেয়ে কম। কক্সবাজারে ফোনের data দিয়ে সবচেয়ে গরিব পরিবার খোঁজার পরীক্ষায় AI পেয়েছে ৩২ শতাংশ, যেখানে সাধারণ household survey পেয়েছে ৫২ শতাংশ। আবার রংপুরের চোখের clinic-এ AI ব্যবহারে বিশেষজ্ঞরা ঘণ্টায় ৪০ শতাংশ বেশি রোগী দেখতে পেরেছেন, আর ঢাকায় ২৩,৯৫৪ জনের chest X-ray-তে পাঁচটা AI product-ই তিনজন স্থানীয় radiologist-এর চেয়ে ভালো করেছে যক্ষ্মার সম্ভাবনা ধরতে। অর্থাৎ AI কোথাও কাজ করছে, কোথাও মানুষের পদ্ধতির চেয়ে পিছিয়ে — এক কথায় সব জায়গায় একই ফল না।",
+        "এই বছর ঘোষিত পরিকল্পনার মধ্যে আছে ৯,১৯৩ কোটি টাকার digital ID project, যার ভেতরে জাতীয় AI data centre-ও আছে; ৫১৩ উপজেলায় প্রাথমিক শিক্ষায় AI দিয়ে শিক্ষার্থী পর্যবেক্ষণ; আর World Bank-এর সহায়তায় ১৬ কোটি ডলারের digital project, যেখানে মন্ত্রণালয়গুলো নিজেদের মধ্যে data ভাগ করবে। OpenAI Foundation-এর অর্থে Simprints দেখছে, ফোনের ছবি দিয়ে শিশুর অপুষ্টি বোঝা যায় কি না। Devlens-এর হিসাবে data সুরক্ষা আইনে জরিমানা শুরুর সবচেয়ে আগের তারিখ ২০২৭ সালের অক্টোবর। এটা বছরের হিসাব-নিকাশের প্রতিবেদন, নতুন কোনো ঘোষণা না — সংখ্যাগুলো সেই প্রতিবেদনেরই।"] },
+    '152': { cat:"World Changing", date:"1 Jan 2027", bn:true,
+      title:"Google-এর পর Anthropic-এও ঢোকার চেষ্টা, তবে কিছু চুরি হয়নি বলে জানা গেছে",
+      source:"https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
+      paras:[
+        "Google-এর Gemini code চুরির ঘটনার কাছাকাছি সময়ে Anthropic-এর system-এও ঢোকার চেষ্টা হয়েছে, তবে সেগুলো ব্যর্থ হয়েছে — বিষয়টা জানেন এমন এক সূত্র Reuters-কে বুধবার জানিয়েছেন। সূত্রের ভাষায়, কিছু চুরি হওয়ার কোনো ইঙ্গিত Anthropic পায়নি; source code, গ্রাহক ও কর্মীদের data, model বা model weights — কোনোটাতেই প্রভাব পড়েনি। Google মঙ্গলবার জানিয়েছিল, ২৪ আর ২৫ ডিসেম্বর এক আক্রমণকারী তাদের Gemini 4 Hydrogen আর Gemini 4 Carbon model-এর software code চুরি করেছে। দুই ঘটনার পেছনে একই ব্যক্তি বা দল কি না, Reuters তা নিশ্চিত করতে পারেনি। OpenAI, Meta আর SpaceX-এর কাছে মন্তব্য চাওয়া হলেও তারা তখনই জবাব দেয়নি।",
+        "Google বলেছে, তারা আইন প্রয়োগকারী সংস্থার সঙ্গে কাজ করছে আক্রমণকারীকে শনাক্ত করতে। বিশেষজ্ঞরা Reuters-কে মঙ্গলবার বলেছিলেন, অন্য AI কোম্পানিতে হামলা বা হামলার চেষ্টার খবর আসা সময়ের ব্যাপার মাত্র। মনে রাখতে হবে, Anthropic-এর ঘটনাটা এসেছে নাম না জানানো এক সূত্রের বরাতে; কোম্পানি নিজে আনুষ্ঠানিক বিবৃতি দেয়নি এই প্রতিবেদনে।"] },
+    '153': { cat:"World Changing", date:"1 Jan 2027", bn:true,
+      title:"France-এ ‘নজিরবিহীন’ cyber হামলার ঢেউ, AI দিয়ে শিল্পের মতো হামলা চলছে বললেন প্রধানমন্ত্রী",
+      source:"https://www.channelnewsasia.com/world/france-ai-hacks-parliament-site-6743641",
+      paras:[
+        "France-এর প্রধানমন্ত্রী Sebastien Lecornu বুধবার সতর্ক করেছেন, দেশটা AI-চালিত cyber হামলার ‘নজিরবিহীন ঢেউ’-এর মুখে আছে। জাতীয় সংসদের website রাতারাতি হামলার শিকার হয়ে বুধবার বন্ধ ছিল, আর সংসদ নির্বাচনের তথ্যের আরেকটা site-ও আক্রান্ত হয়ে offline ছিল। Lecornu social media-তে লিখেছেন, ‘কৃত্রিম বুদ্ধিমত্তা এখন শিল্পের মাত্রায় হামলা চালানো সম্ভব করেছে, যা আমাদের cyber প্রতিরক্ষা আর আন্তর্জাতিক অংশীদারদের ওপর প্রচণ্ড চাপ ফেলেছে।’ বিশেষজ্ঞদের মতে, AI-সহায়ক hacking tool প্রতিরক্ষার চেয়ে এগিয়ে গেছে, ফলে অনেক সরকারি প্রতিষ্ঠান আর কোম্পানি ঝুঁকিতে আছে। আগামী বছর এপ্রিল থেকে France-এ রাষ্ট্রপতি আর সংসদ নির্বাচন আসছে বলেই নির্বাচনী site-এ হামলা বাড়তি উদ্বেগের।",
+        "স্বরাষ্ট্র, স্বাস্থ্য আর শ্রম মন্ত্রণালয়সহ বড় প্রতিষ্ঠান আর খুচরা বিক্রেতা Monoprix-ও সম্প্রতি হামলার শিকার হয়েছে। Digital বিষয়ে বিশেষজ্ঞ সংসদ সদস্য Philippe Latombe AFP-কে বলেছেন, প্রায় এক সপ্তাহ ধরে বিশেষ করে সরকারি প্রতিষ্ঠান লক্ষ্য করে বড় ঢেউ চলছে। বড় কোম্পানিগুলোর cyber নিরাপত্তা বিশেষজ্ঞদের সংগঠন Cesin-এর Alain Bouillé বলেছেন, গ্রীষ্ম থেকে হামলা বেড়েছে বহুগুণে, আর AI tool দিয়ে internet-এ যুক্ত প্রতিটা দুর্বলতা পদ্ধতিগতভাবে খুঁজে বের করা যাচ্ছে।"] },
+    '154': { cat:"World Changing", date:"1 Jan 2027", bn:true,
+      title:"কোন encryption আগে বদলাতে হবে, নাম ধরে জানাল আমেরিকা — P-256 আর Ed25519-এর সময় শেষ ২০২৭-এ",
+      source:"https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+      paras:[
+        "আমেরিকার পাঁচটা সংস্থা — NSA, CISA, NIST, ODNI আর ONCD — যৌথ বিবৃতিতে প্রথমবার নাম ধরে জানিয়েছে, AI lab-গুলোর গাণিতিক আবিষ্কারে কোন encryption পদ্ধতি ঝুঁকিতে আছে। সবচেয়ে জরুরি তিনটা হলো DSA, পুরনো Diffie-Hellman group (যেমন VPN-এর IKE group 22, 23, 24), আর pairing-based cryptography। চতুর্থ দলটা সবচেয়ে বেশি system-কে ছোঁয়: P-256 আর Ed25519-এর মতো ছোট elliptic curve, যা website, login আর software-এর নিরাপত্তায় ব্যাপক ব্যবহৃত হয়। NIST এখনই এগুলো ব্যবহারে নিরুৎসাহিত করছে, আর ৩১ ডিসেম্বর ২০২৭-এর পর নতুন signature আর নতুন key তৈরিতে এগুলো আর অনুমোদিত থাকবে না — আগের পরিকল্পনার চেয়ে আট বছর আগে।",
+        "২ ডিসেম্বরের আগের সতর্কবার্তায় কোনো algorithm-এর নাম ছিল না; এবার নাম আর তারিখ দুটোই এসেছে। পুরনো signature যাচাই করা বা আগে সুরক্ষিত তথ্যের key আবার বের করা legacy ব্যবহার হিসেবে চলতে পারবে। RSA আর বড় curve-গুলো ২০২৮-এর পর নিরুৎসাহিত হবে, আর ২০৩২-এর পর quantum-ঝুঁকির public-key পদ্ধতি সাধারণভাবে বন্ধের পরিকল্পনা আছে। Google জানিয়েছে, Chrome ১৫ মার্চ ২০২৭ থেকে ECDSA P-256 certificate authority key আর বিশ্বাস করবে না। তারিখগুলো NIST-এর নির্দেশনার, সবার জন্য আইনি বাধ্যবাধকতা না।"] },
+    '155': { cat:"World Changing", date:"1 Jan 2027", bn:true,
+      title:"আজ থেকে California-তে AI ছবি-video-র লুকানো ট্যাগ দেখাতে হবে বড় platform-গুলোকে",
+      source:"https://growthengineer.ai/news/california-ai-provenance-rules-reach-platforms-and-model-hosts-january-1",
+      paras:[
+        "১ জানুয়ারি ২০২৭ থেকে California-র AI Transparency Act-এর নতুন ধাপ চালু হচ্ছে: বড় social media, search, messaging আর file-sharing platform-গুলোকে AI দিয়ে বানানো ছবি, video আর audio-র ভেতরে লুকানো provenance data খুঁজে বের করে ব্যবহারকারীকে দেখাতে হবে। বড় platform বলতে বোঝানো হয়েছে, গত ১২ মাসে যাদের মাসিক ব্যবহারকারী ২০ লাখ ছাড়িয়েছে। একই দিন থেকে, যেসব site AI model download করতে দেয়, তারা জেনেশুনে এমন model দিতে পারবে না যেটা আইনের লুকানো ট্যাগ বসায় না। এই ট্যাগে থাকে কোন কোম্পানির কোন model, কখন বানানো, আর AI বানিয়েছে নাকি বদলেছে — তবে লেখার ক্ষেত্রে এই আইন প্রযোজ্য না। নিয়ম ভাঙলে প্রতিটা লঙ্ঘনে ৫,০০০ ডলার জরিমানা, আর প্রতিদিন আলাদা লঙ্ঘন হিসেবে গণনা হবে।",
+        "আইনটা কোনো কোম্পানির নাম ধরে বলেনি, আর কোন format-এর ট্যাগ ব্যবহার করতে হবে তাও নির্দিষ্ট করেনি — প্রচলিত মান অনুযায়ী ট্যাগ থাকলেই platform-কে সেটা পড়ে দেখাতে হবে। Platform-কে নিজে ছবি বিশ্লেষণ করে AI ধরতে হবে না; ট্যাগ থাকলে সেটা দেখানোই কাজ। মামলা করতে পারবে California-র Attorney General, city attorney বা county counsel — সাধারণ মানুষ সরাসরি মামলা করতে পারবে না।"] },
+    '156': { cat:"World Changing", date:"1 Jan 2027", bn:true,
+      title:"কিশোরদের নিরাপত্তা মামলায় ৩৫ কোটি ডলার দেবে Snap, Snapchat-এ আসছে দিনে ৯০ মিনিটের সীমা",
+      source:"https://www.aljazeera.com/amp/economy/2026/12/30/snap-agrees-to-pay-up-to-500m-over-teen-safety-and-usage-limits",
+      paras:[
+        "Snapchat-এর মালিক Snap আমেরিকার ৩৩টা state, চারটা territory আর Washington DC-র সঙ্গে সমঝোতায় পৌঁছেছে কিশোরদের নিরাপত্তা নিয়ে। অভিযোগ ছিল, কোম্পানি app-টাকে এমনভাবে বানিয়েছে যাতে তরুণ ব্যবহারকারীরা আটকে থাকে, আর নিরাপত্তা নিয়ে জনগণকে ভুল বোঝানো হয়েছে। Snap প্রথমে প্রায় ৩৫ কোটি ডলার দেবে আটটা বার্ষিক কিস্তিতে; আরও state যোগ দিলে অঙ্কটা ৫০ কোটি ডলার পর্যন্ত যেতে পারে। ১৩ থেকে ১৭ বছর বয়সীদের জন্য আসছে দিনে screen-time-এর default সীমা, রাতে ব্যবহারে বাধা, আর স্কুলের সময় কম notification। কিশোরদের chat এখন default-এ অন্তত সাত দিন থাকবে, আর নগ্নতা থাকতে পারে এমন ছবি নিজে থেকেই ঝাপসা করে দেওয়ার প্রযুক্তি আসবে।",
+        "অন্য প্রতিবেদন অনুযায়ী, কিশোরদের Snapchat ব্যবহারের বড় অংশ দিনে ৯০ মিনিটে সীমিত থাকবে, প্রতিদ্বন্দ্বী platform-গুলো একই ধরনের সমঝোতায় গেলে তা ৬০ মিনিটেও নামতে পারে; messaging এই সীমার বাইরে। বাবা-মায়ের হাতে সন্তানের বন্ধু তালিকা আর group chat দেখার সুযোগ বাড়বে, বয়স যাচাইও শক্ত হবে। Snap বলেছে, নতুন বছরে আরও state-এর সঙ্গে কাজ করে সুরক্ষা সারা দেশে ছড়াতে চায় তারা।"] },
+    '157': { cat:"World Changing", date:"1 Jan 2027", bn:true,
+      title:"AI agent ফোন করলে লাইন কেটে দিতে পারবেন দক্ষিণ কোরিয়ার সরকারি কর্মীরা",
+      source:"https://en.yna.co.kr/view/AEN20261230004800315",
+      paras:[
+        "দক্ষিণ কোরিয়া সরকারি call centre-এর কর্মীদের জন্য জরুরি নির্দেশিকা দিয়েছে AI agent-এর ফোন সামলাতে। AI সহকারী নিজের পরিচয় না দিলে, একই বিষয়ে তিনবার বা তার বেশি ফোন করলে, অনেকক্ষণ ধরে কথা চালালে, বা গালাগালি করলে কর্মীরা লাইন কেটে দিতে পারবেন। নাগরিকরা এখন নিজে ফোন না করে AI-কে দিয়ে সরকারি দপ্তরে খোঁজ নেওয়াচ্ছেন, আর এতে কর্মীদের কাজের চাপ আর ব্যক্তিগত তথ্য ফাঁসের ঝুঁকি দুটোই বেড়েছে। সরকারের হিসাবে, বড় personal AI agent সেবার সাপ্তাহিক ব্যবহারকারী অক্টোবরে ছিল প্রায় ২৩ হাজার, ডিসেম্বরে তা বেড়ে দাঁড়িয়েছে প্রায় ১১ লাখ ৭০ হাজারে — দুই মাসে প্রায় ৫০ গুণ। পরিচয় যাচাই লাগে এমন বিষয়ে AI-কে উত্তর দেওয়া হবে না; মানুষকেই সরাসরি কথা বলতে হবে।",
+        "নির্দেশিকায় ব্যবহারকারীদের বলা হয়েছে, উদ্দেশ্য পরিষ্কার করে বলতে, একই বিষয়ে বারবার বা অপ্রয়োজনে ফোন না করতে, আর পরিচয় যাচাই চাইলে নিজে কথা বলতে। AI বানানো কোম্পানিগুলোকে বলা হয়েছে, AI ফোনকারী যেন নিজের পরিচয় পরিষ্কার করে আর কর্মী না বললে লাইন ছেড়ে দেয়। কর্মীদের সুরক্ষাও রাখা হয়েছে: যথাযথভাবে লাইন কাটলে দায় ব্যক্তি কর্মীর ঘাড়ে চাপানো যাবে না। নির্দেশিকা জানুয়ারির শুরুতেই কার্যকর হওয়ার কথা।"] },
+    '158': { cat:"AI", date:"1 Jan 2027", bn:true,
+      title:"একদিনে ছবি আর কণ্ঠের দুই model পরিবার ছাড়ল Alibaba, Qwen-Image ১০০ বার edit-এও অটুট থাকার দাবি",
+      source:"https://www.aitrove.ai/blog/alibaba-qwen-image-3-5-qwen-audio-4-launch-pricing-2026",
+      paras:[
+        "Alibaba-র Qwen দল ৩০ ডিসেম্বর একই দিনে দুটো model পরিবার ছেড়েছে: ছবির Qwen-Image-3.5 আর কণ্ঠের Qwen-Audio-4। ছবির model-টার বড় দাবি হলো ধৈর্য — একই ছবি ১০০ বারের বেশি edit করলেও যেসব অংশ ছোঁয়া হয়নি সেগুলো একই থাকে, আর transparent background-এর ছবি সরাসরি পাওয়া যায়। দাম প্রতি 1K ছবিতে ১.২ সেন্ট, আগের Pro version-এর চেয়ে ৭০ শতাংশ কম; তবে model-টা শুধু Alibaba-র cloud API-তেই চলবে, নিজে download করে চালানোর weights দেওয়া হয়নি। কণ্ঠের পরিবারে আছে একসঙ্গে শোনা-বলা Live model, ১৩৮ ভাষায় কথা বানানো TTS, আর ১৫৩ ভাষা বোঝা ASR। TTS model-টা একই দিনে Artificial Analysis-এর দুটো English Speech Arena তালিকাতেই প্রথম হয়েছে বলে প্রতিবেদনে বলা হয়েছে।",
+        "ছবির model-এ একসঙ্গে ১০টা পর্যন্ত reference ছবি দেওয়া যায়, আর নানা ভাষায় লেখা ছবির ভেতরে বসানো যায়। Arena-র অন্ধ ভোটের তালিকায় Qwen-Image-3.5 single-image editing-এ যৌথ তৃতীয় হয়েছে বলে প্রতিবেদনে উল্লেখ আছে। কণ্ঠের model-গুলোর ক্ষেত্রে চীনের বাইরে পাওয়া যাবে কি না আর দাম কত, সেটাই এখন খোলা প্রশ্ন। Alibaba-র নিজের T-Head Zhenwu 810 chip-এ audio model-এর প্রশিক্ষণের একাংশ হয়েছে বলেও জানানো হয়েছে।"] },
+    '159': { cat:"AI", date:"1 Jan 2027", bn:true,
+      title:"Grok 5 beta চালু, স্বাধীন পরীক্ষায় score ৬০ — Claude Opus-এর চেয়ে ৫ পয়েন্ট পেছনে, দাম অর্ধেক ছাড়ে",
+      source:"https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/",
+      paras:[
+        "Elon Musk-এর AI কোম্পানি SpaceXSI ৩১ ডিসেম্বর Grok 5-এর beta চালু করেছে — coding, engineering আর knowledge work-এর জন্য বানানো নতুন frontier model। স্বাধীন পরীক্ষক Artificial Analysis-এর Intelligence Index-এ Grok 5 পেয়েছে ৬০, যা আগের Grok 4.7-এর চেয়ে ২৫ পয়েন্ট বেশি; Google-এর Gemini 4 Neon ৫৯-এ, আর ওপরে আছে OpenAI-র GPT-6.3 Astra (৬১), Anthropic-এর Claude Fable 5.2 (৬২) আর Claude Opus 5.6 (৬৫)। কোম্পানির নিজের দাবি, Tesla আর SpaceX-এর বাস্তব engineering পরীক্ষায় কোনো প্রকাশিত model Grok 5-কে ছুঁতে পারেনি — TeslaBench-এ ৮৫.৩ শতাংশ, SpaceX-এর guidance-navigation পরীক্ষায় ৯৪.৮ শতাংশ। Model-টা ১.৮ trillion parameter-এর looped transformer, ১০০ trillion token দিয়ে training, ২,২০,০০০ Nvidia GPU-তে ১১ দিনে। Beta-তে আবেদন করা যাবে grok.com দিয়ে, মাসে ২০০ ডলারের Ultra গ্রাহকরা ইতিমধ্যে পেয়েছেন বলে 9to5Mac জানিয়েছে।",
+        "Artificial Analysis-এর AA-Briefcase পরীক্ষায়ও Grok 5 শীর্ষে, ১,৮২২ Elo, আর hallucination-এর হার ৬ শতাংশ — তাদের মাপা সর্বনিম্নগুলোর একটা। তবে কোম্পানির নিজের তালিকাতেই ছবিটা মিশ্র: HLE-Diamond reasoning-এ Claude Opus 5.6-এর ৭৫.৯ শতাংশের বিপরীতে Grok 5-এর ৬০.২ শতাংশ, Terminal-Bench 4.1-এও Anthropic এগিয়ে ৭৩.৭ বনাম ৬৭.৭ শতাংশ। দামের দিক থেকে SpaceXSI বলেছে, CodeBench 4.1-এর একটা কাজে Grok 5-এ খরচ ৪.২৭ ডলার, Claude Opus 5.6-এ ১৫.৬২ ডলার। Safety পরীক্ষা হয়েছে biological risk, cyber নিরাপত্তা, শিশু নিরাপত্তা আর self-harm নিয়ে, কিছু ক্ষেত্রে বাইরের মূল্যায়নকারীদের দিয়ে; পূর্ণ ফল আসবে model card-এ। SpaceX ফেব্রুয়ারিতে xAI কিনেছিল, অক্টোবরে AI অংশটার নাম হয়েছে SpaceXSI। এটা beta, সবার জন্য সাধারণ চালু না।"] },
+    '160': { cat:"AI", date:"1 Jan 2027", bn:true,
+      title:"Nike-Facebook logo-র ভেতরে লুকানো server-এর ঠিকানা, ৯০-এর বেশি দেশে হাজার হাজার iPhone আক্রান্ত",
+      source:"https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+      paras:[
+        "iPhone-এর data চুরি করা malware P7 এখন Nike, Facebook আর Telegram logo-র ছবির ভেতরে লুকিয়ে রাখছে তার server-এর ঠিকানা — নিরাপত্তা কোম্পানি iVerify জানিয়েছে। ডিসেম্বরের শেষে ৯০-এর বেশি দেশে হাজার হাজার iPhone আক্রান্ত হয়েছে; চুরি যাচ্ছে সংরক্ষিত password, cryptocurrency wallet-এর তথ্য আর WeChat message। Logo-গুলো রাখা ছিল AWS, Alibaba আর Tencent-এর ২৫টা cloud storage-এ; ছবির pixel-এর ভেতরে লুকানো তথ্য পড়ে malware বুঝে নেয় চুরির data কোথায় পাঠাতে হবে। Amazon তাদের ছয়টা storage বন্ধ করে দিয়েছে, বাকিগুলো তখনো online ছিল। পরিষ্কার করে বলা দরকার: logo দেখলেই ফোন আক্রান্ত হয় না, আর Nike, Facebook বা Telegram-এর নিজেদের system-এ হামলাও হয়নি — আক্রমণকারীরা পরিচিত logo-র নকল ছবি আড়াল হিসেবে ব্যবহার করেছে।",
+        "P7 নিতে পারে iCloud Keychain-এর password, ৬২টা wallet app-এর তালিকা মিলিয়ে cryptocurrency তথ্য, Apple Notes, WeChat-এর message database, আর WhatsApp ও Telegram-এর ছবি। এই ব্যবস্থা জুন থেকে চলছে বলে iVerify জানিয়েছে। তাদের পরামর্শ: iPhone update করে iOS 27.3.1-এ যান; যেসব ফোনে iOS 27 চলবে না, সেগুলোতে iOS 18.7.13, আর আরও পুরনো মডেলে iOS 16.7.16 বা 15.8.8। আক্রান্তের সংখ্যাটা iVerify-র হিসাব, Apple-এর নিশ্চিত করা সংখ্যা না।"] },
   };
   // Short summary shown at the top of each detail page, above the full news.
   var SUMMARIES = {
@@ -2240,7 +2313,17 @@ footer .bn{color:#aebdd8}
     '147': "ByteDance বলেছে, পাঁচটা benchmark-এ SeedWorld আগের সেরা প্রকাশিত ফল ছাড়িয়ে গেছে; তথ্য ১৫ ডিসেম্বর পর্যন্ত। এগুলো কোম্পানির নিজের দেওয়া সংখ্যা, স্বাধীনভাবে যাচাই হয়নি।",
     '148': "Sony যেসব তথ্য সংগ্রহ করে তার মধ্যে আছে যোগাযোগের তথ্য, username, password, billing তথ্য, জন্মতারিখ, profile ছবি, আর voice বা text message-এ দেওয়া তথ্য।",
     '149': "বিজ্ঞাপন দেখা যায় Free আর Go plan-এ; Plus, Pro আর Enterprise বিজ্ঞাপনমুক্ত থাকে। Custom model-এর লক্ষ্য cyber নিরাপত্তা, quantitative trading আর life science-এর মতো খাত।",
-    '150': "Codex Cloud হলো OpenAI-র server-এ চলা coding পরিবেশ, যেখানে agent আলাদা virtual machine-এ code লেখা, bug খোঁজা আর test চালানোর কাজ করে।"
+    '150': "Codex Cloud হলো OpenAI-র server-এ চলা coding পরিবেশ, যেখানে agent আলাদা virtual machine-এ code লেখা, bug খোঁজা আর test চালানোর কাজ করে।",
+    '151': "Devlens বলেছে, সরকারি বা NGO-দের ব্যবহৃত AI system-এর কোনো প্রকাশ্য তালিকা তারা পায়নি; কতজন ক্ষতিগ্রস্ত হয়েছে, স্কুল programme কী data নেবে, জাতীয় AI নীতি কবে অনুমোদন হবে — এসব এখনো জানা নেই।",
+    '152': "Alphabet আমেরিকার Securities and Exchange Commission-এর কাছে দেওয়া বিবরণে বলেছে, model বদলে দেওয়া, ভেতরের কারো জড়িত থাকা, বা গ্রাহক, ব্যবহারকারী ও training data-তে অননুমোদিত প্রবেশের কোনো চিহ্ন পাওয়া যায়নি।",
+    '153': "২২ ডিসেম্বর ফরাসি সাংবাদিকদের press card দেওয়া সংস্থা জানিয়েছে, প্রায় ১,৫৭,০০০ মানুষের data ফাঁস হয়েছে। পরদিন রাষ্ট্রীয় সম্পত্তি registry থেকে হামলাকারী ৮ কোটি ১০ লাখ সম্পত্তির record-এ ঢুকেছে, যার মধ্যে সাড়ে ৩ কোটি মানুষের login তথ্য ছিল বলে অর্থ মন্ত্রণালয় জানিয়েছে।",
+    '154': "সংস্থাগুলো বলেছে, আমেরিকার frontier AI lab-গুলোর গাণিতিক আবিষ্কার কিছু প্রচলিত public-key cryptography-র জন্য ঝুঁকি তৈরি করেছে। তবে কোন lab, কী আবিষ্কার, বা কোনো চালু system-এ হামলা হয়েছে কি না — বিবৃতিতে তা বলা হয়নি।",
+    '155': "AI বানানো কোম্পানিগুলোর জন্য নিয়ম চালু হয়েছে ২ আগস্ট ২০২৬ থেকে। Camera আর ফোন বানানো কোম্পানিগুলোর পালা আসবে ১ জানুয়ারি ২০২৮ থেকে, সেদিন থেকে বিক্রি হওয়া যন্ত্রের জন্য।",
+    '156': "সমঝোতার মেয়াদ ১০ বছর, আদালতের অনুমোদন লাগবে, আর বদলগুলো ধাপে ধাপে আসবে অংশ নেওয়া state-গুলোতে ১৮ বছরের কম বয়সীদের জন্য। ব্যক্তি আর school district-এর আলাদা মামলা এই সমঝোতায় নেই।",
+    '157': "আইন, পদ্ধতি বা কোন দপ্তরে যেতে হবে — এমন সহজ প্রশ্নের উত্তর AI agent-কেও দেওয়া যাবে। তবে দুর্যোগ, দুর্ঘটনা বা সংক্রামক রোগের মতো জরুরি খবর AI দিলেও সঙ্গে সঙ্গে নিয়ে সংশ্লিষ্ট সংস্থাকে জানাতে হবে।",
+    '158': "Qwen-Audio-4-Live কথা বলার মাঝেই শুনতে পারে, আর চলমান কাজ কণ্ঠ দিয়েই বদলানো বা বাতিল করা যায়। Live-এর দাম শুরু মিনিটে ০.১৮ yuan থেকে; TTS আর ASR-এর দাম ছাড়ার সময় জানানো হয়নি।",
+    '159': "API দাম প্রতি ১০ লাখ input token-এ ২ ডলার আর output token-এ ৬ ডলার, beta চলাকালে দুটোতেই ৫০ শতাংশ ছাড়। Beta শেষে ১০ লাখ token পর্যন্ত long context আসবে তিন গুণ দামে।",
+    '160': "২২ ডিসেম্বর পর্যন্ত অন্তত ১০৭টা live website এই exploit kit ছড়াচ্ছিল, বেশিরভাগই ভুয়া short-drama আর বইয়ের site। পুরনো iPhone-এর জন্য একই server ব্যবহার করা আরেকটা stealer-ও পাওয়া গেছে।"
   };
   var navBtns = document.querySelectorAll('.tab[data-nav]');
 
