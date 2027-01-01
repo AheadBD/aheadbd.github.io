@@ -866,5 +866,36 @@
         "total": 1749
       }
     }
+  },
+  {
+    "ts": "2027-01-01T01:00:48.648Z",
+    "total": 87967,
+    "brands": {
+      "minmath": {
+        "facebook_views": 10938,
+        "youtube_views": 31060,
+        "total": 41998
+      },
+      "qawlan": {
+        "facebook_views": 17933,
+        "youtube_views": 15201,
+        "total": 33134
+      },
+      "mintory": {
+        "facebook_views": 4359,
+        "youtube_views": 1531,
+        "total": 5890
+      },
+      "minquiz": {
+        "facebook_views": 4862,
+        "youtube_views": 334,
+        "total": 5196
+      },
+      "featherly": {
+        "facebook_views": 356,
+        "youtube_views": 1393,
+        "total": 1749
+      }
+    }
   }
 ]
