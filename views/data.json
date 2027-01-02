@@ -10,10 +10,10 @@
       "facebook_views": 12380,
       "followers": 22,
       "subscribers": 161,
-      "youtube_views": 33104
+      "youtube_views": 33219
     },
     "minquiz": {
-      "facebook_views": 5285,
+      "facebook_views": 5288,
       "followers": 8,
       "subscribers": 6,
       "youtube_views": 383
@@ -27,12 +27,12 @@
     "qawlan": {
       "facebook_views": 18451,
       "followers": 81,
-      "subscribers": 89,
-      "youtube_views": 18927
+      "subscribers": 90,
+      "youtube_views": 19009
     }
   },
-  "facebook_as_of": "2027-01-02T08:15:30.925Z",
+  "facebook_as_of": "2027-01-02T08:30:39.791Z",
   "source": "live",
-  "updated_at": "2027-01-02T08:15:30.925Z",
-  "youtube_as_of": "2027-01-02T08:15:27.655Z"
+  "updated_at": "2027-01-02T08:30:39.791Z",
+  "youtube_as_of": "2027-01-02T08:30:36.405Z"
 }
