@@ -13,10 +13,10 @@
       "youtube_views": 32239
     },
     "minquiz": {
-      "facebook_views": 5140,
+      "facebook_views": 5148,
       "followers": 8,
       "subscribers": 5,
-      "youtube_views": 374
+      "youtube_views": 375
     },
     "mintory": {
       "facebook_views": 4360,
@@ -28,11 +28,11 @@
       "facebook_views": 18210,
       "followers": 80,
       "subscribers": 78,
-      "youtube_views": 17865
+      "youtube_views": 17876
     }
   },
-  "facebook_as_of": "2027-01-02T02:45:36.521Z",
+  "facebook_as_of": "2027-01-02T03:00:49.495Z",
   "source": "live",
-  "updated_at": "2027-01-02T02:45:36.521Z",
-  "youtube_as_of": "2027-01-02T02:45:29.492Z"
+  "updated_at": "2027-01-02T03:00:49.495Z",
+  "youtube_as_of": "2027-01-02T03:00:44.195Z"
 }
